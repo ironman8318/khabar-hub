@@ -13,13 +13,13 @@ To undo a change, ask Claude to revert that night's commit. To steer the reviews
 - Plain, simple English.
 - Free hosting on GitHub for now. The brand and web address will change once the owner buys a domain.
 - AI Khabar stays in its own repo until the owner moves it.
+- GitHub's own timer has not started the news update, so a separate scheduled Claude task starts it every 3 hours from 6:39 am to 9:39 pm. This is settled: only mention it if news on main is more than 12 hours old.
 
 ## Waiting for the owner
 
 Ideas that need a yes: a new or removed site, anything that costs money, ads, logins, collecting reader details, or a new brand name.
 
 - One "My feed" page that mixes a reader's choices from all the sites. Suggested 22 December 2026.
-- The hourly news update has not started by itself yet. On 22 December 2026, GitHub showed no timed run of "Publish sites" since the timer was added that afternoon; news came in only on pushes and manual runs. If this is still so the next night, the owner has to choose another way to start it, because the reviews may not change schedules.
 
 ## Ideas for later
 
