@@ -23,6 +23,7 @@ OUT = ROOT / "site" / "data" / "news.json"
 KEEP_DAYS = 7
 PER_SECTION = 9
 SNIPPET_CHARS = 180
+IST = 19800  # India time, seconds ahead of UTC
 USER_AGENT = "KhabarHubBot/1.0 (RSS news reader)"
 
 
@@ -38,31 +39,34 @@ OWN = [
     ("gold", rx(r"gold|silver|sgbs?|sovereign gold bonds?|bullion|jewell?ery")),
     ("retire", rx(r"ppf|epf|epfo|eps|nps|pfrda|provident fund|pension(?:s|ers?)?|retire(?:e|es|ment|d)?|gratuity|annuit(?:y|ies)|atal pension")),
     ("mf", rx(r"mutual funds?|mfs?|sips?|swps?|stps?|nfos?|amcs?|fund houses?|etfs?|index funds?|elss|sifs?|amfi|expense ratios?|(?:flexi|small|mid|large|multi)[- ]?caps? (?:mfs?|funds?)|(?:debt|equity|hybrid|liquid) funds?|specialised investment funds?")),
-    ("fd", rx(r"fds?|fixed deposits?|(?:term|bank|recurring) deposits?|deposit (?:rates?|insurance)|deposits|small savings|post office|scss|nsc|kvp|ssy|sukanya samriddhi|savings (?:accounts?|schemes?)|repo rate|rate (?:cut|hike)s?")),
     ("bonds", rx(r"bonds?|g-?secs?|debentures?|ncds?|treasury bills?|t-bills?|(?:bond|10-year) yields?|rbi retail direct")),
+    ("fd", rx(r"fds?|fixed deposits?|(?:term|bank|recurring) deposits?|deposit (?:rates?|insurance)|deposits|small savings|post office|scss|nsc|kvp|ssy|sukanya samriddhi|savings (?:accounts?|schemes?)|repo rate|rate (?:cut|hike)s?")),
     ("stocks", rx(r"sensex|nifty(?: \d+)?|stock markets?|share markets?|markets? (?:close|open|crash|rally|holiday)s?|d-street|dalal street|fiis?|fpis?|diis?|demat|brokers?|f&o|futures and options|t\+[01]|stt|securities transaction tax|equit(?:y|ies)|bse|nse|sebi|circuit limits?|dividend tax|buybacks? tax|retail investors?")),
 ]
 IDS = [k for k, _ in OWN]
 # Tips and predictions. These are counted and thrown away.
 TIPS = rx(r"""
     stocks? (?:to|for) \w+|stocks? picks?|top picks?|(?:shares?|stocks?) to (?:buy|sell|watch|hold|avoid)|(?:buy|sell|hold|accumulate)(?:['’"]| rating| call| or | on | this | these )|
-    buy,? sell|target prices?|price targets?|target|targets|upsides?|multi-?baggers?|brokerages?|day trading|intraday|trading (?:guide|ideas?|strategy|setup)|
+    buy,? sell|target prices?|price targets?|targets?, stop-?loss|stop-?loss|(?:check|technical|price) targets?|upsides?|multi-?baggers?|brokerages?|day trading|intraday|trading (?:guide|ideas?|strategy|setup)|
     predictions?|technical (?:view|picks?|analysis|charts?)|supports? (?:at|ahead|levels?)|resistances?|key levels?|breakout|bullish|bearish|bulls?|bears?|
     top gainers?|gainers and losers|hot stocks|stocks in (?:news|focus)|buzzing stocks|should you (?:buy|sell|hold|subscribe|invest|apply|book)|
     (?:to )?subscribe or (?:not|avoid|skip)|gmp|grey market|santa rally|probability|(?:\d+)x returns?|outlook today|futures:|call options?|put options?|option chain|
-    experts? (?:recommend|suggest|picks?|see)|analysts? (?:recommend|see|raise|cut)|best (?:\w+ ){0,3}stocks?|which (?:\w+ ){0,3}stocks?|money-?making|portfolio picks?|do you own any|rating""")
+    experts? (?:recommend|suggest|picks?|see)|analysts? (?:recommend|see|raise|cut)|best (?:\w+ ){0,3}stocks?|which (?:\w+ ){0,3}stocks?|money-?making|portfolio picks?|(?:do you )?own any|broker['’]s call|vwap|rsi|\d+-dma|
+    have you invested|in your portfolio|are any in|top \d+ (?:\w+[- ]){0,4}(?:funds?|mfs|sifs?|stocks?|performers?|shares?|holdings)|
+    (?:these|among) (?:top )?\d+ (?:\w+[- ]){0,5}(?:funds?|mfs|sifs?|stocks?|categories)|\d+ (?:\w+[- ]){0,4}(?:stocks?|funds?|mfs) (?:that|with|mutual funds)|
+    bought and sold|outperform\w*|bottom-performing|top returns|top-performing|biggest winner|how do portfolios compare|should you bet|windfall|\d[\d,.]*% returns?""")
 # Not tips, but not worth a reader's time: live blogs, city price lists, one company's shares.
 NOISE = rx(r"""
-    live(?: updates?)?|today['’]?s gold rate|gold (?:and silver )?(?:rate|price)s? today|gold prices? (?:down|up) in|check (?:rates?|prices?) in|horoscope|quiz|web stories|photos?|
+    live(?: updates?)?|today['’]?s gold rate|prices? today|retail rates|gold (?:and silver )?(?:rate|price)s? today|gold prices? (?:down|up) in|check (?:rates?|prices?) in|horoscope|quiz|web stories|photos?|
     share price (?:history|crashes?|jumps?|falls?|rises?)|q[1-4] results?|(?:block|bulk) deals?|opening bell|closing bell|early trade|ahead of market|podcast|
-    paise|rupee|crude|oil prices?|natural gas|mcx|alumini?um|copper""")
+    paise|rupee|highlights|price in|8th pay|fitment|annual increment|social security|pensioners?|kerala pension|pension payments?|wants to retire|korean?|jitters|morning brief|
+    (?:shares?|stock) (?:jumps?|falls?|slides?|slips?|tumbles?|plunges?|recovers?|surges?|skyrockets?|crashes?|rebounds?)|bank stock|bribery|crude|oil prices?|natural gas|mcx|alumini?um|copper""")
 PAID = re.compile(r"brought to you by|sponsored|partner content|advertorial|brand ?(?:connect|post|studio)|impact feature", re.I)
 RULE = rx(r"""
-    sebi|rbi|cbdt|epfo|pfrda|irdai|amfi|govt|government|rules?|norms?|regulations?|guidelines|circular|tax(?:es|ed|ation)?|tds|ltcg|stcg|stt|deadlines?|last date|mandatory|
-    kyc|nomin(?:ee|ees|ation)|budget|bans?|banned|allows?|notif(?:y|ies|ied)|from (?:january|april) 1|starting january|compliance|limits?|claims?|penalt(?:y|ies)|frauds?|scams?|ponzi|probe""")
-MOVE = rx(r"""
-    ris(?:e|es|ing)|rose|falls?|fell|slips?|jumps?|surges?|slides?|sinks?|drops?|crash(?:es|ed)?|plunges?|rally|rallies|gains?|loses?|record|highs?|lows?|inflows?|outflows?|
-    interest rates?|rates?|returns?|yields?|subscribed|raises?|down|up|prices?|deepens|recovers?|tumbles?|aum""")
+    rules?|norms?|regulations?|regulatory|guidelines|circular|(?<!pre-)tax(?:es|ed|ation|able)?|tds|ltcg|stcg|stt|itr|pan|deadlines?|last date|mandatory|mandates?|kyc|
+    nomin(?:ee|ees|ation)|budget|bans?|banned|notif(?:y|ies|ied)|from (?:january|april) 1|compliance|frauds?|scams?|ponzi|cautions?|warns?""")
+LEARN = rx(r"""
+    how|what|why|which|when|where|who|should|can|vs|versus|explained|things|guide|steps?|need to know|you|your|mistakes?|calculat\w+|compared?|comparison|eligibility|key changes|outlook""")
 # Headlines that say opposite things are never the same story.
 UP, DOWN = rx(r"ris(?:e|es)|rose|jumps?|surges?|gains?|up|higher|rally|rallies|recovers?"), rx(r"falls?|fell|slips?|slides?|sinks?|drops?|down|lower|crash(?:es)?|tumbles?|plunges?")
 STOP = set("""a an the of to in on for and or with by at from is are be its it as how why what new says after over into can now has have will this
@@ -98,7 +102,7 @@ def judge(title, hint=None):
     own = next((k for k, r in OWN if r.search(title)), hint)
     if not own:
         return "skip", None
-    kind = "rule" if RULE.search(title) else "move" if MOVE.search(title) else "learn"
+    kind = "rule" if RULE.search(title) else "learn" if LEARN.search(title) else "move"
     return own, kind
 
 
@@ -140,12 +144,16 @@ def rank(s, now):
 
 
 def pick(stories, now):
-    """The best few per section, and no more than 4 from one publisher, so no newsroom fills a page."""
+    """The best few per section: one market move a day (three for IPOs) and at most 4 from one publisher."""
     out = []
     for own in IDS:
-        used, chosen = {}, []
+        used, days, chosen = {}, {}, []
         for s in sorted((s for s in stories if s["own"] == own), key=lambda s: -rank(s, now)):
+            day = (s["time"] + IST) // 86400
+            if s["kind"] == "move" and days.get(day, 0) >= (3 if own == "ipo" else 1):
+                continue
             if used.get(s["source"], 0) < 4 and len(chosen) < PER_SECTION:
+                days[day] = days.get(day, 0) + (s["kind"] == "move")
                 used[s["source"]] = used.get(s["source"], 0) + 1
                 chosen.append(s)
         out += chosen
