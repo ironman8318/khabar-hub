@@ -18,6 +18,7 @@
 | `KINDS`, `OTHER_KIND` | The label on a story. If `OTHER_KIND` is `None`, a story with no label is left out |
 | `WEIGHT`, `FADE_HOURS` | How much a kind of story counts, and how fast stories sink |
 | `DAILY_CAP` | Most stories of one kind per section per day |
+| `MANY` | `True` lets a reader follow several places, such as companies, and lets a headline name several. Set `many:1` in the page too |
 | `PLACES`, `PER_PLACE` | A second choice, such as state, IPL team or industry, and how many stories each keeps. Name it in the page with `placeName`, `placeAsk` and `placeText` |
 | `KEEP_DAYS`, `PER_SECTION`, `PER_SOURCE` | Days kept, stories per section, stories per publisher in a section |
 

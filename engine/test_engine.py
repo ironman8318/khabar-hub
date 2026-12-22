@@ -7,7 +7,7 @@ import collect as c
 NOW = 1797900000
 RSS = """<rss version="2.0"><channel><title>x</title>{}</channel></rss>"""
 ITEM = "<item><title>{}</title><link>{}</link><pubDate>{}</pubDate><description>{}</description></item>"
-W = {n: c.Words(n) for n in ("invest", "politics", "scams", "exams", "cricket", "health", "careers")}
+W = {n: c.Words(n) for n in ("invest", "market", "politics", "scams", "exams", "cricket", "health", "careers")}
 
 
 def feed(*items):
@@ -32,6 +32,24 @@ class Sorting(unittest.TestCase):
         self.check("invest", ("retire", "rule"), ["PPF, Sukanya Samriddhi Account holders alert: Govt to share PAN and ITR details with DEA"])
         self.check("invest", ("gold", "move"), ["Gold hits near three-week low; US inflation data in focus"])
         self.check("invest", ("bonds", "learn"), ["InvITs vs bonds: What investors need to know before investing"])
+
+    def test_market(self):
+        self.check("market", "bin", ["PSU stock under ₹100 jumps 13%: SJVN share price surges on heavy volumes; Navratna stock falls 23% in 2026 | Buy?",
+            "Small-cap stock jumps 15%; do you own this auto stock which was once owned by ace investor Dolly Khanna?", "Religare picks HAL among 10 names for its 2027 portfolio. Do you own any?"])
+        self.check("market", ("today", "down"), ["Sensex 300 points down, Nifty in red despite positive global cues", "Stock markets pare early gains on elevated domestic inflation reading, weak global trends"])
+        self.check("market", ("today", "up"), ["Sensex snaps 3-day slide on buying in healthcare, bank stocks, optimism over EU trade deal"])
+        self.check("market", ("money", "down"), ["Rupee falls 4 paise to close at 92.42 against US dollar"])
+        self.check("market", ("money", "news"), ["Indian bonds tiptoe as oil, US yields turn higher", "India bonds find footing after supply fears trigger selloff",
+            "India's 10-year G-sec yield may ease to 7.1% by December-end, 6.75-7% by March 2027: SBI"])
+        self.check("market", ("world", "down"), ["Asian markets slip after continued rally at Wall Street; KOSPI down over 1%"])
+        self.check("market", ("rules", "news"), ["Stock Market Holidays 2027: NSE, BSE Release Full List, Markets Shut On 10 Weekdays"])
+        self.check("market", ("moves", "news"), ["Kotak Mahindra Bank plans to raise up to ₹50,000 crore in FY28", "Titan Company to raise Rs 2,500 crore through NCDs"])
+        self.check("market", "skip", ["Nvidia troubles spur shareholder push for board accountability and lobbying"])
+
+    def test_a_market_headline_can_name_several_companies(self):
+        self.assertEqual(W["market"].place("IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026"), "infy wipro")
+        self.assertIsNone(W["market"].place("Rupee may weaken, says SBI Research"))
+        self.assertIsNone(W["market"].place("City Union Bank plans gold loan auctions for these four days"))
 
     def test_politics(self):
         self.check("politics", "bin", [
@@ -122,6 +140,11 @@ class Collect(unittest.TestCase):
         self.assertEqual(sum(s["top"] for s in data["stories"]), W["politics"].PER_SOURCE)
         self.assertEqual({s["place"] for s in data["stories"]}, {"br"})
         self.assertEqual(len(data["stories"]), 4)
+
+    def test_a_story_naming_two_companies_is_kept_once(self):
+        many = [(f"Infosys and Wipro win {w} contract number {n}", f"https://a.test/{n}", n, "") for n, w in enumerate("road school farm well port rail".split(), 1)]
+        urls = [s["url"] for s in self.run_feeds({"a": feed(*many)}, site="market")["stories"]]
+        self.assertEqual((len(urls), len(set(urls))), (5, 5))
 
     def test_opposite_news_is_not_joined(self):
         mk = lambda s, t: {"title": t, "source": s, "own": "gold", "time": NOW}
