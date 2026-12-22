@@ -40,6 +40,10 @@ Never change the address (`u`) of a page that is already published. Add a date o
 
 **To move to your own domain:** change `url` in `site.json` (keep the last `/`), and `name` if the brand changes, then run `python tools/share_images.py` to redraw the share pictures. Set the same domain in the repository under Settings, Pages.
 
+## Nightly review
+
+A scheduled Claude task reviews the sites every night and makes a few improvements. Its decisions and history are in `REVIEWS.md`. Before it publishes, it runs every test and `python3 tools/check_pages.py`, which opens each page on a small phone screen.
+
 ## Visitor counter
 
 `sites/shared/site/count.js` counts visits with [GoatCounter](https://www.goatcounter.com), without cookies. Put your GoatCounter code in `CODE` at the top of that file; while it is empty, nothing is counted. For each site you see:
