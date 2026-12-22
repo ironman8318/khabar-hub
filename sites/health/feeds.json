@@ -1,0 +1,18 @@
+[
+  {"source": "The Hindu", "url": "https://www.thehindu.com/sci-tech/health/feeder/default.rss"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/lifestyle/health/rssfeed.xml"},
+  {"source": "ETHealthWorld", "url": "https://health.economictimes.indiatimes.com/rss/topstories"},
+  {"source": "ETHealthWorld", "url": "https://health.economictimes.indiatimes.com/rss/policy"},
+  {"source": "ETPharma", "url": "https://pharma.economictimes.indiatimes.com/rss/topstories"},
+  {"source": "Mint", "url": "https://www.livemint.com/rss/science"},
+  {"source": "ThePrint", "url": "https://theprint.in/category/health/feed/"},
+  {"source": "CNBC-TV18", "url": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/healthcare.xml"},
+  {"source": "The Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/news/national/feeder/default.rss"},
+  {"source": "Deccan Herald", "url": "https://www.deccanherald.com/rss/india.rss"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/news/national/kerala/feeder/default.rss"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/news/national/tamil-nadu/feeder/default.rss"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/news/national/karnataka/feeder/default.rss"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/cities/rssfeed.xml"}
+]

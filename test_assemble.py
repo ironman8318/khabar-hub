@@ -11,7 +11,7 @@ class Assemble(unittest.TestCase):
             out = Path(tmp) / "_site"
             assemble.assemble(out)
             home = (out / "index.html").read_text(encoding="utf-8")
-            for path in ("money", "invest", "politics", "scams", "exams"):
+            for path in ("money", "invest", "politics", "scams", "exams", "cricket", "health", "careers"):
                 self.assertIn(f'href="./{path}/"', home)
                 self.assertTrue((out / path / "index.html").is_file())
             self.assertIn("<title>My money rules</title>", (out / "money/index.html").read_text(encoding="utf-8"))

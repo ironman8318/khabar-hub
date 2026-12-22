@@ -10,6 +10,9 @@ One repo for all the aggregator websites. Each has its own folder in `sites/`.
 | Political Khabar | `sites/politics` | `/politics/` |
 | Scam Khabar | `sites/scams` | `/scams/` |
 | Exam Khabar | `sites/exams` | `/exams/` |
+| Cricket Khabar | `sites/cricket` | `/cricket/` |
+| Health Khabar | `sites/health` | `/health/` |
+| Career Khabar | `sites/careers` | `/careers/` |
 
 AI Khabar is still in its own repo, `ai-khabar`, and will move here later. The front page links to it.
 

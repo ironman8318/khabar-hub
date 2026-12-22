@@ -7,7 +7,7 @@ import collect as c
 NOW = 1797900000
 RSS = """<rss version="2.0"><channel><title>x</title>{}</channel></rss>"""
 ITEM = "<item><title>{}</title><link>{}</link><pubDate>{}</pubDate><description>{}</description></item>"
-W = {n: c.Words(n) for n in ("invest", "politics", "scams", "exams")}
+W = {n: c.Words(n) for n in ("invest", "politics", "scams", "exams", "cricket", "health", "careers")}
 
 
 def feed(*items):
@@ -64,6 +64,29 @@ class Sorting(unittest.TestCase):
         for t in ["NDA faces tough seat-sharing negotiations in Uttar Pradesh as partners eye substantial share", "IIT Madras Researchers Develop Desalination System To Produce High-Purity Freshwater"]:
             self.assertNotIn(W["exams"].judge(t)[0], W["exams"].IDS, t)
 
+    def test_cricket(self):
+        self.check("cricket", "bin", ["IPL riches won't distract Baker from England duties, says Root", "'Everyone is watching': Vaibhav Sooryavanshi in focus as first international match in India awaits", "India vs Sri Lanka 1st T20I pitch report today: How have the Indian team performed"])
+        self.check("cricket", ("women", "result"), ["U-19 Women’s Asia Cup: India colts beat Sri Lanka by 65 runs to win title"])
+        self.check("cricket", ("ipl", "squad"), ["Ben Stokes appointed Kolkata Knight Riders captain for IPL 2027"])
+        self.check("cricket", ("world", "result"), ["New Zealand claim Adelaide cliffhanger for first test win over Australia in 15 years"])
+        self.check("cricket", "noise", ["Judgement Day ! Argentina court to deliver verdict in Maradona homicide trial on Tuesday"])
+        self.assertEqual(W["cricket"].place("Pooran appointed LSG captain"), "lsg")
+
+    def test_health(self):
+        self.check("health", "bin", ["Surgeon shares 7 gut-friendly habits people adopted in 2026 for better health", "10 home remedies to avoid swine flu", "Doctor explains if papaya really helps with constipation, bloating and indigestion"])
+        self.check("health", ("food", "alert"), ["FSSAI orders recall of India Gate basmati rice batch after fungicide found in sample"])
+        self.check("health", ("care", "rule"), ["Maha passes Bill to regulate hospitals, curbs hidden charges"])
+        self.check("health", ("outbreak", "alert"), ["China tells WHO of first MERS cases since 2015, including death"])
+        self.check("health", "skip", ["CPI(M)’s M.A. Baby takes veiled dig at A. Vijayaraghavan"])
+
+    def test_careers(self):
+        self.check("careers", ("layoffs", "cuts"), ["Canva lays off over 1,200 people amid slowing growth", "Microsoft offers voluntary exits to 60,000 employees: What's in it, who qualifies"])
+        self.check("careers", ("visa", "rule"), ["US tax rule hits H-1B families"])
+        self.check("careers", ("law", "rule"), ["Maharashtra finds POSH Act compliance gaps at 672 workplaces, issues show-cause notices"])
+        self.check("careers", ("hiring", "hire"), ["Black Box may hire 1,000 as data center orders grow"])
+        self.check("careers", "bin", ["India’s Gen Z hustle for a second paycheck in booming economy"])
+        self.assertEqual(W["careers"].place("TCS to hire 80% of workforce with digital, AI skills"), "it")
+
 
 class Collect(unittest.TestCase):
     def run_feeds(self, pages, site="invest", old=None, now=NOW, **extra):
@@ -111,11 +134,11 @@ class Pages(unittest.TestCase):
         for name, w in W.items():
             page = (c.SITES / name / "site/index.html").read_text(encoding="utf-8")
             block = page[page.index("sections:{"):]
-            self.assertEqual(set(re.findall(r"^ ?(\w+):\['", block[:block.index("\nart:")], re.M)), set(w.IDS), name)
+            self.assertEqual(set(re.findall(r"^ ?(\w+):\[['\"]", block[:block.index("\nart:")], re.M)), set(w.IDS), name)
             kinds = re.search(r"kinds:\{(.*?)\},\n", page, re.S)[1]
             self.assertEqual(set(re.findall(r"(\w+):\[", kinds)), {k for k, _ in w.KINDS} | ({w.OTHER_KIND} - {None}), name)
             if w.PLACES:
-                self.assertEqual(set(re.findall(r'\["(\w\w)", "', page)), {k for k, _ in w.PLACES}, name)
+                self.assertEqual(set(re.findall(r'\["(\w+)", "', page)), {k for k, _ in w.PLACES}, name)
 
 
 if __name__ == "__main__":

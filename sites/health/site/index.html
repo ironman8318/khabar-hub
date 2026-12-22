@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Health news for India: outbreaks, recalls, new rules and research. Miracle cures and tip lists are left out.">
+<title>Health Khabar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>:root{--ground:#ffa7bd;--deep:#3a0b1b}</style>
+<link rel="stylesheet" href="../shared/khabar.css">
+</head>
+<body>
+<noscript>This page needs JavaScript to show the news.</noscript>
+<script>
+window.SITE={
+key:'hk1',name:'Health Khabar',h1:'Health news without the miracle cures',
+sub:d=>d.binned?`Outbreaks, recalls, rules and real research. We threw out <b>${d.binned} "doctor shares 7 foods" ${d.binned==1?'story':'stories'}</b> from the last day.`:'Outbreaks, recalls, rules and real research. "Doctor shares 7 foods" stories are left out.',
+ask:'I care about',example:['outbreak','food','heart','care'],lead:'If you read one thing',fade:70000,
+kinds:{alert:['Alert','#cf1f3c',4],rule:['Rules and services','#0a6b52',2],explain:['Explained','#1558d6',2],study:['Research','#6a35c9',1],news:['News','#6b4a55',0]},
+foot:"News only, not medical advice. Don't start, stop or change a treatment because of a headline: ask your doctor. In an emergency, call 112. Headlines belong to the publishers we link to and are sorted automatically.",
+sections:{
+ outbreak:['Outbreaks and vaccines','Flu, dengue, TB and new alerts.','#a3162e','<circle cx="50" cy="50" r="24" fill="#fff"/><path d="M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="43" cy="44" r="6" fill="#ffb61e"/><circle cx="58" cy="56" r="5" fill="#ffb61e"/>'],
+ food:['Food safety','Recalls, fake food and labels.','#0a6b52','<path d="M20 40h60l-8 48H28z" fill="#fff"/><path d="M14 30h72v12H14z" fill="#ffb61e"/><path d="M42 54l16 20M58 54L42 74" stroke="#0a6b52" stroke-width="7" stroke-linecap="round"/><path d="M50 30c0-12 6-18 16-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>'],
+ medicine:['Medicines','Recalls, prices and approvals.','#1558d6','<g transform="rotate(-40 50 50)"><rect x="12" y="34" width="76" height="32" rx="16" fill="#fff"/><path d="M50 34h22a16 16 0 0 1 0 32H50z" fill="#ffb61e"/></g>'],
+ care:['Hospitals and schemes','AIIMS, Ayushman, CGHS and rules.','#6a35c9','<path d="M18 28h64v60H18z" fill="#fff"/><path d="M43 36h14v12h12v14H57v12H43V62H31V48h12z" fill="#6a35c9"/><path d="M36 12h28v16H36z" fill="#ffb61e"/>'],
+ heart:['Heart, diabetes and kidneys','Long-term conditions.','#c4175f','<path d="M50 86C22 66 10 50 10 34c0-12 9-20 20-20 9 0 16 5 20 13 4-8 11-13 20-13 11 0 20 8 20 20 0 16-12 32-40 52z" fill="#fff"/><path d="M18 48h18l7-14 10 26 8-12h20" fill="none" stroke="#c4175f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'],
+ cancer:['Cancer','Tests, treatments and care.','#8a5200','<path d="M50 10c-14 0-18 10-14 22l28 56h12L48 30c-2-6 0-8 2-8s4 2 2 8L24 88h12l28-56c4-12 0-22-14-22z" fill="#fff"/>'],
+ women:["Women's health",'Pregnancy, PCOS and more.','#0b6f86','<circle cx="50" cy="36" r="24" fill="none" stroke="#fff" stroke-width="10"/><path d="M50 60v32M35 78h30" stroke="#ffb61e" stroke-width="10" stroke-linecap="round"/>'],
+ kids:["Children's health",'Newborns, nutrition and vaccines.','#5b2fb0','<circle cx="50" cy="48" r="34" fill="#fff"/><circle cx="38" cy="46" r="4" fill="#3a0b1b"/><circle cx="62" cy="46" r="4" fill="#3a0b1b"/><path d="M38 60c7 8 17 8 24 0" fill="none" stroke="#3a0b1b" stroke-width="5" stroke-linecap="round"/><path d="M46 14c0-8 12-8 10 2" fill="none" stroke="#ffb61e" stroke-width="6" stroke-linecap="round"/>'],
+ mental:['Mind and brain','Mental health, dementia and more.','#2f4858','<path d="M50 14c20 0 34 13 34 30 0 12-6 19-14 24v20H42V78H32c-6 0-8-3-8-9v-9l-8-4 9-15c1-16 11-27 25-27z" fill="#fff"/><path d="M42 44c0-8 14-10 16 0 8 2 6 14-4 12-6 4-14-2-12-12z" fill="#ffb61e"/>']
+},
+art:`<svg viewBox="0 0 400 300" aria-hidden="true"><g class="fall" style="transform-origin:110px 70px"><path d="M52 58l22-26 42-6 40 14 8 34-26 26-50 6-34-18z" fill="#fff"/><path d="M116 26l-6 30 54 18M110 56l-52 18" fill="none" stroke="#c9d8cf" stroke-width="4"/><text x="108" y="82" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="20" fill="#cf1f3c" transform="rotate(-10 108 82)">MIRACLE</text></g>
+<g class="fall f2" style="transform-origin:285px 60px"><path d="M232 48l28-28 46-2 34 22 2 36-32 22-48-2-28-20z" fill="#ffe3a3"/><path d="M306 18l-14 26 50 30" fill="none" stroke="#d9b96a" stroke-width="4"/><text x="288" y="70" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="22" fill="#7a4a00" transform="rotate(9 288 70)">DETOX!</text></g>
+<g class="fall f3"><path d="M158 108l20-24 40-2 26 20 2 40h-86z" fill="#fff"/><text x="202" y="122" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="18" fill="#cf1f3c">7 FOODS</text></g>
+<path d="M112 138h176l-20 162H132z" fill="#3a0b1b"/><path d="M200 138h88l-20 162h-68z" fill="#25050f"/><rect x="100" y="124" width="200" height="24" rx="8" fill="#5d1a31"/><path d="M152 168l8 112M200 168v112M248 168l-8 112" stroke="#ffa7bd" stroke-width="7" stroke-linecap="round"/></svg>`
+};
+</script>
+<script src="../shared/khabar.js"></script>
+</body>
+</html>

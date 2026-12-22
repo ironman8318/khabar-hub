@@ -1,0 +1,15 @@
+[
+  {"source": "The Hindu", "url": "https://www.thehindu.com/sport/cricket/feeder/default.rss"},
+  {"source": "The Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/54829575.cms"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/cricket/rssfeed.xml"},
+  {"source": "NDTV Sports", "url": "https://feeds.feedburner.com/ndtvsports-cricket"},
+  {"source": "ESPNcricinfo", "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"},
+  {"source": "ESPNcricinfo", "url": "https://www.espncricinfo.com/rss/content/story/feeds/6.xml"},
+  {"source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/cricket/rss.xml"},
+  {"source": "Sportstar", "url": "https://sportstar.thehindu.com/cricket/feeder/default.rss"},
+  {"source": "Sportstar", "url": "https://sportstar.thehindu.com/cricket/ipl/feeder/default.rss"},
+  {"source": "Mint", "url": "https://www.livemint.com/rss/sports"},
+  {"source": "CricTracker", "url": "https://www.crictracker.com/feed/"},
+  {"source": "The Guardian", "url": "https://www.theguardian.com/sport/cricket/rss"},
+  {"source": "Deccan Herald", "url": "https://www.deccanherald.com/rss/sports.rss"}
+]
