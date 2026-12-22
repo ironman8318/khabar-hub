@@ -1,0 +1,8 @@
+careers: 33 stories shown of 33, 1 binned, 18 of 18 feeds working
+cricket: 58 stories shown of 183, 67 binned, 13 of 13 feeds working
+exams: 23 stories shown of 24, 6 binned, 14 of 14 feeds working
+health: 53 stories shown of 74, 16 binned, 16 of 16 feeds working
+invest: 72 stories shown of 244, 43 binned, 18 of 18 feeds working
+politics: 100 stories shown of 195, 98 binned, 29 of 29 feeds working
+  FAILED The420 https://the420.in/feed/ HTTPError: HTTP Error 415: Unsupported Media Type
+scams: 9 stories shown of 9, 0 binned, 35 of 36 feeds working
