@@ -26,21 +26,28 @@ Ideas that need a yes: a new web address, anything that costs money, ads, logins
 Good points that were not done yet, best first.
 
 - One "My feed" page that mixes a reader's choices from all the sites. Suggested 22 December 2026.
-- Exam Khabar: put a last date that falls today above older news. On 22 December "First up" was yesterday's CLAT story while UPSC NDA and CDS forms closed that day.
 - Political Khabar: "Coming up" is given to any headline with the word "to", so some ordinary news gets it.
 - Join the same event across two sections, such as the RBI bond rules in both Bonds and Stocks on Investment Khabar.
-- Career Khabar: thin sections on some days (one story in Pay, two in Office). Look for a better source.
+- Career Khabar: thin sections on some days (one story in Pay, two in Office). Look for a better source. The SpiceJet pay protest also sits in both Pay and Your rights at work.
+- Cricket Khabar: one record fills a section. On 22 December six of the ten Women stories were about Smriti Mandhana's ranking or her century.
+- Change the brand name to "Matlab Ki News", best done together with the new web address once the owner has bought it.
 
 ## Said no
 
 Points that were considered and turned down, with the reason.
 
 - Live headlines on every front page card: ten more headlines is the plain feed the owner does not want, and it would slow the first page. "My feed" is the better answer.
-- Joining reports when only a name and a few words match: it hid real news under the wrong story, such as one bank's new deposit under a comparison of all banks.
+- Joining reports when only a name and a few words match: it hid real news under the wrong story, such as one bank's new deposit under a comparison of all banks. (Exam reports may join on the exam's name and the same label, because two different exams are now always kept apart.)
+- Changing the brand name before the web address is bought: readers would see one name on the page and another in the link, and the address could still be taken. 23 December 2026.
 
 ## Log
 
 Newest first: date, what changed, why, and the commit.
+
+**23 December 2026.** Pictures: front page, Market, Career and Exam. Used Exam Khabar as a reader, with choices saved earlier. Read the headlines of all eight news sites; every source was working.
+- Exam Khabar shows the last date to apply on each story. A last date that is today or tomorrow goes on top, and an "Apply" story goes away once its date has passed or a newer report extends it. Just after midnight the site still said "Last date to apply today" for UPSC NDA and CDS forms that had closed, while CMAT, closing that day, was hidden. The dates come from the news reports, and the page still asks readers to confirm them. Commit "Show the last date to apply".
+- Exam Khabar repeats itself less: two reports of the same step of the same exam join (CUET PG, UPSC NDA and ICAI CA went from two cards to one each). Same commit.
+- Corrected word lists now reach stories that are already saved. Before, an old section or company stuck for days: City Union Bank stories showed under Bank of Baroda and PNB, and a Google court settlement sat in Visas. Also fixed: a hiring freeze labelled "Hiring", a share price target, a CEO's life story in IPOs, and a study on fewer deaths labelled "Alert". Commit "Let corrected word lists reach saved stories".
 
 **22 December 2026.** Pictures: front page, Political, Scam, Exam and My money rules. Used Political Khabar as a reader. Read the headlines of all eight news sites; every source was working.
 - Repeated stories: reports of one event in different words now join into one card, using the closest match (in a trial on tonight's news, Karnataka's delimitation vote went from three cards to two and Steve Smith's PSL deal from four to two). Exam and deposit headlines that only share stock phrases stay apart. Commit "Join more reports of the same event".
