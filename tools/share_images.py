@@ -3,8 +3,8 @@
 Run it after changing a site's name, headline or drawing, or the brand name in site.json:
     pip install playwright && playwright install chromium && python tools/share_images.py
 """
+import base64
 import json
-import os
 import re
 from pathlib import Path
 
@@ -13,7 +13,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent.parent
 OUT = ROOT / "sites/shared/site/share"
 HUB = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))["name"]
-FONTS = os.environ.get("FONT_CSS") or '@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Mukta:wght@700&display=swap");'
+FACE = '@font-face{{font-family:"{}";font-weight:{};src:url(data:font/woff2;base64,{})}}'
+FONTS = "".join(FACE.format(name, weight, base64.b64encode((ROOT / "tools/fonts" / file).read_bytes()).decode()) for name, weight, file in
+                (("Baloo 2", 800, "baloo-2-latin-800-normal.woff2"), ("Mukta", 700, "mukta-latin-700-normal.woff2")))
 PAGE = """<!doctype html><meta charset="utf-8"><style>{fonts}
 *{{box-sizing:border-box;margin:0}}body{{width:1200px;height:630px;background:{ground};color:{deep};display:grid;grid-template-columns:660px 1fr;gap:20px;padding:56px 0 0 64px;overflow:hidden;font-family:"Baloo 2",sans-serif;font-weight:800}}
 .n{{font-size:44px;line-height:1.1}}h1{{font-size:{size}px;line-height:1.04;margin-top:26px;text-wrap:balance}}.b{{position:absolute;left:64px;bottom:44px;font:700 30px Mukta,sans-serif}}
