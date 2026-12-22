@@ -164,6 +164,44 @@ class Collect(unittest.TestCase):
         self.assertEqual(kept(), {})  # the saved section and company were wrong, and nothing else supports them
         self.assertEqual(kept(hint="ipo"), {"A qu": "ipo"})
 
+    def test_last_dates(self):
+        noon = 1797921000  # 22 December 2026 in India
+        for want, title, text in [
+            ("2026-12-22", "UPSC NDA 1 2027: Application window closes today for 394 vacancies, check direct link, eligibility and fee", ""),
+            ("2026-12-22", "UPSC CDS, NDA I Exam 2027: Last date to apply today at upsc.gov.in, exam to be held in April", ""),
+            ("2026-12-23", "CMAT 2027: Registration date extended till December 23, apply at cmat.nta.nic.in", ""),
+            ("2027-01-25", "IIT Mandi begins admission for MBA in Data Science and Artificial Intelligence program, apply till January 25", ""),
+            ("2026-12-24", "RPSC Special Education Lecturer Exam 2026: Answer key out for 121 posts, objections open until December 24", ""),
+            ("2027-01-06", "NLC Apprentice Recruitment 2026: Registration for 544 posts begins tomorrow", "Applications open December 23 for 544 apprentice positions, with a deadline of January 6, 2027."),
+            ("2027-01-11", "CUET PG 2027: Registration begins", "Applicants can submit forms by January 11 or pay a late fee through January 15."),
+            # A date that is not a last date to act.
+            (None, "Odisha Police SI Admit Card 2026 out: Exam on December 26 and 27, check hall ticket download steps", ""),
+            (None, "CAT 2026 result expected soon; check scorecard date", "The CAT 2026 result is expected by January 4."),
+            (None, "Bihar Board 12th Exam 2027 Timetable released", "Class 12 exams are scheduled for February 1-12, 2027."),
+            (None, "CMAT 2027 registration: earlier window ended", "Registration was to close on December 20."),
+        ]:
+            self.assertEqual(c.last_date(title, text, noon), want, title)
+
+    def test_the_last_date_shows_until_it_has_passed(self):
+        noon = 1797921000
+        old = {"stories": []}
+        for n, (t, s) in enumerate([("CMAT 2027 registration open: last date is December 22", "a"), ("CMAT 2027: registration date extended till December 23, apply now", "b"), ("RPSC Exam 2026: Answer key out, objections open until December 22", "a")]):
+            own, kind = W["exams"].judge(t)
+            old["stories"].append({**c.make(t, f"https://a.test/{n}", s, noon - 90000 + n, "", own, kind, None), "also": []})
+        at = lambda day: {s["title"][:4]: s["end"] for s in self.run_feeds({"z": None}, site="exams", old=old, now=noon + day * 86400)["stories"]}
+        self.assertEqual(at(0), {"CMAT": "2026-12-23", "RPSC": "2026-12-22"})  # the newer report knows about the extension
+        self.assertEqual(at(2), {"RPSC": "2026-12-22"})  # too late to apply, but the answer key is still out
+
+    def test_reports_of_one_exam_step_join(self):
+        def joined(*titles):
+            made = [c.make(t, f"https://{n}.test/", f"s{n}", NOW + n, "", *W["exams"].judge(t), None) for n, t in enumerate(titles)]
+            return len(c.group(made, W["exams"].SAME))
+        self.assertEqual(joined("CUET PG 2027: Registration begins at nta.gov.in/exams/cuet-pg/, direct link, exam dates here", "CUET PG 2027 registration open: Check application deadline, exam schedule, fees and eligibility"), 1)
+        self.assertEqual(joined("UPSC CDS, NDA I Exam 2027: Last date to apply today at upsc.gov.in, exam to be held in April", "UPSC NDA 1 2027: Application window closes today for 394 vacancies, check direct link, eligibility and fee"), 1)
+        self.assertEqual(joined("CLAT 2027 counselling process on hold amid row over final answer key and results", "Delhi HC issues notice on plea seeking fresh CLAT-UG answer key, revised results"), 2)
+        self.assertEqual(joined("CUET PG 2027 registration open: Check application deadline and fees", "CUET UG 2027 registration open: Check application deadline and fees"), 2)
+        self.assertEqual(joined("GATE 2027 admit card released, direct link to check here", "JEE Main 2027 admit card released, direct link to check here"), 2)
+
     def test_a_state_keeps_stories_that_miss_the_main_sections(self):
         many = [(f"Bihar cabinet approves scheme number {n} for {w}", f"https://a.test/{n}", n, "") for n, w in enumerate("roads schools farms wells".split(), 1)]
         data = self.run_feeds({"a": feed(*many)}, site="politics")

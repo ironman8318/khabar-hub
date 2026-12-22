@@ -98,7 +98,7 @@ const siteData=folder=>{ // the window.SITE settings inside a news page, and its
  new Function('window',s.slice(s.indexOf('window.SITE='),s.indexOf('</script>',s.indexOf('window.SITE='))))(w);
  return {...w.SITE,ground:s.match(/--ground:(#\w+)/)[1],deep:s.match(/--deep:(#\w+)/)[1]};
 };
-const newsOf=folder=>{try{return json(`sites/${folder}/site/data/news.json`)}catch{return {updated:0,binned:0,stories:[]}}};
+const newsOf=folder=>{try{const n=json(`sites/${folder}/site/data/news.json`);return {...n,stories:n.stories.filter(s=>s.kind!='apply'||!s.end||s.end>=TODAY)}}catch{return {updated:0,binned:0,stories:[]}}};
 
 // ---- Scam guides
 function scams(){

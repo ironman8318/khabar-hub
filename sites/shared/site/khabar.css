@@ -41,6 +41,7 @@ main{padding-block:36px 52px}
 .tile svg{width:62px;height:62px;margin:-4px 0 6px -5px}
 .tile h2{font-size:25px}
 .tile p{margin-top:auto;padding-top:12px;font-size:15.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.end{color:#1b1b1b;background:#ffd34d;font-size:14px;padding:1px 11px;border-radius:99px}
 .new{position:absolute;right:14px;top:14px;background:#fff;color:var(--deep);font-weight:700;font-size:14px;border-radius:99px;padding:2px 11px}
 .sec{background:var(--c);color:#fff}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-block:10px 4px;scrollbar-width:none}

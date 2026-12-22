@@ -4,6 +4,7 @@ Run:  python engine/collect.py [site ...]
 See engine/README.md for the settings.
 """
 import calendar
+import datetime
 import hashlib
 import html
 import importlib.util
@@ -26,7 +27,7 @@ SNIPPET_CHARS = 180
 IST = 19800  # India time, seconds ahead of UTC
 USER_AGENT = "KhabarHubBot/1.0 (RSS news reader)"
 DEFAULTS = {"MUST": None, "BIN": None, "BIN_IF": None, "NOISE": None, "KINDS": [], "OTHER_KIND": "news", "WEIGHT": {}, "DAILY_CAP": {},
-            "BIN_ANY": True, "PLACES": [], "MANY": False, "PER_PLACE": 6, "KEEP_DAYS": 7, "PER_SECTION": 9, "PER_SOURCE": 4, "FADE_HOURS": 12}
+            "BIN_ANY": True, "PLACES": [], "MANY": False, "PER_PLACE": 6, "KEEP_DAYS": 7, "PER_SECTION": 9, "PER_SOURCE": 4, "FADE_HOURS": 12, "SAME": None, "LAST_DATE": False}
 
 
 def rx(pattern):
@@ -56,7 +57,7 @@ class Words:
         self.SECTIONS = [(k, rx(p)) for k, p in module.SECTIONS]
         self.PLACES = [(k, rx(p)) for k, p in self.PLACES]
         self.KINDS = [(k, rx(p)) for k, p in self.KINDS]
-        self.MUST, self.BIN, self.NOISE = (rx(p) if p else None for p in (self.MUST, self.BIN, self.NOISE))
+        self.MUST, self.BIN, self.NOISE, self.SAME = (rx(p) if p else None for p in (self.MUST, self.BIN, self.NOISE, self.SAME))
         self.IDS = [k for k, _ in self.SECTIONS]
 
     def judge(self, title, hint=None):
@@ -107,14 +108,22 @@ def words(title):
     return frozenset(out)
 
 
-def same_event(a, b):
-    """How alike two headlines are, from 0 (different news) to 1."""
+def named(names, story):
+    return {n.lower() for n in names.findall(story["title"])} if names else set()
+
+
+def same_event(a, b, names=None):
+    """How alike two headlines are, from 0 (different news) to 1. Two that share one of `names`, such as an exam, and a label need less in common."""
     if a["source"] == b["source"] or a["own"] != b["own"] or abs(a["time"] - b["time"]) > 2 * 86400:
         return 0
     ta, tb = a["title"], b["title"]
     x, y = words(ta), words(tb)
     both = len(x & y)
-    if both < 4 or both / min(len(x), len(y)) < (0.6 if both == 4 else 0.5):
+    na, nb = named(names, a), named(names, b)
+    if na and nb and not na & nb:  # CUET PG and CUET UG
+        return 0
+    alike = a.get("kind") == b.get("kind") and both >= 3 and bool(na & nb)
+    if not alike and (both < 4 or both / min(len(x), len(y)) < (0.6 if both == 4 else 0.5)):
         return 0
     nums = lambda t: set(re.findall(r"\d[\d,.]*\d|\d", t)) - {"2026", "2027"}  # a shared year proves nothing
     if nums(ta) and nums(tb) and not nums(ta) & nums(tb):
@@ -124,23 +133,56 @@ def same_event(a, b):
     return 0 if clash else both / min(len(x), len(y))
 
 
-def group(articles):
+def group(articles, names=None):
     """Joins reports of one event from different publishers. The earliest leads."""
     stories = []
     for a in sorted(articles, key=lambda a: (a["time"], a["url"])):
         free = [s for s in stories if a["source"] not in {s["source"], *(x["source"] for x in s["also"])}]
-        home = max(free, key=lambda s: same_event(s, a), default=None)
-        if home and same_event(home, a):
-            home["also"].append({k: a[k] for k in ("source", "url", "title", "time")})
+        home = max(free, key=lambda s: same_event(s, a, names), default=None)
+        if home and same_event(home, a, names):
+            home["also"].append({k: a[k] for k in ("source", "url", "title", "time", "end") if k in a})
             home["place"] = home["place"] or a["place"]
         else:
             stories.append({**a, "also": []})
     return stories
 
 
+MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+MONTH = rf"({'|'.join(MONTHS)})[a-z]*\.?"
+CLOSES = r"\b(?:till|until|(?<!declared )(?<!released )(?<!announced )(?<!expected )by|before|close[sd]? on|closes?|clos(?:e|ing) date(?: is)?|ends? on|deadline (?:of|is)|last date (?:is|to \w+(?: online)? is))"
+LAST = re.compile(rf"{CLOSES} (?:{MONTH} (\d{{1,2}})\b|(\d{{1,2}})(?:st|nd|rd|th)? {MONTH})(?:,? (20\d\d))?", re.I)
+LAST_TODAY = re.compile(r"\blast (?:date|day)\b[^.:;]*\btoday\b|\b(?:closes?|ends?) today\b|\btoday is the last (?:date|day)\b", re.I)
+FORMS = re.compile(r"\b(?:appl(?:y|ications?)|regist\w+|forms?|objections?|deadline|last date)\b", re.I)
+
+
+def india_day(stamp):
+    return datetime.datetime.fromtimestamp(stamp + IST, datetime.timezone.utc).date()
+
+
+def last_date(title, text, when):
+    """The last date to act that a report gives, as "2026-12-23", or None. Only a sentence about applying or objecting counts."""
+    day = india_day(when)
+    for sentence in [title, *re.split(r"(?<=[a-z\d]\.) ", text)]:
+        if not FORMS.search(sentence):
+            continue
+        if LAST_TODAY.search(sentence):
+            return day.isoformat()
+        for m in LAST.finditer(sentence):
+            month, number = MONTHS.index((m[1] or m[4]).lower()) + 1, int(m[2] or m[3])
+            try:
+                ends = [datetime.date(y, month, number) for y in ([int(m[5])] if m[5] else [day.year, day.year + 1])]
+            except ValueError:  # 31 February
+                continue
+            end = next((d for d in ends if 0 <= (d - day).days < 120), None)  # a date already gone was the old one
+            if end:
+                return end.isoformat()
+    return None
+
+
 def pick(stories, now, w):
     """The best few per section, then the best few per place. Publishers and repetitive kinds are capped."""
-    rank = lambda s: 3 * len(s["also"]) + w.WEIGHT.get(s["kind"], 0) - (now - s["time"]) / (w.FADE_HOURS * 3600)
+    soon = {india_day(now + d * 86400).isoformat() for d in (0, 1)}
+    rank = lambda s: 6 * (s.get("end") in soon) + 3 * len(s["also"]) + w.WEIGHT.get(s["kind"], 0) - (now - s["time"]) / (w.FADE_HOURS * 3600)
     ordered, out, taken = sorted(stories, key=lambda s: -rank(s)), [], set()
     for own in w.IDS:
         used, days, count = {}, {}, 0
@@ -222,7 +264,21 @@ def collect(feeds, w, old=None, now=None, get=download):
                 a["place"] = a["place"] or arts[a["url"]]["place"]
             arts[a["url"]] = a
     binned = {url for _, b, _ in results for url, when in b if now - when < 86400}
-    stories = group(arts.values())
+    if w.LAST_DATE:
+        for s in old.get("stories", []):  # a date from a summary that is no longer saved
+            for a in [s, *s.get("also", [])]:
+                if a.get("end") and a["url"] in arts:
+                    arts[a["url"]]["end"] = a["end"]
+        for a in arts.values():
+            a["end"] = last_date(a["title"], a["text"], a["time"]) or a.get("end")
+    stories = group(arts.values(), w.SAME)
+    if w.LAST_DATE:
+        today = india_day(now).isoformat()
+        for s in stories:
+            s["end"] = max((a for a in [s, *s["also"]] if a["end"]), key=lambda a: a["time"], default=s)["end"]  # the newest report knows about an extension
+        stories = [s for s in stories if s["kind"] != "apply" or not s["end"] or s["end"] >= today]  # too late to apply
+        extended = lambda s, n: n["kind"] == s["kind"] == "apply" and s["end"] and n["end"] and n["end"] > s["end"] and n["time"] > s["time"] and named(w.SAME, s) & named(w.SAME, n)
+        stories = [s for s in stories if not any(extended(s, n) for n in stories)]
     status = [{"source": f["source"], "url": f["url"], "ok": r[2] is None, "error": r[2]} for f, r in zip(feeds, results)]
     return {"updated": now, "binned": len(binned), "total": len(stories), "feeds": status, "stories": pick(stories, now, w)}
 

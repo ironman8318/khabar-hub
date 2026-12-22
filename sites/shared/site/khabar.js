@@ -14,11 +14,13 @@ const of=k=>k=='place'?news.stories.filter(here).sort((a,b)=>b.time-a.time):news
 const name=k=>k=='place'&&picks.length&&!C.many?label(picks[0]):S[k][0];
 const mineSecs=()=>{const l=own.length?Object.keys(C.sections).filter(k=>own.includes(k)):[];return !picks.length?l:C.many?['place',...l]:[...l,'place']};
 const ico=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${S[k][3]}</svg>`;
-const meta=s=>{const k=C.kinds[s.kind]||['News','#5a5a66'];return `<div class="meta"><span class="k" style="background:${k[1]}">${k[0]}</span><span>${esc(s.source)}${s.also.length?` and ${s.also.length} more`:''}</span><span>${ago(s.time)}</span></div>`};
+const day=()=>new Date(Date.now()+198e5).toISOString().slice(0,10),left=s=>s.end?Math.round((Date.parse(s.end)-Date.parse(day()))/864e5):NaN; // days to the last date, in India
+const end=s=>{const n=left(s);return n>=0?`<b class="end">${n>1?'Last date '+new Date(s.end).toLocaleDateString('en-IN',{day:'numeric',month:'long',timeZone:'UTC'}):n?'Last day tomorrow':'Last day today'}</b>`:''};
+const meta=s=>{const k=C.kinds[s.kind]||['News','#5a5a66'];return `<div class="meta"><span class="k" style="background:${k[1]}">${k[0]}</span><span>${esc(s.source)}${s.also.length?` and ${s.also.length} more`:''}</span><span>${ago(s.time)}</span>${end(s)}</div>`};
 const top=()=>`<div class="in top"><a class="logo" href="#">${C.name}</a><a href="../">All sites</a></div>`;
 function home(){
  const secs=mineSecs(),pool=news.stories.filter(s=>s.top!==0&&own.includes(s.own)||here(s)),now=Date.now()/1000;
- const sc=s=>3*s.also.length+((C.kinds[s.kind]||[])[2]||0)-(now-s.time)/(C.fade||36000),lead=[...pool].sort((a,b)=>sc(b)-sc(a))[0];
+ const sc=s=>(left(s)>=0&&left(s)<2?8:0)+3*s.also.length+((C.kinds[s.kind]||[])[2]||0)-(now-s.time)/(C.fade||36000),lead=[...pool].sort((a,b)=>sc(b)-sc(a))[0];
  return `<header class="ground band">${top()}<div class="in hero"><div><h1>${C.h1}</h1><p>${C.sub(news)}</p></div><div class="bin">${C.art}</div></div></header>
  <div class="own band"><div class="in"><h2>${C.ask}</h2><div class="ch">${Object.keys(C.sections).map(k=>`<button type="button" data-own="${k}" aria-pressed="${own.includes(k)}">${S[k][0]}</button>`).join('')}</div>${C.places?`<label for="place">${S.place[0]} <select id="place"><option value="">${C.placeAsk||'Choose your state'}</option>${C.places.filter(p=>!C.many||!picks.includes(p[0])).map(p=>`<option value="${p[0]}" ${p[0]==picks[0]?'selected':''}>${p[1]}</option>`).join('')}</select></label>${C.many&&picks.length?`<div class="ch">${picks.map(k=>`<button type="button" data-drop="${k}" aria-pressed="true" aria-label="Remove ${label(k)}">${label(k)} ×</button>`).join('')}</div>`:''}`:''}${mine?'':'<p>These are an example. Tap to make it yours.</p>'}</div></div>
  <main class="band"><div class="in">${C.help||''}${lead?`<h2>${C.lead}</h2><a class="lead" href="${link(lead.url)}" target="_blank" rel="noopener">${meta(lead)}<h3>${esc(lead.title)}</h3><p>${esc(lead.text)}</p></a>`:''}${secs.length?`<h2>Your sections</h2><div class="tiles">${secs.map(k=>{const l=of(k),n=l.filter(s=>s.time>(seen[k]||0)).length;return `<a class="tile" style="--c:${S[k][2]}" href="#${k}">${seen[k]&&n?`<span class="new">${n} new</span>`:''}${ico(k)}<h2>${name(k)}</h2><p>${esc(l[0]?.title||(C.guide?S[k][1]:'Nothing new right now.'))}</p></a>`}).join('')}</div>`:'<p class="wait">Pick at least one to see its news.</p>'}${C.more?`<h2 class="handy">${C.more[0]}</h2><ul class="links">${C.more[1].map(m=>`<li><a href="./${m[1]}/">${esc(m[0])}</a></li>`).join('')}</ul>`:''}</div></main>`;
@@ -39,7 +41,7 @@ function draw(){
  if(v){seen[v]=Math.max(seen[v]||0,...of(v).map(s=>s.time));save()}
 }
 async function load(){
- try{const r=await fetch('./data/news.json',{cache:'no-cache'});if(!r.ok)throw 0;news=await r.json();
+ try{const r=await fetch('./data/news.json',{cache:'no-cache'});if(!r.ok)throw 0;news=await r.json();news.stories=news.stories.filter(s=>s.kind!='apply'||!(left(s)<0)); // too late to apply
   $('upd').textContent='Last updated '+new Date(news.updated*1000).toLocaleString('en-IN',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'.';
   const h=(Date.now()/1000-news.updated)/3600;$('late').hidden=h<8;$('late').textContent=`This news is ${Math.round(h)} hours old. The automatic update may be delayed.`}
  catch(e){fail=1}
