@@ -10,7 +10,7 @@ for(const work of ['sal','free'])for(const itr of ['yes','no','na'])for(const re
  for(const bank of [[],Object.keys(SMS)])for(const card of [[],['atlas','magnus','burg','hdfcupi','kotak','bob','canara','sbidc']])profiles.push({work,itr,reg,loan,bank,card});
 if(!real(CHECKED))bad.push('CHECKED is not a real date');
 for(const [k,v] of Object.entries(SMS))if(!real(v[1]))bad.push(`SMS ${k}: not a real date`);
-const ids=new Set();
+const ids=new Set(),us=new Set();
 for(const r of R){
  if(ids.has(r.id))say(r,'id used twice');ids.add(r.id);
  if(!['tax','bank','cards','pf','loans'].includes(r.g))say(r,'unknown section');
@@ -22,11 +22,15 @@ for(const r of R){
   if(![0,1].includes(r.o))say(r,'o must be 0 or 1');
   if(r.o&&!r.s.some(s=>OFFICIAL.test(new URL(s[1]).hostname)))say(r,'marked official without an official link');
  }
- for(const k of ['t','b','f','a',...(['due','chg'].includes(r.k)?['h']:[])])if(!r[k])say(r,k+' is empty');
+ for(const k of ['t','b','f','a','u','q','w',...(['due','chg'].includes(r.k)?['h']:[])])if(!r[k])say(r,k+' is empty');
+ if(!/^[a-z0-9-]+$/.test(r.u||''))say(r,'u must be small letters, numbers and dashes');
+ if(us.has(r.u)||r.u=='all')say(r,'u is already used');us.add(r.u);
+ if((r.q||'').length>75)say(r,'q is too long for a search result');
+ for(const x of r.m||[])if(x.length!=2||!x[0].endsWith('?')||!x[1])say(r,'each m needs a question and an answer');
  if((r.b||'').length>70)say(r,'b is too long for the card');
  if((r.f||'').length>22)say(r,'f is too long for the card');
  for(const s of r.s||[])if(!s[1].startsWith('https://'))say(r,'source is not https');
- if(/[<>]/.test([r.t,r.b,r.f,r.x,r.a,r.h].join('')))say(r,'contains HTML');
+ if(/[<>]/.test([r.t,r.b,r.f,r.x,r.a,r.h,r.q,r.w,...(r.m||[]).flat()].join('')))say(r,'contains HTML');
  if(!profiles.some(p=>r.on(p)))say(r,'no reader would ever see it');
 }
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}

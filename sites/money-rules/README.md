@@ -16,6 +16,8 @@ Each rule is one entry in the `R` list.
 | `x`, `a` | What changes, what to do |
 | `o` | `1` only if you read it on the regulator's, government's or bank's own page. `0` shows "News reports" |
 | `s` | Source links |
+| `u`, `q`, `w` | Its own page: the address, the title and who it is for. Never change `u` once published, because search engines and shared links point to it |
+| `m` | Optional questions and answers for that page. Same rule: only what the source says |
 
 SMS alert dates are per bank, in the `SMS` list.
 

@@ -1,0 +1,95 @@
+{
+ "checked": "2026-12-22",
+ "u": "stock-market-holidays-2027",
+ "q": "Stock market holidays 2027: NSE and BSE closed on these 10 days",
+ "src": [
+  [
+   "NSE circular 179/2026",
+   "https://nsearchives.nseindia.in/content/circulars/FAOP78112.pdf"
+  ],
+  [
+   "INDmoney on the BSE list",
+   "https://www.indmoney.com/blog/stocks/stock-market-holidays-2027-announced-by-nse-and-bse"
+  ]
+ ],
+ "closed": [
+  [
+   "2027-01-26",
+   "Republic Day"
+  ],
+  [
+   "2027-03-10",
+   "Eid ul-Fitr"
+  ],
+  [
+   "2027-03-22",
+   "Holi"
+  ],
+  [
+   "2027-03-26",
+   "Good Friday"
+  ],
+  [
+   "2027-04-14",
+   "Ambedkar Jayanti"
+  ],
+  [
+   "2027-04-15",
+   "Ram Navami"
+  ],
+  [
+   "2027-04-19",
+   "Mahavir Jayanti"
+  ],
+  [
+   "2027-05-17",
+   "Bakri Eid"
+  ],
+  [
+   "2027-06-16",
+   "Muharram"
+  ],
+  [
+   "2027-10-29",
+   "Diwali (Laxmi Pujan)"
+  ]
+ ],
+ "weekend": [
+  [
+   "2027-03-06",
+   "Mahashivratri"
+  ],
+  [
+   "2027-05-01",
+   "Maharashtra Day"
+  ],
+  [
+   "2027-08-15",
+   "Independence Day"
+  ],
+  [
+   "2027-09-04",
+   "Ganesh Chaturthi"
+  ],
+  [
+   "2027-10-02",
+   "Gandhi Jayanti"
+  ],
+  [
+   "2027-10-09",
+   "Dussehra"
+  ],
+  [
+   "2027-10-30",
+   "Diwali Balipratipada"
+  ],
+  [
+   "2027-11-14",
+   "Guru Nanak Jayanti"
+  ],
+  [
+   "2027-12-25",
+   "Christmas"
+  ]
+ ]
+}

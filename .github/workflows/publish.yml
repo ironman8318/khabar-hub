@@ -46,6 +46,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
       - run: python assemble.py
+      - run: node pages.mjs
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

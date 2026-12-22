@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Indian money rule changes that affect you: tax, PF, UPI, cards and loans, with what to do and by when.">
-<title>My money rules</title>
+<title>My money rules: tax, PF, UPI and card changes in India</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1020);--ink:light-dark(#2a0f2e,#fbeefc);--soft:light-dark(#67506b,#c9b3cd);--card:light-dark(#fff,#2a1a30);--line:light-dark(#e6d9e8,#47324e);--sun:#ffb61e;--plum:#2a0f2e;--red:#cf1f3c}
@@ -97,7 +97,7 @@ summary{grid-template-columns:62px minmax(0,1fr);gap:4px 14px}.leaf{grid-row:spa
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><header class="sun band"><div class="in top"><span class="logo">My money rules</span></div><div class="in" style="padding-block:28px 40px"><h1>Money rule changes in India that affect you</h1><p style="margin-top:12px">Tax, PF, UPI, cards and loans, with what to do and by when. <a style="color:inherit" href="./all/">See every rule</a></p></div></header></div>
 <footer class="band"><div class="in"><p>General information, not tax, legal or financial advice. Rules checked on <span id="chk"></span>. "Official" means we read the regulator's, the government's or the bank's own page. "News reports" means we could not, so check with your bank first.</p><p>Your answers stay in this browser.</p></div></footer>
 <script src="./rules.js"></script>
 <script>
@@ -147,10 +147,10 @@ function home(){
  ${p.own?'':`<div class="demo band"><div class="in"><span>You're seeing an example: salaried, HDFC Bank, return filed.</span><button type="button" data-quiz>Make it mine in 6 questions</button></div></div>`}
  <main class="band"><div class="in"><div class="score"><h2>Pick what you care about</h2><p>${dn} of ${m.length} sorted</p></div><div class="bar"><i style="width:${m.length?dn/m.length*100:0}%"></i></div>
  <div class="tiles" data-n="${secs.length}">${secs.map(k=>{const l=m.filter(r=>r.g==k),o=l.filter(r=>!isDone(r)),f=o[0];return `<a class="tile" style="--c:${S[k][2]}" href="#${k}">${ico(k)}<h2>${S[k][0]}</h2><p>${f?`<b>${when(f)}</b>${f.t}`:'<b>All sorted</b>'}</p></a>`}).join('')}</div>
- <p class="skip">We checked ${R.length} changes. ${R.length-m.length} don't affect you, so we left them out.</p></div></main>`;
+ <p class="skip">We checked ${R.length} changes. ${R.length-m.length} don't affect you, so we left them out. <a style="color:inherit" href="./all/">See all of them</a></p></div></main>`;
 }
 const card=r=>{const k=kind(r),t=r.d&&D(r.d);return `<details class="${k=='due'?'due':''} ${isDone(r)?'done':''}" data-id="${r.id}" ${openId==r.id?'open':''}><summary><div class="leaf"><span>${k=='wait'?'Date':MON(t)}</span><b>${k=='wait'?'?':t.getDate()}</b></div><div><h3>${r.t}</h3><p>${isDone(r)?'Sorted':when(r)+'. '+r.b}</p></div><div class="fig">${r.f}</div></summary>
- <div class="more"><p>${r.x}</p><div class="do"><b>What to do</b>${r.a}</div><div class="src"><span class="tag ${r.o?'':'r'}">${r.o?'Official':'News reports'}</span>${r.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div><button type="button" class="${isDone(r)?'ghost':''}" data-done="${r.id}">${isDone(r)?'Not done yet':'Sorted it'}</button></div></details>`};
+ <div class="more"><p>${r.x}</p><div class="do"><b>What to do</b>${r.a}</div><div class="src"><span class="tag ${r.o?'':'r'}">${r.o?'Official':'News reports'}</span>${r.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div><p><a style="color:inherit" href="./${r.u}/">More about this, with a link to share</a></p><button type="button" class="${isDone(r)?'ghost':''}" data-done="${r.id}">${isDone(r)?'Not done yet':'Sorted it'}</button></div></details>`};
 function sect(g){
  const m=mine(),secs=Object.keys(S).filter(k=>m.some(r=>r.g==k)),l=m.filter(r=>r.g==g);
  return `<header class="sec band" style="--c:${S[g][2]}">${top(0,'Change my answers')}<nav class="in tabs" aria-label="Sections">${secs.map(k=>`<a href="#${k}" ${k==g?'aria-current="page"':''}>${S[k][0]}</a>`).join('')}</nav><div class="in sech"><div><h1>${S[g][0]}</h1><p>${S[g][1]}</p></div>${ico(g)}</div></header>

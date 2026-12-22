@@ -65,7 +65,7 @@ summary h3{margin-top:9px}
 .guide{border:3px solid var(--c);border-radius:22px;background:var(--card);padding:18px 20px;margin-bottom:26px}
 .guide h2{font-size:25px}.guide h3{margin-top:14px}.guide ul{margin:6px 0 0;padding-left:20px}.guide li{margin-block:4px}
 .guide p{margin-top:8px}.guide a{color:inherit}
-.sub{margin:0 0 14px}
+.sub{margin:0 0 14px}.handy{margin:42px 0 12px}
 .wait{padding:30px 0;font-size:19px}
 .late{background:#ffe3a3;color:#3d2a00;padding-block:12px}
 footer{border-top:2px solid var(--line);padding-block:24px 40px;font-size:15px;color:var(--soft)}

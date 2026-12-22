@@ -23,6 +23,23 @@ Every change to `main` is checked and then published to `https://ironman8318.git
 
 The news sites also collect fresh news about once an hour, on the same workflow. They share one collector (`engine/`) and one page design (`sites/shared/`). The "Update news" commits come from it, so run `git pull` before you push.
 
+## Pages for search engines
+
+`node pages.mjs`, run after `python assemble.py`, adds to `_site`:
+
+| Pages | Made from |
+|---|---|
+| `/money/...`, one per rule, and `/money/all/` | `sites/money-rules/site/rules.js` |
+| `/scams/...`, one per trick | `guide` in `sites/scams/site/index.html` |
+| `/exams/...`, one per exam | `sites/exams/dates.json` |
+| `/market/stock-market-holidays-2027/` | `sites/market/holidays.json` |
+
+It also puts the latest headlines inside each news page, and writes the link previews, `sitemap.xml`, `robots.txt` and `404.html`. A broken link inside the site stops the publish.
+
+Never change the address (`u`) of a page that is already published. Add a date only from the official notice, or from two independent reports with `"official": 0`, and update `checked`.
+
+**To move to your own domain:** change `url` in `site.json` (keep the last `/`), and `name` if the brand changes, then run `python tools/share_images.py` to redraw the share pictures. Set the same domain in the repository under Settings, Pages.
+
 ## Visitor counter
 
 `sites/shared/site/count.js` counts visits with [GoatCounter](https://www.goatcounter.com), without cookies. Put your GoatCounter code in `CODE` at the top of that file; while it is empty, nothing is counted. For each site you see:
