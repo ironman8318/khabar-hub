@@ -1,0 +1,16 @@
+[
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/education/rssfeed.xml"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/education/competitive-exams/rssfeed.xml"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/education/employment-news/rssfeed.xml"},
+  {"source": "The Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/913168846.cms"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/education/feeder/default.rss"},
+  {"source": "Mint", "url": "https://www.livemint.com/rss/education"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/news/national/feeder/default.rss"},
+  {"source": "The Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml"},
+  {"source": "NDTV", "url": "https://feeds.feedburner.com/ndtvnews-india-news"},
+  {"source": "Deccan Herald", "url": "https://www.deccanherald.com/rss/india.rss"},
+  {"source": "DNA India", "url": "https://www.dnaindia.com/feeds/india.xml"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/cities/rssfeed.xml"},
+  {"source": "NDTV", "url": "https://feeds.feedburner.com/ndtvnews-cities-news"}
+]

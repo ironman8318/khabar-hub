@@ -28,21 +28,21 @@ jobs:
           python-version: "3.13"
       - run: python -m unittest
       - run: node sites/money-rules/check_rules.mjs
-      - run: pip install -r sites/invest/requirements.txt
+      - run: pip install -r engine/requirements.txt
       - run: python -m unittest
-        working-directory: sites/invest
-      - name: Collect investment news
+        working-directory: engine
+      - name: Collect the news
         id: news
         if: github.event_name != 'pull_request'
         continue-on-error: true # the last good news is still published
-        run: python sites/invest/collect.py
+        run: python engine/collect.py
       - name: Save the news
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add sites/invest/site/data/news.json
-          git diff --cached --quiet || git commit -m "Update investment news"
+          git add sites/*/site/data/news.json
+          git diff --cached --quiet || git commit -m "Update news"
           git pull --rebase origin main
           git push origin HEAD:main
       - run: python assemble.py
@@ -74,4 +74,4 @@ jobs:
     if: needs.check.outputs.many_down == 'yes'
     runs-on: ubuntu-latest
     steps:
-      - run: echo "More than a third of the investment news sources are down. See the check job for the list." && exit 1
+      - run: echo "More than a third of the news sources are down. See the check job for the list." && exit 1

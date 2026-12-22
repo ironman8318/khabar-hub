@@ -1,5 +1,9 @@
 [
   {"folder": "home", "path": ""},
   {"folder": "money-rules", "path": "money"},
-  {"folder": "invest", "path": "invest"}
+  {"folder": "invest", "path": "invest"},
+  {"folder": "politics", "path": "politics"},
+  {"folder": "scams", "path": "scams"},
+  {"folder": "exams", "path": "exams"},
+  {"folder": "shared", "path": "shared", "assets": true}
 ]

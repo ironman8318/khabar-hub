@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Admit cards, results, last dates and exam schedules for the exams you are taking in India.">
+<title>Exam Khabar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>:root{--ground:#7fd3ff;--deep:#07283d}</style>
+<link rel="stylesheet" href="../shared/khabar.css">
+</head>
+<body>
+<noscript>This page needs JavaScript to show the news.</noscript>
+<script>
+window.SITE={
+key:'ek1',name:'Exam Khabar',h1:'Only the exams you are taking',
+sub:d=>`Admit cards, results, last dates and schedules. Nothing else${d.binned?`: we skipped <b>${d.binned} "meet the topper" ${d.binned==1?'story':'stories'}</b> today`:''}.`,
+ask:'I am preparing for',example:['upsc','college','board','jobs'],lead:'First up',fade:90000,
+kinds:{apply:['Apply','#cf1f3c',4],card:['Admit card','#6a35c9',4],result:['Result','#0a6b52',3],dates:['Dates','#1558d6',3]},
+foot:"Always confirm a date on the exam body's own website before you act on it. Headlines belong to the publishers we link to and are sorted automatically, so a few will land in the wrong place.",
+sections:{
+ upsc:['UPSC','Civil services, NDA and CDS.','#6b3410','<path d="M50 10l10 14h-20zM28 30h44v10H28zM34 40h32v34H34zM22 76h56v12H22z" fill="#fff"/><circle cx="50" cy="56" r="10" fill="#ffb61e"/>'],
+ ssc:['SSC','CGL, CHSL, JE and more.','#1558d6','<rect x="20" y="12" width="56" height="76" rx="6" fill="#fff"/><path d="M32 34h32M32 48h32M32 62h18" stroke="#1558d6" stroke-width="6" stroke-linecap="round"/><path d="M60 82l24-34 8 6-24 34-11 4z" fill="#ffb61e"/>'],
+ bank:['Bank jobs','IBPS, SBI, RBI and insurance.','#0a6b52','<path d="M50 12l38 22H12z" fill="#fff"/><path d="M22 42h10v30H22zM45 42h10v30H45zM68 42h10v30H68z" fill="#fff"/><rect x="12" y="76" width="76" height="11" rx="3" fill="#ffb61e"/>'],
+ rail:['Railways','RRB and RRC exams.','#c0390f','<rect x="24" y="10" width="52" height="62" rx="12" fill="#fff"/><rect x="32" y="22" width="36" height="22" rx="4" fill="#ffc9b5"/><circle cx="36" cy="58" r="5" fill="#ffb61e"/><circle cx="64" cy="58" r="5" fill="#ffb61e"/><path d="M34 74L22 92M66 74l12 18" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'],
+ teach:['Teaching','CTET, state TETs and UGC NET.','#8a5200','<rect x="10" y="16" width="80" height="50" rx="5" fill="#fff"/><path d="M24 34h34M24 47h22" stroke="#8a5200" stroke-width="6" stroke-linecap="round"/><path d="M50 66v12M34 90l16-14 16 14" stroke="#ffb61e" stroke-width="7" fill="none" stroke-linecap="round"/>'],
+ defence:['Police and defence','Constable, SI, Agniveer and more.','#33415c','<path d="M50 8l34 12v26c0 22-14 36-34 46-20-10-34-24-34-46V20z" fill="#fff"/><path d="M50 28l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#ffb61e"/>'],
+ jobs:['Other govt jobs','State PSCs, PSUs and apprentices.','#6a35c9','<rect x="12" y="32" width="76" height="50" rx="7" fill="#fff"/><path d="M36 32v-9a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v9" fill="none" stroke="#fff" stroke-width="7"/><path d="M12 54h76" stroke="#6a35c9" stroke-width="5"/><rect x="42" y="47" width="16" height="15" rx="3" fill="#ffb61e"/>'],
+ eng:['Engineering','JEE, GATE and state exams.','#2f4858','<path d="M50 28a22 22 0 1 0 0 44 22 22 0 0 0 0-44zm0 13a9 9 0 1 1 0 18 9 9 0 0 1 0-18z" fill="#fff" fill-rule="evenodd"/><path d="M50 10v14M50 76v14M10 50h14M76 50h14M22 22l10 10M68 68l10 10M78 22L68 32M32 68L22 78" stroke="#ffb61e" stroke-width="9" stroke-linecap="round"/>'],
+ med:['Medical','NEET, NEET PG and counselling.','#a3162e','<path d="M38 12h24v26h26v24H62v26H38V62H12V38h26z" fill="#fff"/><path d="M26 50h14l6-12 8 24 6-12h14" fill="none" stroke="#a3162e" stroke-width="5" stroke-linejoin="round"/>'],
+ board:['Board exams','CBSE, ICSE and state boards.','#c4175f','<path d="M50 24c-12-8-26-8-38-4v58c12-4 26-4 38 4z" fill="#fff"/><path d="M50 24c12-8 26-8 38-4v58c-12-4-26-4-38 4z" fill="#ffd1e6"/><path d="M66 14v30l8-7 8 7V12z" fill="#ffb61e"/>'],
+ college:['College entrance','CUET, CAT, CLAT, CA and more.','#0b6f86','<path d="M50 16L6 38l44 22 44-22z" fill="#fff"/><path d="M24 52v18c14 14 38 14 52 0V52L50 65z" fill="#fff"/><path d="M86 42v28" stroke="#ffb61e" stroke-width="6" stroke-linecap="round"/><circle cx="86" cy="74" r="6" fill="#ffb61e"/>']
+},
+art:`<svg viewBox="0 0 400 300" aria-hidden="true"><g transform="rotate(6 200 170)"><rect x="96" y="46" width="216" height="270" rx="10" fill="#04192a"/><rect x="88" y="38" width="216" height="270" rx="10" fill="#fff"/><path d="M88 48a10 10 0 0 1 10-10h196a10 10 0 0 1 10 10v36H88z" fill="#cf1f3c"/><text x="196" y="70" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="24" fill="#fff">ADMIT CARD</text><rect x="106" y="104" width="62" height="74" rx="4" fill="#d6eefb"/><circle cx="137" cy="130" r="13" fill="#07283d"/><path d="M114 178c0-20 10-30 23-30s23 10 23 30z" fill="#07283d"/><path d="M186 114h98M186 136h98M186 158h62M106 204h178M106 226h178M106 248h120" stroke="#b9d6e6" stroke-width="10" stroke-linecap="round"/></g><g transform="rotate(38 300 210)"><rect x="286" y="96" width="30" height="150" fill="#ffb61e"/><rect x="301" y="96" width="15" height="150" fill="#e09500"/><path d="M286 246h30l-15 40z" fill="#ffe7c2"/><path d="M296 273h10l-5 13z" fill="#07283d"/><rect x="286" y="78" width="30" height="22" rx="6" fill="#cf1f3c"/></g></svg>`
+};
+</script>
+<script src="../shared/khabar.js"></script>
+</body>
+</html>
