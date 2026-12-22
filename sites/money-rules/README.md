@@ -1,8 +1,10 @@
 # My money rules
 
-Indian money rule changes (tax, PF, UPI, cards, loans), filtered to the reader's job, banks and cards. It is one file: `site/index.html`. Readers answer a few quick questions, see their next deadline, then open only the section they want.
+Indian money rule changes (tax, PF, UPI, cards, loans), filtered to the reader's job, banks and cards. The rules are in `site/rules.js`; the page itself is `site/index.html`. Readers answer a few quick questions, see their next deadline, then open only the section they want.
 
-The rules are typed in by hand in the `R` list in that file. They do **not** update by themselves.
+A daily scheduled task in Claude looks for new official notices and opens a pull request when something changed. Nothing reaches the site until you merge it.
+
+Each rule is one entry in the `R` list.
 
 | Field | Meaning |
 |---|---|
@@ -17,6 +19,6 @@ The rules are typed in by hand in the `R` list in that file. They do **not** upd
 
 SMS alert dates are per bank, in the `SMS` list.
 
-When you change a rule, check it against an official source and update the "Rules checked" date in the footer.
+When you change a rule, check it against an official source and update `CHECKED` at the top of `rules.js`. Then run `node sites/money-rules/check_rules.mjs`.
 
 Still on news reports only: SMS alerts (all banks except ICICI), HDFC UPI RuPay, SBI RuPay debit charges and the old-regime investment date.

@@ -9,12 +9,9 @@ One repo for all the aggregator websites. Each has its own folder in `sites/`.
 
 AI Khabar is still in its own repo, `ai-khabar`, and will move here later. The front page links to it.
 
-## Put it online
+## Publishing
 
-1. Open **Settings > Pages** and set **Source** to **GitHub Actions**. On a free GitHub plan the repo must be public.
-2. Open **Actions > Publish sites > Run workflow**.
-
-The sites appear at `https://ironman8318.github.io/khabar-hub/`.
+Every change to `main` is checked and then published to `https://ironman8318.github.io/khabar-hub/` within a few minutes. If a check fails, nothing is published and the last good version stays online. Pull requests are checked but not published until you merge them.
 
 ## Add a new site
 

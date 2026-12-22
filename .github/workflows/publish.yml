@@ -1,37 +1,45 @@
 name: Publish sites
 
 on:
-  workflow_dispatch: # publishes only when you press "Run workflow"
-  # Once the sites are live, uncomment these two lines to publish on every change:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
+  pull_request: # checks a proposed change without publishing it
+  workflow_dispatch: # adds a "Run workflow" button
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: publish
-  cancel-in-progress: false
 
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: python -m unittest
+      - run: node sites/money-rules/check_rules.mjs
       - run: python assemble.py
-      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: _site
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
