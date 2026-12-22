@@ -1,6 +1,10 @@
 name: Publish sites
 
 on:
+  schedule:
+    # Twice an hour: GitHub often delays or skips a slot, so the second one is a backup.
+    - cron: "22 * * * *"
+    - cron: "52 * * * *"
   push:
     branches: [main]
   pull_request: # checks a proposed change without publishing it
@@ -13,6 +17,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write # saves the collected news
+    outputs:
+      many_down: ${{ steps.news.outputs.many_down }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -20,6 +28,23 @@ jobs:
           python-version: "3.13"
       - run: python -m unittest
       - run: node sites/money-rules/check_rules.mjs
+      - run: pip install -r sites/invest/requirements.txt
+      - run: python -m unittest
+        working-directory: sites/invest
+      - name: Collect investment news
+        id: news
+        if: github.event_name != 'pull_request'
+        continue-on-error: true # the last good news is still published
+        run: python sites/invest/collect.py
+      - name: Save the news
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add sites/invest/site/data/news.json
+          git diff --cached --quiet || git commit -m "Update investment news"
+          git pull --rebase origin main
+          git push origin HEAD:main
       - run: python assemble.py
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
@@ -43,3 +68,10 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  health: # runs last, so readers still get the news that did arrive
+    needs: [check, publish]
+    if: needs.check.outputs.many_down == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "More than a third of the investment news sources are down. See the check job for the list." && exit 1

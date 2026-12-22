@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Investment news for what you own: mutual funds, shares, FDs, gold, PF and more. Stock tips are thrown out.">
+<title>Investment Khabar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a14);--ink:light-dark(#0c2b1d,#e9f7ee);--soft:light-dark(#4c6558,#a9c4b5);--card:light-dark(#fff,#15271e);--line:light-dark(#d5e4da,#2f4a3c);--mint:#6fe39a;--deep:#0c2b1d;--red:#cf1f3c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",Arial,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.logo{font-family:"Baloo 2",Mukta,Arial,sans-serif;font-weight:800;line-height:1.05}
+h1{font-size:clamp(34px,6vw,54px);text-wrap:balance}h2{font-size:30px}h3{font-size:20px;line-height:1.22;overflow-wrap:anywhere}
+button{font:700 16px/1.2 Mukta,Arial,sans-serif;min-height:46px;padding:9px 18px;border:0;border-radius:99px;background:var(--deep);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid #1558d6;outline-offset:3px}
+.mint{background:var(--mint);color:var(--deep)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.top a{color:inherit;min-height:44px;display:flex;align-items:center;font-weight:700}
+.top .logo{font-size:22px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero>div{align-self:center;padding-block:24px 34px}
+.hero p{font-size:19px;margin-top:14px;max-width:34ch}
+.bin{position:relative}
+.bin svg{display:block;width:100%;max-width:400px;margin:auto}
+.fall{animation:fall .9s cubic-bezier(.3,0,.5,1) both}.f2{animation-delay:.15s}.f3{animation-delay:.3s}
+@keyframes fall{from{transform:translateY(-120px) rotate(-30deg);opacity:0}}
+.own{background:var(--deep);color:#fff}
+.own .in{padding-block:22px}
+.own h2{font-size:24px}
+.ch{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.ch button{background:none;box-shadow:inset 0 0 0 2px #ffffff70}
+.ch button[aria-pressed=true]{background:var(--mint);color:var(--deep);box-shadow:none}
+.own p{margin-top:12px;color:#bfe0cc;font-size:15px}
+main{padding-block:36px 52px}
+.lead{display:block;text-decoration:none;color:inherit;border:3px solid var(--ink);border-radius:22px;padding:20px 22px;margin:14px 0 38px;background:var(--card)}
+.lead h3{font-size:clamp(23px,3.4vw,31px);margin:10px 0 8px}
+.lead:hover h3,.go:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:15px;color:var(--soft)}
+.k{font-weight:700;font-size:14px;padding:1px 11px;border-radius:99px;color:#fff;background:#4a5d53}
+.k.rule{background:var(--red)}.k.learn{background:#1558d6}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin-top:16px}
+.tile{position:relative;display:flex;flex-direction:column;min-height:228px;padding:18px;border-radius:22px;background:var(--c);color:#fff;text-decoration:none;transition:transform .15s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile svg{width:62px;height:62px;margin:-4px 0 6px -5px}
+.tile h2{font-size:25px}
+.tile p{margin-top:auto;padding-top:12px;font-size:15.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.new{position:absolute;right:14px;top:14px;background:#fff;color:var(--deep);font-weight:700;font-size:14px;border-radius:99px;padding:2px 11px}
+.sec{background:var(--c);color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:10px 4px;scrollbar-width:none}
+.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:6px 16px;border-radius:99px;color:#fff;text-decoration:none;font-weight:700;box-shadow:inset 0 0 0 2px #ffffff80}
+.tabs a[aria-current]{background:#fff;color:var(--deep);box-shadow:none}
+.sech{display:flex;justify-content:space-between;align-items:center;padding-block:18px 24px}
+.sech p{font-size:18px;margin-top:8px}.sech svg{width:104px;height:104px;flex:none}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-bottom:12px}
+details[open]{border-color:var(--c)}
+summary{list-style:none;cursor:pointer;padding:16px 18px}
+summary::-webkit-details-marker{display:none}
+summary h3{margin-top:9px}
+.more{padding:0 18px 18px}
+.more p{color:var(--soft);max-width:66ch}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit;margin-top:6px}
+.also{font-size:15px;color:var(--soft)}.also a{color:inherit}
+.rest{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor;margin-top:6px}
+.wait{padding:30px 0;font-size:19px}
+.late{background:#ffe3a3;color:#3d2a00;padding-block:12px}
+footer{border-top:2px solid var(--line);padding-block:24px 40px;font-size:15px;color:var(--soft)}
+footer p{max-width:72ch}footer p+p{margin-top:6px}footer a{color:inherit}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-block:18px 6px}.bin svg{max-width:270px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:15px;min-height:236px}.tile h2{font-size:22px}.tile svg{width:52px;height:52px}.new{right:10px;top:12px}.sech svg{width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="late band" id="late" role="status" hidden></p>
+<div id="app"><header class="mint band"><div class="in top"><span class="logo">Investment Khabar</span></div><div class="in"><p class="wait">Fetching the latest news</p></div></header></div>
+<footer class="band"><div class="in"><p>General news, not investment advice. We don't recommend buying or selling anything. Headlines belong to the publishers we link to. Stories are sorted automatically, so a few will land in the wrong place.</p><p id="upd"></p><p>Your choices stay in this browser. <a href="https://github.com/ironman8318/khabar-hub/issues/new">Report a mistake or ask for a removal</a></p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const link=u=>/^https?:\/\//.test(u)?esc(u):'#';
+const S={
+ mf:['Mutual funds','SIPs, funds and ETFs.','#1558d6','<circle cx="50" cy="50" r="38" fill="#fff"/><path d="M50 50V12a38 38 0 0 1 35 53z" fill="#ffb61e"/><path d="M50 50l35 15a38 38 0 0 1-49 20z" fill="#a9c7ff"/>'],
+ stocks:['Shares','The market as a whole, not single stocks.','#0a6b52','<path d="M12 86h76" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="18" y="56" width="15" height="24" rx="3" fill="#fff"/><rect x="42" y="40" width="15" height="40" rx="3" fill="#fff"/><rect x="66" y="22" width="15" height="58" rx="3" fill="#ffb61e"/>'],
+ fd:['FDs and savings','Bank deposits and small savings.','#c4175f','<path d="M50 12l38 22H12z" fill="#fff"/><path d="M22 42h10v30H22zM45 42h10v30H45zM68 42h10v30H68z" fill="#fff"/><rect x="12" y="76" width="76" height="11" rx="3" fill="#ffb61e"/>'],
+ gold:['Gold and silver','Prices, gold loans and ETFs.','#8a5200','<path d="M34 24h32l10 26H24z" fill="#ffd970"/><path d="M12 56h32l8 26H4z" fill="#ffb61e"/><path d="M56 56h32l8 26H48z" fill="#ffe7a6"/>'],
+ retire:['PF, PPF and NPS','Money for later.','#6a35c9','<path d="M50 14c24 0 40 17 40 36H10c0-19 16-36 40-36z" fill="#fff"/><path d="M50 14c10 0 15 17 15 36H35c0-19 5-36 15-36z" fill="#ffb61e"/><path d="M50 50v28c0 11-15 11-15 1" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'],
+ ipo:['IPOs','New listings and allotments.','#c0390f','<path d="M50 6c16 12 20 30 16 52H34C30 36 34 18 50 6z" fill="#fff"/><circle cx="50" cy="34" r="8" fill="#c0390f"/><path d="M34 46L20 66l15-4zM66 46l14 20-15-4z" fill="#ffc9b5"/><path d="M42 64h16l-8 28z" fill="#ffb61e"/>'],
+ bonds:['Bonds','Government and company bonds.','#2f4858','<rect x="14" y="18" width="72" height="54" rx="5" fill="#fff"/><path d="M26 34h40M26 46h28" stroke="#2f4858" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="66" r="13" fill="#ffb61e"/><path d="M62 76l-3 18 11-7 11 7-3-18z" fill="#ffb61e"/>'],
+ crypto:['Crypto','Rules, scams and big moves.','#7a1f52','<path d="M50 8l36 21v42L50 92 14 71V29z" fill="#fff"/><path d="M50 8l36 21-36 21-36-21z" fill="#ffd1e6"/><path d="M50 50l36-21v42L50 92z" fill="#ffb61e"/>']
+};
+const K={rule:'Rule or tax',move:'What happened',learn:'Explained'};
+let own=['mf','fd','retire','gold'],seen={},mine=0,news=null,all='',view='',fail=0;
+try{const s=JSON.parse(localStorage.getItem('ik1')||'{}');if(Array.isArray(s.own)&&s.own.length){own=s.own.filter(k=>S[k]);mine=1}seen=s.seen||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('ik1',JSON.stringify({own:mine?own:[],seen}))}catch(e){}};
+const ago=t=>{const m=Math.max(0,Date.now()/1000-t)/60;return m<60?Math.max(1,Math.round(m))+' min ago':m<1440?Math.round(m/60)+' hr ago':m<2880?'yesterday':Math.round(m/1440)+' days ago'};
+const of=k=>news.stories.filter(s=>s.own==k),ico=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${S[k][3]}</svg>`;
+const meta=s=>`<div class="meta"><span class="k ${esc(s.kind)}">${K[s.kind]||''}</span><span>${esc(s.source)}${s.also.length?` and ${s.also.length} more`:''}</span><span>${ago(s.time)}</span></div>`;
+const top=()=>`<div class="in top"><a class="logo" href="#">Investment Khabar</a><a href="../">All sites</a></div>`;
+const bin=`<svg viewBox="0 0 400 300" aria-hidden="true"><g class="fall" style="transform-origin:110px 70px"><path d="M52 58l22-26 42-6 40 14 8 34-26 26-50 6-34-18z" fill="#fff"/><path d="M116 26l-6 30 54 18M110 56l-52 18" fill="none" stroke="#c9d8cf" stroke-width="4"/><text x="108" y="82" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="20" fill="#cf1f3c" transform="rotate(-10 108 82)">BUY NOW</text></g>
+<g class="fall f2" style="transform-origin:285px 60px"><path d="M232 48l28-28 46-2 34 22 2 36-32 22-48-2-28-20z" fill="#ffe3a3"/><path d="M306 18l-14 26 50 30" fill="none" stroke="#d9b96a" stroke-width="4"/><text x="288" y="70" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="21" fill="#7a4a00" transform="rotate(9 288 70)">HOT TIP</text></g>
+<g class="fall f3"><path d="M158 108l20-24 40-2 26 20 2 40h-86z" fill="#fff"/><text x="202" y="122" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="25" fill="#cf1f3c">10x!</text></g>
+<path d="M112 138h176l-20 162H132z" fill="#0c2b1d"/><path d="M200 138h88l-20 162h-68z" fill="#071d13"/><rect x="100" y="124" width="200" height="24" rx="8" fill="#184a33"/><path d="M152 168l8 112M200 168v112M248 168l-8 112" stroke="#6fe39a" stroke-width="7" stroke-linecap="round"/></svg>`;
+function home(){
+ const secs=Object.keys(S).filter(k=>own.includes(k)&&of(k).length),pool=news.stories.filter(s=>own.includes(s.own)),now=Date.now()/1000;
+ const sc=s=>3*s.also.length+(s.kind=='rule'?4:s.kind=='learn'?1:0)-(now-s.time)/36000,lead=[...pool].sort((a,b)=>sc(b)-sc(a))[0];
+ return `<header class="mint band">${top()}<div class="in hero"><div><h1>News about what you own. No stock tips.</h1><p>${news.tips?`We threw out <b>${news.tips} tips, price targets and "top 10" lists</b> from the last day, so you don't have to scroll past them.`:'Tips, price targets and "top 10" lists go straight in the bin.'}</p></div><div class="bin">${bin}</div></div></header>
+ <div class="own band"><div class="in"><h2>I own</h2><div class="ch">${Object.keys(S).map(k=>`<button type="button" data-own="${k}" aria-pressed="${own.includes(k)}">${S[k][0]}</button>`).join('')}</div>${mine?'':'<p>These four are an example. Tap to make it yours.</p>'}</div></div>
+ <main class="band"><div class="in">${lead?`<h2>If you read one thing</h2><a class="lead" href="${link(lead.url)}" target="_blank" rel="noopener">${meta(lead)}<h3>${esc(lead.title)}</h3><p>${esc(lead.text)}</p></a><h2>Your sections</h2><div class="tiles">${secs.map(k=>{const l=of(k),n=l.filter(s=>s.time>(seen[k]||0)).length;return `<a class="tile" style="--c:${S[k][2]}" href="#${k}">${seen[k]&&n?`<span class="new">${n} new</span>`:''}${ico(k)}<h2>${S[k][0]}</h2><p>${esc(l[0].title)}</p></a>`}).join('')}</div>`:'<p class="wait">Pick at least one thing you own to see its news.</p>'}</div></main>`;
+}
+const card=s=>`<details><summary>${meta(s)}<h3>${esc(s.title)}</h3></summary><div class="more"><p>${esc(s.text)||'The publisher gave no summary.'}</p><a class="go" href="${link(s.url)}" target="_blank" rel="noopener">Read it on ${esc(s.source)}</a>${s.also.length?`<p class="also">Also on ${s.also.map(a=>`<a href="${link(a.url)}" target="_blank" rel="noopener">${esc(a.source)}</a>`).join(', ')}</p>`:''}</div></details>`;
+function sect(k){
+ const l=of(k),tabs=Object.keys(S).filter(x=>x==k||own.includes(x)&&of(x).length),n=all==k?l.length:4;
+ return `<header class="sec band" style="--c:${S[k][2]}">${top()}<nav class="in tabs" aria-label="Sections">${tabs.map(x=>`<a href="#${x}" ${x==k?'aria-current="page"':''}>${S[x][0]}</a>`).join('')}</nav><div class="in sech"><div><h1>${S[k][0]}</h1><p>${S[k][1]}</p></div>${ico(k)}</div></header>
+ <main class="band" style="--c:${S[k][2]}"><div class="in">${l.length?l.slice(0,n).map(card).join(''):'<p class="wait">Nothing worth your time here this week.</p>'}${l.length>n?`<button type="button" class="rest" data-all="${k}">Show ${l.length-n} more</button>`:''}</div></main>`;
+}
+function draw(){
+ if(!news){if(fail)$('app').innerHTML=`<header class="mint band">${top()}<div class="in"><p class="wait">The news didn't load. Check your connection and try again.</p><p style="padding-bottom:28px"><button type="button" data-retry>Try again</button></p></div></header>`;return}
+ const h=location.hash.slice(1),v=S[h]?h:'';
+ $('app').innerHTML=v?sect(v):home();
+ if(v!=view){scrollTo(0,0);view=v}
+ if(v){seen[v]=Math.max(seen[v]||0,...of(v).map(s=>s.time));save()}
+}
+async function load(){
+ try{const r=await fetch('./data/news.json',{cache:'no-cache'});if(!r.ok)throw 0;news=await r.json();
+  $('upd').textContent='Last updated '+new Date(news.updated*1000).toLocaleString('en-IN',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'.';
+  const h=(Date.now()/1000-news.updated)/3600;$('late').hidden=h<8;$('late').textContent=`This news is ${Math.round(h)} hours old. The automatic update may be delayed.`}
+ catch(e){fail=1}
+ draw();
+}
+$('app').addEventListener('click',e=>{const t=e.target.closest('[data-own],[data-all],[data-retry]');if(!t)return;const d=t.dataset;
+ if(d.own){own=own.includes(d.own)?own.filter(x=>x!=d.own):[...own,d.own];mine=1;save();draw();document.querySelector(`[data-own=${d.own}]`).focus({preventScroll:true})}
+ else if(d.all){all=d.all;draw();document.querySelectorAll('summary')[4]?.focus({preventScroll:true})}
+ else{fail=0;load()}});
+addEventListener('hashchange',()=>{all='';draw()});
+load();
+}
+</script>
+</body>
+</html>

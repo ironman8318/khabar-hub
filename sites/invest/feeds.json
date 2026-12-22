@@ -1,0 +1,20 @@
+[
+  {"source": "Mint", "url": "https://www.livemint.com/rss/money"},
+  {"source": "Mint", "url": "https://www.livemint.com/rss/markets"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/mf/rssfeeds/359241701.cms", "hint": "mf"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/wealth/rssfeeds/837555174.cms"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/rssfeeds/14655708.cms", "hint": "ipo"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/commodities/rssfeeds/1808152121.cms"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/rssfeeds/82519373.cms", "hint": "crypto"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/bonds/rssfeeds/2146846.cms", "hint": "bonds"},
+  {"source": "BusinessLine", "url": "https://www.thehindubusinessline.com/markets/feeder/default.rss"},
+  {"source": "BusinessLine", "url": "https://www.thehindubusinessline.com/markets/gold/feeder/default.rss", "hint": "gold"},
+  {"source": "BusinessLine", "url": "https://www.thehindubusinessline.com/money-and-banking/feeder/default.rss"},
+  {"source": "CNBC-TV18", "url": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/personal-finance.xml"},
+  {"source": "CNBC-TV18", "url": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml"},
+  {"source": "NDTV Profit", "url": "https://feeds.feedburner.com/ndtvprofit-latest"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/business/markets/feeder/default.rss"},
+  {"source": "Zee Business", "url": "https://www.zeebiz.com/personal-finance.xml"},
+  {"source": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss/", "hint": "crypto", "max": 10}
+]
