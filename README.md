@@ -22,9 +22,22 @@ Every change to `main` is checked and then published to `https://ironman8318.git
 
 The news sites also collect fresh news about once an hour, on the same workflow. They share one collector (`engine/`) and one page design (`sites/shared/`). The "Update news" commits come from it, so run `git pull` before you push.
 
+## Visitor counter
+
+`sites/shared/site/count.js` counts visits with [GoatCounter](https://www.goatcounter.com), without cookies. Put your GoatCounter code in `CODE` at the top of that file; while it is empty, nothing is counted. For each site you see:
+
+| Name in GoatCounter | Meaning |
+|---|---|
+| `/cricket` | Visits |
+| `back-cricket` | Visits from a browser that also came on an earlier day, once a day |
+| `section-cricket-ipl` | A section was opened |
+| `read-cricket` | A story or source link was opened |
+
+What a reader picks or chooses is never sent.
+
 ## Add a new site
 
-1. Make `sites/NAME/site/` with an `index.html` in it. Use relative links, such as `./app.css`.
+1. Make `sites/NAME/site/` with an `index.html` in it. Use relative links, such as `./app.css`, and add the `count.js` line from another site.
 2. Add a line to `sites.json`: the folder name, and the path it should have in the address.
 3. For a news site, give it a `feeds.json` and a `words.py` too, and copy the page from another news site. `engine/README.md` explains both. The collector finds it by itself.
 4. Link to it from `sites/home/site/index.html`.
