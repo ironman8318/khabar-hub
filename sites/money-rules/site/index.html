@@ -5,158 +5,205 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Indian money rule changes that affect you: tax, PF, UPI, cards and loans, with what to do and by when.">
 <title>My money rules</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f7e9e3);--soft:light-dark(#5c4a45,#c9b2a9);--teal:light-dark(#0d7680,#5cc3cc);--claret:light-dark(#990f3d,#ff8fae);--card:light-dark(#fff6f3,#2a201c);--line:light-dark(#e3bdb2,#4a3932);--on:light-dark(#fff,#1c1512)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1020);--ink:light-dark(#2a0f2e,#fbeefc);--soft:light-dark(#67506b,#c9b3cd);--card:light-dark(#fff,#2a1a30);--line:light-dark(#e6d9e8,#47324e);--sun:#ffb61e;--plum:#2a0f2e;--red:#cf1f3c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1160px;margin:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",Arial,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:auto}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:26px;line-height:1.15;font-weight:800}
-h3{font-size:20px;line-height:1.25;font-weight:800}
-a{color:var(--teal)}
-.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:26px;flex-wrap:wrap}
-.top b{font-size:18px;font-weight:800}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
-.hero p{margin-top:16px;font-size:17px;max-width:46ch}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal span,.cal a{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:46px;font-size:16px;line-height:1.1;text-decoration:none;color:var(--ink)}
-.cal .wd{min-height:24px;font-size:13px;color:var(--soft)}
-.cal small{font-size:13px}
-.cal .past{color:var(--soft);opacity:.55}
-.cal .now{outline:2px solid var(--ink);outline-offset:-2px}
-.cal .chg{background:var(--teal);color:var(--on);font-weight:800}
-.cal .due{background:var(--claret);color:var(--on);font-weight:800}
-.key{font-size:14px;margin-top:10px;color:var(--soft)}
-.me{background:var(--card);border-block:1px solid var(--line)}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin-top:20px}
-fieldset{border:0;padding:0;margin:0}
-legend{font-weight:600;padding:0;margin-bottom:8px}
-.ch{display:flex;flex-wrap:wrap;gap:8px}
-.ch label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);cursor:pointer;font-size:15px}
-.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;font-size:16px}
-.ch label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ch label:has(:focus-visible),button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-section+section{margin-top:44px}
-section>p{color:var(--soft);margin-top:4px}
-article{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;padding-block:22px;border-top:1px solid var(--line)}
-section>p+article{margin-top:16px;border-top:2px solid var(--ink)}
-.d{font-weight:800;font-size:22px;line-height:1.1;color:var(--teal)}
-.d small{display:block;font-size:14px;font-weight:600;margin-top:5px;color:var(--soft)}
-.due .d{color:var(--claret)}
-article p{margin-top:8px;max-width:68ch}
-.why{color:var(--soft);font-size:15px}
-.foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;margin-top:10px}
-button{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 16px;background:none;color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}
-.done h3{text-decoration:line-through;opacity:.6}.done .body{display:none}
-summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-details li{margin-block:6px}
-details{margin-top:36px;border-top:2px solid var(--ink)}
-footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
-footer p{max-width:75ch}footer p+p{margin-top:8px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:26px}}
-@media(max-width:560px){article{grid-template-columns:minmax(0,1fr);gap:8px}.d small{display:inline;margin-left:8px}}
+h1,h2,h3,.logo,.num,.fig,.leaf b{font-family:"Baloo 2",Mukta,Arial,sans-serif;font-weight:800;line-height:1.05}
+h1{font-size:clamp(34px,6vw,52px);text-wrap:balance}
+h2{font-size:30px}h3{font-size:21px;line-height:1.15}
+button,.btn{font:700 17px/1.2 Mukta,Arial,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--plum);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #1558d6;outline-offset:3px}
+.sun{background:var(--sun);color:var(--plum)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.logo{font-size:22px;color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.top button{min-height:44px;padding:8px 16px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 52px}
+.hero p{font-size:19px;margin:14px 0 22px;max-width:36ch}
+.scene{position:relative;height:330px}
+.cal{position:absolute;left:50%;top:26px;width:232px;height:280px;margin-left:-116px;transform:rotate(4deg)}
+.cal i{position:absolute;inset:0;background:#fff;border-radius:10px;box-shadow:0 2px 0 #d9c9b0}
+.cal i:nth-child(1){transform:rotate(-7deg);background:#ffe9b8}.cal i:nth-child(2){transform:rotate(-3deg);background:#fff5dc}
+.page{position:absolute;inset:0;background:#fff;color:var(--plum);border-radius:10px;overflow:hidden;text-align:center;transform-origin:50% 0;animation:drop .7s cubic-bezier(.2,1.5,.4,1) both}
+.page div{background:var(--red);color:#fff;font-weight:700;padding:16px 8px 9px;font-size:18px}
+.num{font-size:148px;line-height:1.08;color:var(--red);letter-spacing:-.03em}
+.num.w{font-size:62px;line-height:2.5}
+.page small{display:block;font-size:19px;font-weight:700}
+.page::after{content:"";position:absolute;right:0;bottom:0;border:22px solid;border-color:#f1dca8 var(--sun) var(--sun) #f1dca8}
+@keyframes drop{from{transform:rotateX(-70deg);opacity:0}}
+.coin{position:absolute;width:62px;height:62px;border-radius:50%;background:#ffd970;border:5px solid #d98a00;color:#a35f00;display:grid;place-items:center;font:800 30px/1 "Baloo 2",Arial,sans-serif;box-shadow:0 6px 0 #c67d00}
+.demo{background:var(--plum);color:#fff}
+.demo .in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:16px}
+.demo button{background:var(--sun);color:var(--plum)}
+main{padding-block:38px 56px}
+.score{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 20px}
+.score p{color:var(--soft)}
+.bar{height:14px;border-radius:9px;background:var(--line);margin:14px 0 26px;overflow:hidden}
+.bar i{display:block;height:100%;background:#0b7a45;border-radius:9px;transition:width .4s}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:196px;padding:18px;border-radius:22px;background:var(--c);color:#fff;text-decoration:none;overflow:hidden;transition:transform .15s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tiles[data-n="5"] .tile:nth-child(-n+2),.tiles[data-n="4"] .tile,.tiles[data-n="2"] .tile{grid-column:span 3}
+.tile h2{max-width:8em}
+.tile svg{position:absolute;right:-8px;top:-6px;width:112px;height:112px;opacity:.95}
+.tile p{font-size:16px;line-height:1.3}.tile b{display:block;font-size:17px}
+.skip{margin-top:24px;color:var(--soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:10px 4px;scrollbar-width:none}
+.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:6px 16px;border-radius:99px;color:#fff;text-decoration:none;font-weight:700;box-shadow:inset 0 0 0 2px #ffffff80}
+.tabs a[aria-current]{background:#fff;color:var(--plum);box-shadow:none}
+.sec{background:var(--c);color:#fff}
+.sech{display:flex;justify-content:space-between;align-items:end;padding-block:18px 26px}
+.sech p{font-size:18px;margin-top:8px}
+.sech svg{width:120px;height:120px;flex:none;margin-bottom:-26px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-bottom:14px}
+details[open]{border-color:var(--c)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px}
+summary::-webkit-details-marker{display:none}
+.leaf{border-radius:10px;overflow:hidden;text-align:center;background:#fff;color:var(--plum);box-shadow:0 0 0 2px var(--line);font-size:14px;line-height:1.3;padding-bottom:5px}
+.leaf span{display:block;background:var(--c);color:#fff;font-weight:700}
+.due .leaf span{background:var(--red)}
+.leaf b{display:block;font-size:27px;padding-top:5px}
+summary p{color:var(--soft);margin-top:3px;line-height:1.35}
+.fig{font-size:28px;text-align:right;color:light-dark(var(--c),var(--ink));max-width:7em}
+.more{padding:2px 16px 18px 106px}
+.do{background:light-dark(#fff3d6,#40300f);border-radius:14px;padding:12px 16px;margin-top:12px}
+.do b{display:block}
+.src{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px;font-size:15px}
+.src a{color:inherit;min-height:32px;display:inline-flex;align-items:center}
+.tag{font-weight:700;padding:2px 12px;border-radius:99px;background:#0b7a45;color:#fff}
+.tag.r{background:light-dark(#8a5200,#ffcf70);color:light-dark(#fff,#2a0f2e)}
+.more button{margin-top:14px;font-size:16px;min-height:44px}.more button:not(.ghost){background:light-dark(#2a0f2e,#ffb61e);color:light-dark(#fff,#2a0f2e)}
+.done{opacity:.72}.done h3{text-decoration:line-through}
+.quiz{min-height:62vh;padding-block:24px 48px;max-width:720px}
+.dots{display:flex;gap:6px;margin-bottom:26px}.dots i{flex:1;height:8px;border-radius:9px;background:#2a0f2e33}.dots i.on{background:var(--plum)}
+.quiz p{margin-top:8px;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.opts button{background:#fff;color:var(--plum);font-size:19px;min-height:58px;padding:12px 24px}
+.opts button[aria-pressed=true]{background:var(--plum);color:#fff}
+.row{display:flex;gap:12px}
+footer{border-top:2px solid var(--line);padding-block:24px 40px;font-size:15px;color:var(--soft)}
+footer p{max-width:72ch}footer p+p{margin-top:6px}footer a{color:inherit}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);padding-block:12px 32px;gap:6px}.scene{height:282px;order:-1}.cal{top:16px;width:196px;height:240px;margin-left:-98px}.num{font-size:118px}.num.w{font-size:50px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tiles .tile{grid-column:span 1!important;min-height:184px;padding:16px}.tiles:is([data-n="3"],[data-n="5"]) .tile:first-child{grid-column:span 2!important;min-height:150px}.tile{gap:10px;justify-content:flex-start}.tile h2{font-size:25px}.tile p{margin-top:auto}.tile svg{position:static;width:64px;height:64px;margin:-4px 0 -4px -6px}
+summary{grid-template-columns:62px minmax(0,1fr);gap:4px 14px}.leaf{grid-row:span 2;align-self:start}.fig{grid-column:2;text-align:left;font-size:23px;max-width:none}.more{padding-left:16px}.sech svg{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band"><div class="in">
-<div class="top"><b>My money rules</b><span>Rules checked 22 December 2026</span></div>
-<div class="hero"><div><h1 id="head">Money rules that affect you</h1><p id="sub"></p></div>
-<div><div class="cal" id="cal"></div><p class="key" id="later"></p></div></div>
-</div></header>
-<div class="band me"><div class="in"><h2>Tell it who you are</h2>
-<form id="f">
-<fieldset><legend>How do you earn?</legend><div class="ch" id="work"></div></fieldset>
-<fieldset><legend>Tax return for April 2025 to March 2026</legend><div class="ch" id="itr"></div></fieldset>
-<fieldset id="regf"><legend>Tax regime</legend><div class="ch" id="reg"></div></fieldset>
-<fieldset><legend>Your banks</legend><div class="ch" id="bank"></div></fieldset>
-<fieldset><legend>Cards you hold</legend><div class="ch" id="card"></div></fieldset>
-<fieldset><legend>Loans</legend><div class="ch" id="loan"></div></fieldset>
-</form><p class="key" id="note"></p></div></div>
-<main class="band"><div class="in" id="list"></div></main>
-<footer class="band"><div class="in"><p>General information, not tax, legal or financial advice. Check the linked source, or your bank's own notice, before you act on a date or amount.</p><p>Your answers stay in this browser. Links marked "official" go to the regulator, the government or the bank; the rest are news or tax sites.</p></div></footer>
+<div id="app"></div>
+<footer class="band"><div class="in"><p>General information, not tax, legal or financial advice. Rules checked on 22 December 2026. "Official" means we read the regulator's, the government's or the bank's own page. "News reports" means we could not, so check with your bank first.</p><p>Your answers stay in this browser.</p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
-const Q={
- work:['radio',[['sal','Salaried'],['free','Freelancer']]],
- itr:['radio',[['yes','Filed'],['no','Not filed yet'],['na',"Didn't need to"]]],
- reg:['radio',[['new','New'],['old','Old'],['ns','Not sure']]],
- bank:['checkbox',[['hdfc','HDFC'],['icici','ICICI'],['axis','Axis'],['canara','Canara'],['sbi','SBI'],['other','Another bank']]],
- card:['checkbox',[['atlas','Axis Atlas'],['magnus','Axis Magnus'],['hdfcupi','HDFC UPI RuPay'],['kotak','Kotak'],['bob','BOBCARD'],['canara','Canara credit card'],['sbidc','SBI RuPay debit (Platinum or Select)']]],
- loan:['checkbox',[['yes','I have a loan or EMI']]]
+const S={
+ tax:['Tax','Returns, advance tax and the dates that cost money.','#c4175f','<path d="M28 14h40l16 16v56H28z" fill="#fff"/><path d="M68 14v16h16z" fill="#f3a9c8"/><path d="M38 44h34M38 56h34M38 68h20" stroke="#c4175f" stroke-width="6" stroke-linecap="round"/>'],
+ bank:['UPI and bank','Fraud cover, alerts and payment fees.','#1558d6','<rect x="30" y="10" width="42" height="80" rx="9" fill="#fff"/><rect x="36" y="20" width="30" height="54" fill="#a9c7ff"/><path d="M42 48l8 8 14-17" fill="none" stroke="#1558d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'],
+ cards:['Your cards','What your points and fees look like next.','#6a35c9','<rect x="12" y="30" width="70" height="46" rx="8" fill="#cdb4ff" transform="rotate(-10 47 53)"/><rect x="18" y="34" width="70" height="46" rx="8" fill="#fff"/><path d="M18 44h70v10H18z" fill="#2a0f2e"/><rect x="26" y="63" width="22" height="8" rx="3" fill="#ffb61e"/>'],
+ pf:['PF','What leaves your salary and how you get it back.','#0b7a45','<path d="M22 56c0-20 14-30 32-30s32 12 32 30-10 26-32 26-32-8-32-26z" fill="#fff"/><path d="M34 78v12M72 78v12" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M44 34h20" stroke="#0b7a45" stroke-width="6" stroke-linecap="round"/><circle cx="72" cy="50" r="4" fill="#0b7a45"/><circle cx="54" cy="14" r="9" fill="#ffb61e"/>'],
+ loans:['Loans and insurance','Your rights when a lender pushes.','#c0390f','<path d="M52 10l34 12v24c0 22-14 36-34 44-20-8-34-22-34-44V22z" fill="#fff"/><path d="M52 10l34 12v24c0 22-14 36-34 44z" fill="#ffc9b5"/><path d="M38 50l10 10 20-22" fill="none" stroke="#c0390f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>']
 };
-const RBIF=['RBI press release','https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63011',1],
-PIB=['Press Information Bureau, 19 Nov','https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2338667&lang=1&reg=1',1],
-TG=['TaxGuru on 31 December deadlines','https://taxguru.in/income-tax/missed-31-december-deadlines-belated-revised-updated-return-ay-2026-27.html'],
-OM=['Outlook Money, 21 Dec','https://www.outlookmoney.com/news/january-2027-money-changes-new-upi-rbi-credit-card-and-income-tax-rules-to-know-about'],
-PW=['PickMyWork card list','https://www.pickmywork.com/credit-card-changes-january-2027/'],
-WR=['WellthRise bank list','https://wellthrise.in/new-rules-from-1-january-2027/'];
-const SMS={hdfc:['HDFC Bank','2027-01-01','stops SMS for UPI payments of ₹500 or less. Email alerts continue.'],icici:['ICICI Bank','2027-01-07','stops SMS for electronic payments of ₹500 or less. Email alerts continue.'],canara:['Canara Bank','2027-01-01','sends SMS only for credits above ₹500 and debits above ₹200. Emails continue.'],axis:['Axis Bank','2027-01-15','stops SMS for small payments of ₹500 or less.']};
-// k: due = act by this date, chg = rule starts, live = already in force, wait = announced only
-const R=[
-{id:'belated',k:'due',d:'2026-12-31',on:p=>p.itr=='no',why:"you haven't filed yet",h:n=>`${n} left to file last year's tax return`,t:'Last date to file a late tax return',x:'After 31 December you can no longer file a normal late return for April 2025 to March 2026. The only route left is an updated return, which adds 25% to 70% extra tax.',a:'File on the income tax portal now. The late fee is ₹1,000 if your total income is up to ₹5 lakh, otherwise ₹5,000, plus interest on any tax due.',s:[TG]},
-{id:'revise',k:'due',d:'2026-12-31',on:p=>p.itr=='yes',why:'you have filed a return',h:n=>`${n} left to fix your tax return for free`,t:'Last date to correct your return without a fee',x:'You can still correct a filed return until 31 March 2027, but from 1 January it costs ₹1,000 (total income up to ₹5 lakh) or ₹5,000 (above that).',a:'Compare your return with your Form 26AS and AIS for missed income, interest or TDS. If something is wrong, revise it by 31 December.',s:[TG,OM]},
-{id:'fraud',k:'chg',d:'2027-01-01',on:()=>1,why:'it covers every individual bank customer',h:n=>`${n} until new bank fraud protection starts`,t:'Up to ₹25,000 back on small digital frauds',x:'For losses up to ₹50,000, eligible customers can get 85% of the net loss or ₹25,000, whichever is lower. It is available once, and the bank has to prove you were at fault.',a:'Save 1930 in your phone. If money goes, report it to your bank and to 1930 or cybercrime.gov.in within 5 calendar days. Miss that window and you can lose the claim.',s:[RBIF,['MediaNama explainer','https://www.medianama.com/2026/06/223-rbi-final-amendment-directions-limiting-customer-liability-digital-transactions-effect-2027/']]},
-...Object.entries(SMS).map(([b,[n,d,x]])=>({id:'sms-'+b,k:'chg',d,on:p=>p.bank.includes(b),why:`you bank with ${n}`,t:`${n}: fewer SMS alerts for small payments`,x:`${n} ${x} Payments above ₹500 must still trigger an SMS at every bank.`,a:"Turn on notifications in your bank's app and check that your email is registered, so small debits don't slip past you.",s:[WR,OM]})),
-{id:'sell',k:'chg',d:'2027-01-01',on:()=>1,why:'it covers every bank customer',t:'Banks can no longer force insurance on you',x:"A bank can't make you buy a third-party product to get a loan or account, and needs your clear consent for each sale. If mis-selling is proven, it must refund everything you paid.",a:"If you are told a policy is compulsory with a loan, ask for that in writing. Lenders may still require genuine cover for the risk, but you can choose the insurer.",s:[['Business Standard, 15 Jun','https://www.business-standard.com/industry/banking/rbi-tightens-norms-on-compulsory-bundling-of-third-party-products-126061501221_1.html']]},
-{id:'recover',k:'chg',d:'2027-01-01',on:p=>p.loan.includes('yes'),why:'you have a loan',t:'Recovery agents get stricter limits',x:"Agents may call or visit only between 8 am and 7 pm unless you ask otherwise, and you must get at least one day's notice before the first visit. Recovery calls have to be recorded.",a:"If an agent breaks these rules, note the time and number and complain to the lender's grievance officer first.",s:[['Text of the RBI directions (TaxGuru)','https://taxguru.in/rbi/rbi-issues-comprehensive-nbfc-recovery-agent-loan-recovery-conduct-directions-january-2027.html']]},
-{id:'atlas',k:'chg',d:'2027-01-01',on:p=>p.card.includes('atlas'),why:'you hold an Axis Atlas',t:'Axis Atlas: your miles buy less',x:'Group A partners will need 2 EDGE Miles for 1 partner mile. Group B will be 1 for 1. The annual fee rises to ₹10,000 plus tax from 1 July 2027.',a:"If you already planned a transfer, compare the old and new ratios now. Transfers can take days, and Axis's notice doesn't say whether the request date or the credit date counts.",s:[["Axis Bank notice (PDF)",'https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-axis-atlas-credit-card.pdf',1]]},
-{id:'magnus',k:'chg',d:'2027-01-01',on:p=>p.card.includes('magnus'),why:'you hold an Axis Magnus',t:'Axis Magnus: bonus points are capped',x:'On monthly spends above ₹1.5 lakh, the bonus part is capped at 20,000 points a month. Magnus for Burgundy also gets worse transfer ratios.',a:"Read your card's own notice before you plan large January spends around points.",s:[['Axis Bank Magnus page','https://www.axisbank.com/retail/cards/credit-card/axis-bank-magnus-card',1],PW]},
-{id:'hdfcupi',k:'chg',d:'2027-01-01',on:p=>p.card.includes('hdfcupi'),why:'you hold this card',t:'HDFC UPI RuPay card: PayZapp stops earning 3%',x:'Payments made through PayZapp no longer earn the 3% CashPoints. Pharmacy spends move into the 3% group.',a:'If you pay through PayZapp for the points, use another UPI app with this card.',s:[PW]},
-{id:'cancash',k:'chg',d:'2027-01-01',on:p=>p.card.includes('canara'),why:'you hold a Canara credit card',t:'Canara credit card: lower cash limit',x:'Cash withdrawals fall to 20% of your credit limit or ₹20,000, whichever is lower. It was 50%, up to ₹50,000.',a:"Don't count on this card for emergency cash.",s:[OM,PW]},
-{id:'sbidc',k:'chg',d:'2027-01-02',on:p=>p.card.includes('sbidc'),why:'you hold an SBI RuPay debit card',t:'SBI RuPay debit: yearly charge on some old salary accounts',x:'If your salary account has turned into a regular one, Platinum cards will cost ₹800 plus GST a year and Select cards ₹1,200 plus GST.',a:'Ask SBI whether your account is still a salary account. If not, ask about moving to a basic card.',s:[OM]},
-{id:'bob',k:'chg',d:'2027-01-05',on:p=>p.card.includes('bob'),why:'you hold a BOBCARD',t:'BOBCARD: ₹99 fee to redeem cashback',x:'Each cashback redemption costs ₹99 plus GST, and most cards need 2,000 points instead of 1,000. Spends are rounded down to the nearest ₹100 before earning points.',a:'If you have enough points, redeem before 5 January.',s:[PW,OM]},
-{id:'kotak',k:'chg',d:'2027-01-10',on:p=>p.card.includes('kotak'),why:'you hold a Kotak card',t:'Kotak cards: new fees on trains, tolls and redemptions',x:'A 1% fee applies to railway or toll spends above ₹25,000 in a statement cycle, and redeeming points costs ₹99 plus GST on listed cards. Rent, utilities and wallet loads stop counting towards the fee waiver.',a:'Check whether your card is exempt, and redeem points before 10 January if you can.',s:[PW]},
-{id:'proof',k:'due',d:'2027-03-31',on:p=>p.work=='sal'&&p.reg!='new',why:'you are salaried and may use the old regime',t:'Last date for old-regime tax-saving investments',x:'Investments made after 31 March 2027 will not count for this tax year. Employers usually ask for proofs in January or February.',a:"Ask HR for your company's proof date now. If you miss it, more tax may be cut from your last salaries of the year.",s:[['Upstox tax calendar','https://upstox.com/news/personal-finance/tax/income-tax-calendar-for-fy-2026-27-full-list-of-key-deadlines-for-new-financial-year/article-192015/']]},
-{id:'advance',k:'due',d:'2027-03-15',on:p=>p.work=='free',why:'you are a freelancer',t:'Final advance tax payment',x:'If your tax after TDS is ₹10,000 or more, all of it is due by 15 March 2027. On the presumptive scheme (the old 44ADA), you can pay the full amount in this one instalment.',a:'Total your income so far and set the tax aside. Not on the presumptive scheme? 75% was due by 15 December, and paying late adds interest at 1% a month.',s:[['TaxGarden calendar','https://taxgarden.in/blog/fy-2026-27-compliance-calendar-gst-tds-roc-deadlines-india'],['CAclubindia review','https://www.caclubindia.com/articles/income-tax-year-end-review-2026-major-tax-reforms-reliefs-compliance-changes-and-key-deadlines-56839.asp']]},
-{id:'dispute',k:'chg',d:'2026-12-23',on:()=>1,why:'it covers UPI payments to shops and sellers',t:'UPI complaints about sellers take a new route',x:"From 23 December, most disputes over payments to merchants go to the seller's payment provider instead of its bank. There are also separate complaint reasons for being overcharged, charged twice or never getting the goods.",a:'Raise the complaint in your UPI app first and pick the closest reason. If that fails, go to your bank, then the RBI Ombudsman.',s:[['Elets BFSI','https://bfsi.eletsonline.com/upi-dispute-rules-npci/']]},
-{id:'ceiling',k:'live',d:'2026-09-17',on:p=>p.work=='sal',why:'you are salaried',t:'PF is now compulsory up to ₹25,000 a month in wages',x:'The limit was ₹15,000. If your employer works out PF on the limit and not on your full basic pay, your own share can rise from ₹1,800 to ₹3,000 a month. Take-home pay falls, PF savings grow.',a:'Compare the PF line on your August and October payslips.',s:[PIB,['HDFC Bank guide','https://www.hdfc.bank.in/blogs/banking-services/new-rules-for-epfo-2026']]},
-{id:'pf90',k:'wait',on:p=>p.work=='sal',why:'you are salaried',t:'Easier PF withdrawal: approved, not started',x:"On 19 November the EPFO board cut the balance you must leave in PF from 25% to 10%, and the wait for full withdrawal after losing a job from 12 months to 2. No start date has been notified.",a:"Don't plan around the new limits yet. Until they are notified, the 25% and 12-month rules apply.",s:[PIB,['CalcGuru on the status','https://calcguru.in/tax-updates/epfo-cbt-240th-meeting-pf-minimum-balance-10-percent-swp/']]},
-{id:'mdr',k:'wait',on:p=>p.work=='free',why:'clients may pay you by UPI',t:'A 0.4% merchant fee on UPI: announced, no date',x:'It would apply to payments above ₹2,000 made to a merchant account, and the merchant pays it. Person-to-person UPI stays free, and so does paying as a customer.',a:'If clients pay into a merchant QR or business UPI account, watch for the start date.',s:[['PickMyWork UPI guide','https://www.pickmywork.com/upi-new-rules-2026/']]}
+const Q=[
+ ['work','How do you earn?','',0,[['sal','I get a salary'],['free','I freelance']]],
+ ['itr','Last year\'s tax return?','For April 2025 to March 2026.',0,[['yes','Filed'],['no','Not yet'],['na','I didn\'t need to']]],
+ ['reg','Which tax regime?','',0,[['new','New'],['old','Old'],['ns','Not sure']]],
+ ['bank','Who do you bank with?','Pick as many as you like.',1,[['hdfc','HDFC'],['icici','ICICI'],['axis','Axis'],['canara','Canara'],['other','Another bank']]],
+ ['card','Any of these cards?','None? Just press Next.',1,[['atlas','Axis Atlas'],['magnus','Axis Magnus'],['burg','Magnus for Burgundy'],['hdfcupi','HDFC UPI RuPay'],['kotak','Kotak'],['bob','BOBCARD'],['canara','Canara credit card'],['sbidc','SBI RuPay debit, Platinum or Select']]],
+ ['loan','Paying off a loan?','',0,[['y','Yes'],['n','No']]]
 ];
-const DEF={work:'sal',itr:'yes',reg:'ns',bank:['hdfc'],card:[],loan:[],done:[],own:0};
-let p={...DEF};
-try{p={...DEF,...JSON.parse(localStorage.getItem('mmr')||'{}')}}catch(e){}
-for(const [k,[type,o]] of Object.entries(Q))$(k).innerHTML=o.map(([v,l])=>`<label><input type="${type}" name="${k}" id="${k}-${v}" value="${v}" ${[].concat(p[k]).includes(v)?'checked':''}>${l}</label>`).join('');
-const D=s=>{const [y,m,d]=s.split('-');return new Date(y,m-1,d)};
-const iso=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-const fm=t=>t.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const ITR='https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/file-itr-1-sahaj-online',
+BS=['Business Standard','https://www.business-standard.com/amp/finance/personal-finance/3-banks-to-stop-sms-alerts-for-transactions-up-to-500-how-to-stay-updated-126120900682_1.html'],
+AX='https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-';
+const SMS={hdfc:['HDFC Bank','2027-01-01','UPI payments of ₹500 or less'],canara:['Canara Bank','2027-01-01','credits up to ₹500 and debits up to ₹200'],icici:['ICICI Bank','2027-01-07','electronic payments of ₹500 or less'],axis:['Axis Bank','2027-01-15','electronic payments of ₹500 or less']};
+// k: due = act by this date, chg = rule starts, live = in force, wait = announced only. o: 1 = read on the official page.
+const R=[
+{id:'belated',g:'tax',k:'due',d:'2026-12-31',on:p=>p.itr=='no',h:'File last year\'s tax return',t:'Last call for last year\'s return',b:'After this, only a costlier updated return is left.',f:'up to ₹5,000 fee',x:'31 December is the last day for a late return for April 2025 to March 2026. After that you need an updated return, which adds 25% to 70% extra tax.',a:'File on the income tax portal now. The late fee is ₹1,000 if your total income is up to ₹5 lakh, otherwise ₹5,000, plus interest on any tax due.',o:1,s:[['Finance Bill 2026 memorandum','https://www.indiabudget.gov.in/doc/memo.pdf'],['TaxGuru guide','https://taxguru.in/income-tax/missed-31-december-deadlines-belated-revised-updated-return-ay-2026-27.html']]},
+{id:'revise',g:'tax',k:'due',d:'2026-12-31',on:p=>p.itr=='yes',h:'Fix mistakes in your tax return for free',t:'Fix your return while it\'s free',b:'From 1 January, the same fix costs money.',f:'save up to ₹5,000',x:'You can correct a filed return until 31 March 2027. From 1 January that costs ₹1,000 if your total income is up to ₹5 lakh, and ₹5,000 above that.',a:'Compare your return with your AIS and Form 26AS. If income, interest or TDS is missing, revise it by 31 December.',o:1,s:[['Income Tax Department',ITR]]},
+{id:'advance',g:'tax',k:'due',d:'2027-03-15',on:p=>p.work=='free',h:'Pay your advance tax',t:'Final advance tax payment',b:'Due if your tax for the year is ₹10,000 or more.',f:'100% due',x:'All of this year\'s advance tax must be paid by 15 March. On the presumptive scheme (44ADA), you can pay it all in this one instalment.',a:'Add up your income so far and set the tax aside. Not on the presumptive scheme? 75% was already due by 15 December, so pay the gap soon to limit interest.',o:1,s:[['Income Tax Department','https://www.incometaxindia.gov.in/documents/20117/42998/Advance-Tax_2026-01-20_03-07-13_495aed_en.pdf/42a03004-aef2-b348-ff9e-fb3b81769c8a']]},
+{id:'proof',g:'tax',k:'due',d:'2027-03-31',on:p=>p.work=='sal'&&p.reg!='new',h:'Finish your tax-saving investments',t:'Last day for old-regime tax saving',b:'Your office will ask for proofs much earlier.',f:'old regime only',x:'Investments made after 31 March 2027 won\'t count for this tax year. Employers usually ask for proofs in January or February.',a:'Ask HR for your company\'s proof date. Miss it, and more tax may be cut from your last salaries of the year.',o:0,s:[['Upstox tax calendar','https://upstox.com/news/personal-finance/tax/income-tax-calendar-for-fy-2026-27-full-list-of-key-deadlines-for-new-financial-year/article-192015/']]},
+{id:'fraud',g:'bank',k:'chg',d:'2027-01-01',on:()=>1,h:'New cover for small digital frauds',t:'Scammed? You may get money back',b:'But only if you report it within 5 days.',f:'up to ₹25,000',x:'If you lose up to ₹50,000 in a digital fraud, you can get back 85% of the net loss or ₹25,000, whichever is lower. It works once in your lifetime, for frauds during 2027. If the bank was negligent, you owe nothing at all.',a:'Save 1930 in your phone. If money goes, tell your bank and call 1930 (or use cybercrime.gov.in) within 5 calendar days. You need to do both.',o:1,s:[['RBI directions','https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543']]},
+{id:'sms',g:'bank',k:'chg',on:p=>p.bank.some(b=>SMS[b]),h:'Small payments go silent',t:'Small payments go silent',b:'No SMS from your bank for small amounts.',f:'₹500 or less',x:'',a:'Switch on notifications in your bank\'s app and check that your email is registered. Email alerts continue.',s:[]},
+{id:'mdr',g:'bank',k:'wait',on:p=>p.work=='free',t:'A fee when clients pay you by UPI',b:'Announced, but no start date yet.',f:'0.4%',x:'It applies above ₹2,000, only on payments to a merchant account, and the merchant pays. Small merchants who take up to ₹1 lakh a month by UPI QR pay nothing. Sending money person to person stays free.',a:'Nothing to do yet. If clients pay your business QR, watch for the date.',o:1,s:[['Press Information Bureau','https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310586&reg=48&lang=1']]},
+{id:'atlas',g:'cards',k:'chg',d:'2027-01-01',on:p=>p.card.includes('atlas'),h:'Your Axis Atlas miles shrink',t:'Axis Atlas: miles buy less',b:'Group A partners will need 2 miles for 1.',f:'2 for 1',x:'Group A partners move to 2 EDGE Miles for 1 partner mile, and Group B to 1 for 1. From 1 July 2027 the yearly fee becomes ₹10,000 plus tax.',a:'Already planning a transfer? Compare the ratios now, because transfers can take days to go through.',o:1,s:[['Axis Bank notice',AX+'axis-atlas-credit-card.pdf']]},
+{id:'magnus',g:'cards',k:'chg',d:'2027-01-01',on:p=>p.card.includes('magnus'),h:'Your Axis Magnus bonus gets a cap',t:'Axis Magnus: bonus points capped',b:'Big spenders will hit a ceiling.',f:'20,000 a month',x:'Spends above ₹1.5 lakh in a month earn 24 points per ₹200, up to 20,000 bonus points or until spends reach your credit limit plus ₹1.5 lakh, whichever is lower. The yearly fee becomes ₹15,000 plus tax from 1 July 2027.',a:'Planning a big January spend for points? Work out where the cap hits first.',o:1,s:[['Axis Bank notice',AX+'magnus-credit-card.pdf']]},
+{id:'burg',g:'cards',k:'chg',d:'2027-01-01',on:p=>p.card.includes('burg'),h:'Your Magnus for Burgundy points shrink',t:'Magnus for Burgundy: points buy less',b:'Transfers get worse and the fee goes up.',f:'5 for 2',x:'5 points will get 2 partner miles in Group A, or 3 in Group B. Bonus points are capped at 40,000 a month. The yearly fee becomes ₹40,000 plus tax from 1 July 2027.',a:'Already planning a transfer? Compare the ratios before 1 January.',o:1,s:[['Axis Bank notice',AX+'magnus-burgundy-credit-card.pdf?sfvrsn=938e1757_2']]},
+{id:'hdfcupi',g:'cards',k:'chg',d:'2027-01-01',on:p=>p.card.includes('hdfcupi'),h:'PayZapp stops earning 3%',t:'HDFC UPI RuPay: PayZapp loses its 3%',b:'Pharmacy spends join the 3% group instead.',f:'3% gone',x:'Paying through PayZapp no longer earns 3% by itself. Groceries, supermarkets, dining and now pharmacies do.',a:'Check HDFC\'s card page before you change how you pay.',o:0,s:[['TravelWith report','https://travelwith.cc/news/2026-12-07-hdfcs-three-upi-rupay-cards-drop-payzapp-from-their-3-cashpo']]},
+{id:'cancash',g:'cards',k:'chg',d:'2027-01-01',on:p=>p.card.includes('canara'),h:'Your Canara card gives less cash',t:'Canara: smaller cash limit',b:'Don\'t count on this card for emergency cash.',f:'₹20,000 max',x:'Cash withdrawals drop to 20% of your credit limit or ₹20,000, whichever is lower. It was 50% or ₹50,000.',a:'Keep some emergency money in a savings account instead.',o:1,s:[['Canara Bank notice','https://www.canarabank.bank.in/documents/d/guest/cc']]},
+{id:'sbidc',g:'cards',k:'chg',d:'2027-01-02',on:p=>p.card.includes('sbidc'),h:'Your SBI debit card may cost money',t:'SBI RuPay debit: a yearly charge',b:'Only if your salary account became a regular one.',f:'₹800 or ₹1,200',x:'Platinum cards will cost ₹800 plus GST a year and Select cards ₹1,200 plus GST, if your salary account has turned into a regular account.',a:'Ask SBI whether yours still counts as a salary account. If not, ask about a basic card.',o:0,s:[['Outlook Money','https://www.outlookmoney.com/news/january-2027-money-changes-new-upi-rbi-credit-card-and-income-tax-rules-to-know-about']]},
+{id:'bob',g:'cards',k:'chg',d:'2027-01-05',on:p=>p.card.includes('bob'),h:'BOBCARD cashback gets a fee',t:'BOBCARD: cashing out costs you',b:'A new fee every time you redeem for cashback.',f:'₹99 + GST',x:'Most cards will also need 2,000 points to redeem, up from 1,000 (Easy and Select stay at 1,000). Spends you turn into EMIs stop earning points. The Cashback, Etihad Guest, One Card, UNI and Scapia cards don\'t pay the ₹99.',a:'If you have enough points, redeem before 5 January.',o:1,s:[['BOBCARD notice','https://media.bobcard.co.in/media/nkgjmmtc/bobcard_revision_product_features_benefits_charges-effective-050127.pdf']]},
+{id:'kotak',g:'cards',k:'chg',d:'2027-01-10',on:p=>p.card.includes('kotak'),h:'Kotak cards get new fees',t:'Kotak: new fees on trains, tolls and points',b:'Redeeming points will cost ₹99 each time.',f:'₹99 + 1%',x:'A 1% fee applies to train or toll spends above ₹25,000 in a statement cycle. On most cards, rent, wallet and utility spends stop counting towards the fee waiver. White Reserve, Private, Solitaire, Infinite and Signature don\'t pay the new fees.',a:'Redeem your points before 10 January if you can.',o:1,s:[['Kotak notice','https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf']]},
+{id:'ceiling',g:'pf',k:'live',d:'2026-09-17',on:p=>p.work=='sal',t:'More of your salary may go to PF',b:'Smaller take-home, bigger savings.',f:'up to ₹3,000',x:'PF is now worked out on wages up to ₹25,000 a month instead of ₹15,000. If your employer uses that limit, your own share can rise from ₹1,800 to as much as ₹3,000 a month.',a:'Compare the PF line on your August and October payslips.',o:1,s:[['Press Information Bureau','https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111&lang=1&reg=3']]},
+{id:'pf90',g:'pf',k:'wait',on:p=>p.work=='sal',t:'Easier PF withdrawal',b:'Approved, but you can\'t use it yet.',f:'25% → 10%',x:'The EPFO board has cut the share you must leave in PF from 25% to 10%, and the wait for a full withdrawal after losing a job from 12 months to 2. We found no notified start date.',a:'Don\'t plan around it yet. The old limits apply until it is notified.',o:1,s:[['Press Information Bureau','https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2338667&lang=1&reg=1']]},
+{id:'sell',g:'loans',k:'chg',d:'2027-01-01',on:()=>1,h:'Banks can\'t force insurance on you',t:'"You must buy this policy." Not any more.',b:'Forced add-ons are banned, with refunds.',f:'full refund',x:'A bank can\'t force another company\'s product on you with a loan. If the loan really needs cover, you can buy it from any provider. If mis-selling is proven, the bank must refund everything you paid.',a:'Mis-sold something? Complain in writing quickly. In some cases you have only 30 days after getting the signed papers.',o:1,s:[['RBI directions','https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13485&Mode=0']]},
+{id:'recover',g:'loans',k:'chg',d:'2027-01-01',on:p=>p.loan=='y',h:'Recovery agents get strict limits',t:'No more late-night recovery calls',b:'And no surprise visits at your door.',f:'8 am to 7 pm',x:'Agents can call or visit only in these hours unless you ask otherwise. You must be told which agency is coming at least a day before the first visit, and calls must be recorded.',a:'If an agent breaks the rules, note the time and number. Every recovery message must name a grievance officer, so complain there first.',o:1,s:[['RBI directions','https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13665&Mode=0']]}
+];
+const DEF={work:'sal',itr:'yes',reg:'ns',bank:['hdfc'],card:[],loan:'n',done:[],own:0};
+let p={...DEF},step=0,openId='';
+try{p={...DEF,...JSON.parse(localStorage.getItem('mmr2')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('mmr2',JSON.stringify(p))}catch(e){}};
+const D=s=>{const [y,m,d]=s.split('-');return new Date(y,m-1,d)},MON=t=>t.toLocaleDateString('en-IN',{month:'short'}).slice(0,3);
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 const gap=s=>Math.round((D(s)-today())/864e5);
-const days=n=>n==1?'1 day':n+' days';
+const fm=s=>D(s).getDate()+' '+D(s).toLocaleDateString('en-IN',{month:'long'});
 const kind=r=>r.k=='chg'&&gap(r.d)<=0?'live':r.k=='due'&&gap(r.d)<0?'past':r.k;
-const when=r=>{const k=kind(r),n=r.d?gap(r.d):0;return k=='wait'?'No date yet':fm(D(r.d))+`<small>${k=='past'?'deadline passed':k=='live'?'in force':n==0?'last day today':'in '+days(n)}</small>`};
-const card=r=>{const f=p.done.includes(r.id);return `<article id="r-${r.id}" class="${kind(r)=='due'?'due':''} ${f?'done':''}"><div class="d">${when(r)}</div><div><h3>${r.t}</h3><div class="body"><p>${r.x}</p><p><b>What to do:</b> ${r.a}</p><p class="why">Shown because ${r.why}.</p></div><div class="foot"><button type="button" data-id="${r.id}" aria-pressed="${f}">${f?'Undo':'Mark done'}</button>${r.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}${s[2]?' (official)':''}</a>`).join('')}</div></div></article>`};
-const SEC=[['due','Act before these dates','Miss one and it costs you money or an option.'],['chg','Changes on the way','Rules that start soon, in date order.'],['live','Already in force','These apply to you today.'],['wait','Announced, not started','In the news, but not a rule yet.'],['past','Deadlines that have passed','Kept here for reference.']];
-function draw(){
- $('regf').hidden=p.work!='sal';
- const mine=R.filter(r=>r.on(p)),off=R.filter(r=>!r.on(p)),by=(a,b)=>(a.d||'9').localeCompare(b.d||'9');
- mine.sort(by);
- const open=mine.filter(r=>!p.done.includes(r.id)),next=open.find(r=>kind(r)=='due'&&r.h)||open.find(r=>kind(r)=='chg'&&r.h);
- const n=next&&gap(next.d),soon=open.find(r=>['due','chg'].includes(kind(r)));
- $('head').textContent=next?(n?next.h(days(n)):'Last day today: '+next.t):soon?`Next for you on ${fm(D(soon.d))}: ${soon.t}`:'Nothing left on your list';
- const c=k=>open.filter(r=>kind(r)==k).length,pl=(n,w)=>`${n} ${w}${n==1?'':'s'}`;
- $('sub').textContent=`${pl(mine.length,'rule')} affect a ${p.work=='sal'?'salaried person':'freelancer'} with your banks and cards. Still open: ${pl(c('due'),'deadline')} and ${pl(c('chg'),'upcoming change')}.`.replace('1 rule affect','1 rule affects');
- const t=today(),st=new Date(t);st.setDate(st.getDate()-(st.getDay()+6)%7);
- let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="wd">${x}</span>`).join(''),end;
- for(let i=0;i<35;i++){const q=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i),s=iso(q),e=open.filter(r=>r.d==s&&r.k!='live'),l=(i==0||q.getDate()==1)?`<small>${q.toLocaleDateString('en-IN',{month:'short'})}</small>`:'',m=q<t?'past':+q==+t?'now':'';end=s;
-  h+=e.length?`<a href="#r-${e[0].id}" class="${m} ${e.some(r=>r.k=='due')?'due':'chg'}" aria-label="${fm(q)}: ${e.map(r=>r.t).join('; ')}">${l}${q.getDate()}</a>`:`<span class="${m}">${l}${q.getDate()}</span>`}
- $('cal').innerHTML=h;
- const lat=open.filter(r=>r.d>end);
- $('later').textContent='Red is a deadline, teal is a rule starting. Tap a date.'+(lat.length?' Later: '+lat.map(r=>fm(D(r.d))+', '+r.t.toLowerCase()).join('; ')+'.':'');
- $('note').textContent=p.own?'Saved in this browser.':'Showing an example: salaried, HDFC Bank, return filed. Change anything above and the page updates.';
- $('list').innerHTML=SEC.map(([k,a,b])=>{const l=mine.filter(r=>kind(r)==k);return l.length?`<section><h2>${a}</h2><p>${b}</p>${l.map(card).join('')}</section>`:''}).join('')+`<details><summary>${off.length} more left out because they don't match you</summary><ul>${off.map(r=>`<li>${r.t}</li>`).join('')}</ul></details>`;
+const ORD={due:0,chg:1,live:2,wait:3,past:4};
+function mine(){
+ return R.filter(r=>r.on(p)).map(r=>{
+  if(r.id!='sms')return r;
+  const l=p.bank.filter(b=>SMS[b]).map(b=>SMS[b]).sort((a,b)=>a[1].localeCompare(b[1])),n=l.find(x=>gap(x[1])>0)||l[0],ic=p.bank.includes('icici');
+  return {...r,d:n[1],x:l.map(x=>`${x[0]} stops SMS for ${x[2]} from ${fm(x[1])}.`).join(' ')+' Payments above ₹500 must still trigger an SMS at every bank.',o:0,s:[BS,...(ic?[['ICICI Bank notice board','https://www.icici.bank.in/about-us/notice-board']]:[]),...(p.bank.includes('axis')?[['CreditKeeda on Axis','https://www.creditkeeda.com/news/axis-sms-alerts-500-discontinued-january-2027']]:[])]};
+ }).sort((a,b)=>ORD[kind(a)]-ORD[kind(b)]||(a.d||'').localeCompare(b.d||''));
 }
-const save=()=>{try{localStorage.setItem('mmr',JSON.stringify(p))}catch(e){}};
-$('f').addEventListener('submit',e=>e.preventDefault());
-$('f').addEventListener('change',e=>{const k=e.target.name;p[k]=Q[k][0]=='radio'?e.target.value:[...document.querySelectorAll(`[name=${k}]:checked`)].map(x=>x.value);p.own=1;save();draw()});
-$('list').addEventListener('click',e=>{const i=e.target.dataset?.id;if(!i)return;p.done=p.done.includes(i)?p.done.filter(x=>x!=i):[...p.done,i];save();draw();document.querySelector(`[data-id="${i}"]`)?.focus({preventScroll:true})});
+const isDone=r=>p.done.includes(r.id),pl=(n,w)=>n+' '+w+(n==1?'':'s');
+const ico=g=>`<svg viewBox="0 0 100 100" aria-hidden="true">${S[g][3]}</svg>`;
+const when=r=>{const k=kind(r),n=r.d?gap(r.d):0;return k=='wait'?'No date yet':k=='live'?'In force now':k=='past'?'Deadline passed':n==0?'Last day today':n==1?'Tomorrow':`In ${n} days`};
+const top=(b,l)=>`<div class="in top"><a class="logo" href="#">My money rules</a><button type="button" class="ghost" data-quiz>${l}</button></div>`;
+function home(){
+ const m=mine(),open=m.filter(r=>!isDone(r)),n=open.find(r=>['due','chg'].includes(kind(r))),g=n&&gap(n.d),dn=m.length-open.length,secs=Object.keys(S).filter(k=>m.some(r=>r.g==k));
+ return `<header class="sun band">${top(0,p.own?'Change my answers':'Set up mine')}
+ <div class="in hero"><div><h1>${n?n.h:'All sorted. Go have chai.'}</h1><p>${n?(kind(n)=='due'?`Your next deadline is ${fm(n.d)}. ${n.b}`:`Starts ${fm(n.d)}. ${n.b}`):'Nothing on your list needs you right now.'}</p>${n?`<a class="btn" href="#${n.g}" data-go="${n.id}">Show me what to do</a>`:''}</div>
+ <div class="scene" aria-hidden="true"><span class="coin" style="left:4%;top:44px;transform:rotate(-14deg)">₹</span><span class="coin" style="right:3%;top:196px;transform:rotate(12deg)">₹</span><div class="cal"><i></i><i></i><div class="page"><div>${n?(g?(kind(n)=='due'?'DAYS LEFT':'DAYS TO GO'):'LAST DAY'):'TODAY'}</div><span class="num ${n&&g?'':'w'}" style="display:block">${n?(g||'Today'):'Relax'}</span><small>${n?fm(n.d):''}</small></div></div></div></div></header>
+ ${p.own?'':`<div class="demo band"><div class="in"><span>You're seeing an example: salaried, HDFC Bank, return filed.</span><button type="button" data-quiz>Make it mine in 6 questions</button></div></div>`}
+ <main class="band"><div class="in"><div class="score"><h2>Pick what you care about</h2><p>${dn} of ${m.length} sorted</p></div><div class="bar"><i style="width:${m.length?dn/m.length*100:0}%"></i></div>
+ <div class="tiles" data-n="${secs.length}">${secs.map(k=>{const l=m.filter(r=>r.g==k),o=l.filter(r=>!isDone(r)),f=o[0];return `<a class="tile" style="--c:${S[k][2]}" href="#${k}">${ico(k)}<h2>${S[k][0]}</h2><p>${f?`<b>${when(f)}</b>${f.t}`:'<b>All sorted</b>'}</p></a>`}).join('')}</div>
+ <p class="skip">We checked ${R.length} changes. ${R.length-m.length} don't affect you, so we left them out.</p></div></main>`;
+}
+const card=r=>{const k=kind(r),t=r.d&&D(r.d);return `<details class="${k=='due'?'due':''} ${isDone(r)?'done':''}" data-id="${r.id}" ${openId==r.id?'open':''}><summary><div class="leaf"><span>${k=='wait'?'Date':MON(t)}</span><b>${k=='wait'?'?':t.getDate()}</b></div><div><h3>${r.t}</h3><p>${isDone(r)?'Sorted':when(r)+'. '+r.b}</p></div><div class="fig">${r.f}</div></summary>
+ <div class="more"><p>${r.x}</p><div class="do"><b>What to do</b>${r.a}</div><div class="src"><span class="tag ${r.o?'':'r'}">${r.o?'Official':'News reports'}</span>${r.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div><button type="button" class="${isDone(r)?'ghost':''}" data-done="${r.id}">${isDone(r)?'Not done yet':'Sorted it'}</button></div></details>`};
+function sect(g){
+ const m=mine(),secs=Object.keys(S).filter(k=>m.some(r=>r.g==k)),l=m.filter(r=>r.g==g);
+ return `<header class="sec band" style="--c:${S[g][2]}">${top(0,'Change my answers')}<nav class="in tabs" aria-label="Sections">${secs.map(k=>`<a href="#${k}" ${k==g?'aria-current="page"':''}>${S[k][0]}</a>`).join('')}</nav><div class="in sech"><div><h1>${S[g][0]}</h1><p>${S[g][1]}</p></div>${ico(g)}</div></header>
+ <main class="band" style="--c:${S[g][2]}"><div class="in">${l.length?l.map(card).join(''):'<p>Nothing here affects you. Enjoy the peace.</p>'}</div></main>`;
+}
+function quiz(){
+ const qs=Q.filter(q=>q[0]!='reg'||p.work=='sal');step=Math.min(step,qs.length-1);
+ const [k,t,s,multi,o]=qs[step];
+ return `<div class="sun band"><div class="in top"><a class="logo" href="#">My money rules</a></div><main class="in quiz"><div class="dots" role="img" aria-label="Question ${step+1} of ${qs.length}">${qs.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><h1 tabindex="-1" id="qh">${t}</h1><p>${s}</p><div class="opts">${o.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${[].concat(p[k]).includes(v)}">${l}</button>`).join('')}</div><div class="row">${step?'<button type="button" class="ghost" data-back>Back</button>':''}<button type="button" data-next>${step==qs.length-1?'Show my rules':'Next'}</button></div></main></div>`;
+}
+let view='';
+function draw(){
+ const h=location.hash.slice(1),v=h=='you'||S[h]?h:'';
+ $('app').innerHTML=v=='you'?quiz():v?sect(v):home();
+ if(v!=view){scrollTo(0,0);view=v}
+}
+const next=()=>{const n=Q.filter(q=>q[0]!='reg'||p.work=='sal').length;p.own=1;save();if(step<n-1){step++;draw();$('qh').focus()}else{step=0;location.hash=''}};
+$('app').addEventListener('click',e=>{
+ const t=e.target.closest('[data-quiz],[data-go],[data-done],[data-v],[data-next],[data-back]');if(!t)return;const d=t.dataset;
+ if('quiz' in d){step=0;location.hash='you'}
+ else if(d.go)openId=d.go;
+ else if(d.done){const i=d.done;p.done=isDone({id:i})?p.done.filter(x=>x!=i):[...p.done,i];openId=isDone({id:i})?'':i;save();draw();document.querySelector(`[data-id="${i}"] summary`)?.focus({preventScroll:true})}
+ else if('next' in d)next();
+ else if('back' in d){step--;draw();$('qh').focus()}
+ else{const q=Q.filter(q=>q[0]!='reg'||p.work=='sal')[step],k=q[0];if(q[3]){p[k]=p[k].includes(d.v)?p[k].filter(x=>x!=d.v):[...p[k],d.v];p.own=1;save();draw();document.querySelector(`[data-v="${d.v}"]`).focus()}else{p[k]=d.v;next()}}
+});
+$('app').addEventListener('toggle',e=>{const i=e.target.dataset?.id;if(i){if(e.target.open)openId=i;else if(openId==i)openId=''}},true);
+addEventListener('hashchange',draw);
 draw();
 }
 </script>
