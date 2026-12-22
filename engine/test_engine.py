@@ -45,6 +45,9 @@ class Sorting(unittest.TestCase):
         self.check("market", ("rules", "news"), ["Stock Market Holidays 2027: NSE, BSE Release Full List, Markets Shut On 10 Weekdays"])
         self.check("market", ("moves", "news"), ["Kotak Mahindra Bank plans to raise up to ₹50,000 crore in FY28", "Titan Company to raise Rs 2,500 crore through NCDs"])
         self.check("market", "noise", ["Ramayana Box Office Collection Day 48: Nitesh Tiwari's Epic Continues To Impress, Check Earnings"])
+        self.check("market", "bin", ["HAL share price could go up to as high as ₹6,800 as 'structural overhang' begins easing"])
+        self.check("market", "noise", ["Sold SIM cards, cleaned hotel rooms, and started OYO at 19: Ritesh Agarwal shares his story after IPO success"])
+        self.check("market", "moves", ["Kross shares jump 19% in biggest rally since IPO; trading volumes surge. What triggered the sudden buying interest?"])
         self.check("market", "skip", ["Nvidia troubles spur shareholder push for board accountability and lobbying"])
 
     def test_a_market_headline_can_name_several_companies(self):
@@ -108,6 +111,8 @@ class Sorting(unittest.TestCase):
         self.check("health", ("care", "rule"), ["Maha passes Bill to regulate hospitals, curbs hidden charges"])
         self.check("health", ("outbreak", "alert"), ["China tells WHO of first MERS cases since 2015, including death"])
         self.check("health", "noise", ["Tribal man mowed down by bus, pregnant wife injured"])
+        self.check("health", ("heart", "study"), ["Preventive dose of statins means lower deaths and hospitalisation from cardiac disease: study"])
+        self.check("health", ("cancer", "news"), ["Cancer care centre at Thengilakkadavu in Kozhikode in a state of neglect", "AstraZeneca scraps development of experimental cancer drug volrustomig"])
         self.check("health", "skip", ["CPI(M)’s M.A. Baby takes veiled dig at A. Vijayaraghavan"])
 
     def test_careers(self):
@@ -115,7 +120,11 @@ class Sorting(unittest.TestCase):
         self.check("careers", ("visa", "rule"), ["US tax rule hits H-1B families"])
         self.check("careers", ("law", "rule"), ["Maharashtra finds POSH Act compliance gaps at 672 workplaces, issues show-cause notices"])
         self.check("careers", ("hiring", "hire"), ["Black Box may hire 1,000 as data center orders grow"])
-        self.check("careers", "noise", ["MSME trade receivables securitised for first time in India; Aditya Birla Capital buys certificates"])
+        self.check("careers", ("layoffs", "cuts"), ["Nike to freeze hiring, cut back on travel in effort to offset weak sales"])
+        self.assertIsNone(W["careers"].place("Nike to freeze hiring, cut back on travel in effort to offset weak sales"))
+        self.check("careers", "law", ["US labour board overturns Biden-era ban on mandatory anti-union meetings in a case involving UPS"])
+        self.check("careers", ("hiring", "news"), ["Brutal job market hits Black women hardest, with long-term unemployment soaring"])
+        self.check("careers", "noise", ["MSME trade receivables securitised for first time in India; Aditya Birla Capital buys certificates", "GCCs: The evolving role of the second line of defence in governance, risk and compliance"])
         self.check("careers", "bin", ["India’s Gen Z hustle for a second paycheck in booming economy"])
         self.assertEqual(W["careers"].place("TCS to hire 80% of workforce with digital, AI skills"), "it")
 
@@ -147,6 +156,13 @@ class Collect(unittest.TestCase):
         new = {"a": feed(("PPF rules explained", "https://a.test/9", 1, ""))}
         self.assertEqual(len(self.run_feeds(new, old=first)["stories"]), 2)
         self.assertEqual([s["url"] for s in self.run_feeds(new, old=first, now=NOW + 4 * 86400)["stories"]], ["https://a.test/9"])
+
+    def test_a_corrected_word_list_reaches_saved_stories(self):
+        old = {"stories": [{**c.make(t, f"https://a.test/{n}", s, NOW - 3600, "", own, "news", place), "also": []} for n, (t, s, own, place) in enumerate([
+            ("City Union Bank enters agreement for $60 million loan", "a", "moves", "bob"), ("A quiet headline that names no section", "b", "ipo", None)])]}
+        kept = lambda **extra: {s["title"][:4]: s["own"] for s in self.run_feeds({"b": None}, site="market", old=old, **extra)["stories"]}
+        self.assertEqual(kept(), {})  # the saved section and company were wrong, and nothing else supports them
+        self.assertEqual(kept(hint="ipo"), {"A qu": "ipo"})
 
     def test_a_state_keeps_stories_that_miss_the_main_sections(self):
         many = [(f"Bihar cabinet approves scheme number {n} for {w}", f"https://a.test/{n}", n, "") for n, w in enumerate("roads schools farms wells".split(), 1)]

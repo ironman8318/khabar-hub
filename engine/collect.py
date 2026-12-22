@@ -208,11 +208,14 @@ def collect(feeds, w, old=None, now=None, get=download):
     with ThreadPoolExecutor(6) as pool:
         results = list(pool.map(one, feeds))
     arts = {}
+    # A saved section or place is trusted only if this publisher's feed sets it. Otherwise a corrected word list would never reach saved stories.
+    hints, places = ({(f["source"], f.get(k)) for f in feeds} for k in ("hint", "place"))
+    trust = lambda known, a, value: value if (a["source"], value) in known else None
     for s in old.get("stories", []):  # keep stories that have dropped out of the feeds, judged afresh
         for a in [s, *s.get("also", [])]:
-            own, kind = w.judge(a["title"], s["own"])
+            own, kind = w.judge(a["title"], trust(hints, a, s["own"]))
             if own in w.IDS and now - a["time"] < w.KEEP_DAYS * 86400:
-                arts[a["url"]] = make(a["title"], a["url"], a["source"], a["time"], s["text"] if a is s else "", own, kind, w.place(a["title"], s.get("place")))
+                arts[a["url"]] = make(a["title"], a["url"], a["source"], a["time"], s["text"] if a is s else "", own, kind, w.place(a["title"], trust(places, a, s.get("place"))))
     for good, _, _ in results:
         for a in good:
             if a["url"] in arts:  # the same story in a national and a city feed

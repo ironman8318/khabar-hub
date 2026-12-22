@@ -14,7 +14,7 @@ PLACES = [
 ]
 
 SECTIONS = [
-    ("ipo", r"ipos?|fpos?|anchor (?:book|investors?)|drhp|public (?:issue|offer)|listing (?:gains?|day)|allotment|price band"),
+    ("ipo", r"(?<!since )ipos?|fpos?|anchor (?:book|investors?)|drhp|public (?:issue|offer)|listing (?:gains?|day)|allotment|price band"),
     ("rules", r"sebi|f&o (?:rules?|ban|curbs?)|stt|t\+[01]|(?:market|trading|stock market|bse|nse) holidays?|holiday calendar|circuit (?:rules?|limits?)|margin rules?|surveillance|insider trading|sat|muhurat trading|settlement"),
     ("world", r"wall street|us (?:stocks?|markets?|indices)|nasdaq|dow(?: jones)?|s&p 500|nikkei|hang seng|kospi|asian (?:stocks?|shares|markets?)|asia(?:n)? shares|european (?:stocks?|shares|markets?)|ftse|global (?:markets|stocks|shares)|chinese (?:stocks|shares)|(?:alphabet|nvidia|tesla|apple|microsoft|meta|amazon) (?:shares?|stock)"),
     ("today", r"sensex|nifty(?: \d+| bank| it)?|stock markets?|share markets?|dalal street|d-street|markets? (?:close|open|crash|rally|end|settle)s?|(?:indian|benchmark) (?:stocks|shares|indices|markets?)|equity (?:indices|markets?)|f(?:p|i)is?|diis?|foreign (?:investors?|portfolio|funds?)|(?:mid|small)caps?|(?:it|bank|banking|psu|pharma|auto|metal|defence|fmcg|realty|energy|oil|solar) stocks|investor wealth|market cap(?:italisation)?"),
@@ -24,11 +24,11 @@ SECTIONS = [
 ]
 # Tips and predictions: the same list Investment Khabar uses. These are counted and thrown away.
 BIN = runpy.run_path(str(Path(__file__).parent.parent / "invest" / "words.py"))["BIN"] + r"""|
-    buy or sell|buy\?|do you own(?: any| this)?|should you|(?:stock|share) (?:under|below) (?:₹|rs\.? ?)[\d,]+!?|last chance to buy|ace investor|portfolio stock|(?:preferred|top) (?:bets?|picks?|themes)|downgrades?|turns (?:cautious|bullish|bearish)|valuations|earnings upgrade|for high-risk investors|stocks? to watch|multibagger\w*"""
+    buy or sell|buy\?|do you own(?: any| this)?|should you|(?:stock|share) (?:under|below) (?:₹|rs\.? ?)[\d,]+!?|last chance to buy|ace investor|portfolio stock|(?:preferred|top) (?:bets?|picks?|themes)|downgrades?|turns (?:cautious|bullish|bearish)|valuations|earnings upgrade|(?:could|may|can) (?:go|rise|climb|surge) (?:up )?to (?:as high as )?(?:₹|rs\.?) ?[\d,]+|for high-risk investors|stocks? to watch|multibagger\w*"""
 NOISE = r"""
     live(?: updates?)?|highlights|early trade|opening bell|closing bell|ahead of market|photos?|podcast|watch|quiz|today['’]?s gold rate|gold rate|prices? today|check (?:rates?|prices?) in|
     vwap|share price history|earnings schedule|results date|schedule, share price|allotment today|subscription status|day [123]|sme ipo|mutual funds?|sips?|bitcoin|crypto\w*|cricket|film|box office|recipe|horoscope|
-    \d+:\d+ \||recharge|(?:prepaid|postpaid|data) plans?|smart talk|candlestick|doji|technicals?|opinion|editorial|\d+-year-old|meet"""
+    \d+:\d+ \||recharge|(?:prepaid|postpaid|data) plans?|smart talk|candlestick|doji|technicals?|opinion|editorial|\d+-year-old|meet|(?:his|her|their) story"""
 UPS = r"ris(?:e|es|ing)|rose|jumps?|surges?|soars?|gains?|gained|climbs?|rally|rallies|rebounds?|recovers?|zooms?|advances?|up(?! to)|higher|record high|snaps? (?:\d+-day )?(?:slide|losing)|tops|strengthens?|shoots? up|spurts?|widens? lead"
 DOWNS = r"pares?|falls?|fell|drops?|slips?|slides?|sinks?|tanks?|plunges?|crash(?:es|ed)?|tumbles?|slumps?|sheds?|loses?|lower|down|declines?|weakens?|dips?|cracks?|nosedives?|low|sell-?off|drags?|losing"
 
