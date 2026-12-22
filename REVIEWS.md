@@ -13,18 +13,19 @@ To undo a change, ask Claude to revert that night's commit. To steer the reviews
 - Plain, simple English.
 - Free hosting on GitHub for now. The brand and web address will change once the owner buys a domain.
 - AI Khabar stays in its own repo until the owner moves it.
+- On 22 December 2026 the owner said that adding a site, removing a site and changing the brand name no longer need their yes. At most one such change a night, with a strong reason in the log. They like the name "Matlab Ki News" and plan to buy matlabkinews.in.
 - GitHub's own timer has not started the news update, so a separate scheduled Claude task starts it every 3 hours from 6:39 am to 9:39 pm. This is settled: only mention it if news on main is more than 12 hours old.
 
 ## Waiting for the owner
 
-Ideas that need a yes: a new or removed site, anything that costs money, ads, logins, collecting reader details, or a new brand name.
+Ideas that need a yes: a new web address, anything that costs money, ads, logins, or collecting reader details.
 
-- One "My feed" page that mixes a reader's choices from all the sites. Suggested 22 December 2026.
 
 ## Ideas for later
 
 Good points that were not done yet, best first.
 
+- One "My feed" page that mixes a reader's choices from all the sites. Suggested 22 December 2026.
 - Exam Khabar: put a last date that falls today above older news. On 22 December "First up" was yesterday's CLAT story while UPSC NDA and CDS forms closed that day.
 - Political Khabar: "Coming up" is given to any headline with the word "to", so some ordinary news gets it.
 - Join the same event across two sections, such as the RBI bond rules in both Bonds and Stocks on Investment Khabar.
