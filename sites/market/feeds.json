@@ -1,0 +1,18 @@
+[
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/rssfeeds/14655708.cms"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/bonds/rssfeeds/2146846.cms"},
+  {"source": "Economic Times", "url": "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms"},
+  {"source": "Mint", "url": "https://www.livemint.com/rss/markets"},
+  {"source": "Mint", "url": "https://www.livemint.com/rss/companies"},
+  {"source": "BusinessLine", "url": "https://www.thehindubusinessline.com/markets/feeder/default.rss"},
+  {"source": "BusinessLine", "url": "https://www.thehindubusinessline.com/companies/feeder/default.rss"},
+  {"source": "BusinessLine", "url": "https://www.thehindubusinessline.com/money-and-banking/feeder/default.rss"},
+  {"source": "CNBC-TV18", "url": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml"},
+  {"source": "CNBC-TV18", "url": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/business.xml"},
+  {"source": "NDTV Profit", "url": "https://feeds.feedburner.com/ndtvprofit-latest"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/business/markets/feeder/default.rss"},
+  {"source": "The Hindu", "url": "https://www.thehindu.com/business/feeder/default.rss"},
+  {"source": "The Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms"},
+  {"source": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml"}
+]

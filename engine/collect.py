@@ -26,7 +26,7 @@ SNIPPET_CHARS = 180
 IST = 19800  # India time, seconds ahead of UTC
 USER_AGENT = "KhabarHubBot/1.0 (RSS news reader)"
 DEFAULTS = {"MUST": None, "BIN": None, "BIN_IF": None, "NOISE": None, "KINDS": [], "OTHER_KIND": "news", "WEIGHT": {}, "DAILY_CAP": {},
-            "BIN_ANY": True, "PLACES": [], "PER_PLACE": 6, "KEEP_DAYS": 7, "PER_SECTION": 9, "PER_SOURCE": 4, "FADE_HOURS": 12}
+            "BIN_ANY": True, "PLACES": [], "MANY": False, "PER_PLACE": 6, "KEEP_DAYS": 7, "PER_SECTION": 9, "PER_SOURCE": 4, "FADE_HOURS": 12}
 
 
 def rx(pattern):
@@ -72,7 +72,8 @@ class Words:
         return (own, kind) if kind else ("skip", None)
 
     def place(self, title, hint=None):
-        return next((k for k, r in self.PLACES if r.search(title)), hint)
+        found = [k for k, r in self.PLACES if r.search(title)]
+        return " ".join(found if self.MANY else found[:1]) or hint
 
 
 def clean_text(raw):
@@ -145,7 +146,7 @@ def pick(stories, now, w):
                 taken.add(s["url"])
                 out.append({**s, "top": 1})
     for place, _ in w.PLACES:
-        local = [s for s in ordered if s["place"] == place][: w.PER_PLACE]
+        local = [s for s in ordered if place in (s["place"] or "").split()][: w.PER_PLACE]
         out += [{**s, "top": 0} for s in local if s["url"] not in taken]
     return out
 

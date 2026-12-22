@@ -7,6 +7,7 @@ One repo for all the aggregator websites. Each has its own folder in `sites/`.
 | Front page | `sites/home` | `/` |
 | My money rules | `sites/money-rules` | `/money/` |
 | Investment Khabar | `sites/invest` | `/invest/` |
+| Market Khabar | `sites/market` | `/market/` |
 | Political Khabar | `sites/politics` | `/politics/` |
 | Scam Khabar | `sites/scams` | `/scams/` |
 | Exam Khabar | `sites/exams` | `/exams/` |
