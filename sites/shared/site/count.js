@@ -1,7 +1,7 @@
 // Counts visits with GoatCounter: no cookies, no names, and never what a reader picked.
 // Put your code here: the first part of https://CODE.goatcounter.com. Empty means nothing is counted.
 {
-const CODE='';
+const CODE='tejendra';
 const site=document.currentScript.dataset.site,code=window.COUNT_CODE||CODE;
 if(/^[a-z0-9-]+$/.test(code)){
  const wait=[],tally=(path,title,event=true)=>{const c={path,title,event};window.goatcounter?.count?window.goatcounter.count(c):wait.push(c)};
