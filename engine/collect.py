@@ -1,0 +1,252 @@
+"""Collects news for every site that has a feeds.json, using that site's words.py to sort it.
+
+Run:  python engine/collect.py [site ...]
+See engine/README.md for the settings.
+"""
+import calendar
+import hashlib
+import html
+import importlib.util
+import json
+import os
+import re
+import sys
+import time
+import traceback
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+import feedparser
+
+SITES = Path(__file__).parent.parent / "sites"
+SNIPPET_CHARS = 180
+IST = 19800  # India time, seconds ahead of UTC
+USER_AGENT = "KhabarHubBot/1.0 (RSS news reader)"
+DEFAULTS = {"MUST": None, "BIN": None, "BIN_IF": None, "NOISE": None, "KINDS": [], "OTHER_KIND": "news", "WEIGHT": {}, "DAILY_CAP": {},
+            "BIN_ANY": True, "PLACES": [], "PER_PLACE": 6, "KEEP_DAYS": 7, "PER_SECTION": 9, "PER_SOURCE": 4, "FADE_HOURS": 12}
+
+
+def rx(pattern):
+    body = "|".join(p.strip() for p in re.sub(r"\s*\n\s*", "", pattern.strip()).split("|"))
+    return re.compile(rf"(?<!\w)(?:{body})(?!\w)", re.I)
+
+
+PAID = re.compile(r"brought to you by|sponsored|partner content|advertorial|brand ?(?:connect|post|studio)|impact feature|why flexibility matters", re.I)
+# Headlines that say opposite things are never the same story.
+UP, DOWN = rx(r"ris(?:e|es)|rose|jumps?|surges?|gains?|up|higher|rally|rallies|recovers?"), rx(r"falls?|fell|slips?|slides?|sinks?|drops?|down|lower|crash(?:es)?|tumbles?|plunges?")
+YES, NO = rx(r"approves?|allows?|passes|passed|upholds?|accepts?|clears?|grants?"), rx(r"rejects?|rejected|refuses?|strikes down|quashes|stays|den(?:y|ies)|withdraws?|blocks?")
+STOP = set("""a an the of to in on for and or with by at from is are be its it as how why what new says after over into can now has have will this
+    that their your you we our more than but not up out about india indian check here know key top rs lakh crore 2026 2027""".split())
+
+
+class Words:
+    """One site's word lists, compiled."""
+
+    def __init__(self, name):
+        spec = importlib.util.spec_from_file_location(f"words_{name}", SITES / name / "words.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for key, value in DEFAULTS.items():
+            setattr(self, key, getattr(module, key, value))
+        self.SECTIONS = [(k, rx(p)) for k, p in module.SECTIONS]
+        self.PLACES = [(k, rx(p)) for k, p in self.PLACES]
+        self.KINDS = [(k, rx(p)) for k, p in self.KINDS]
+        self.MUST, self.BIN, self.NOISE = (rx(p) if p else None for p in (self.MUST, self.BIN, self.NOISE))
+        self.IDS = [k for k, _ in self.SECTIONS]
+
+    def judge(self, title, hint=None):
+        """('bin' | 'noise' | 'skip' | section, kind). Only the headline is judged: snippets mislead."""
+        if self.MUST and not self.MUST.search(title):
+            return "skip", None
+        own = next((k for k, r in self.SECTIONS if r.search(title)), hint)
+        if (own or self.BIN_ANY) and (self.BIN and self.BIN.search(title) or self.BIN_IF and self.BIN_IF(title, own)):
+            return "bin", None
+        if self.NOISE and self.NOISE.search(title):
+            return "noise", None
+        if not own:
+            return "skip", None
+        kind = next((k for k, r in self.KINDS if r.search(title)), self.OTHER_KIND)
+        return (own, kind) if kind else ("skip", None)
+
+    def place(self, title, hint=None):
+        return next((k for k, r in self.PLACES if r.search(title)), hint)
+
+
+def clean_text(raw):
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", raw or "", flags=re.S | re.I)
+    # Feeds often escape twice, so unescape before and after removing tags.
+    text = html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(text)))
+    return re.sub(r"\s+", " ", re.sub(r"[<>]", " ", text)).strip()
+
+
+def snippet(raw):
+    text = clean_text(raw)
+    return text if len(text) <= SNIPPET_CHARS else text[:SNIPPET_CHARS].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "…"
+
+
+def clean_url(url):
+    parts = urlsplit((url or "").strip())
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        return None
+    query = [(k, v) for k, v in parse_qsl(parts.query) if not re.match(r"utm_|fbclid|gclid|ref$|from$", k)]
+    return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path, urlencode(query), ""))
+
+
+@lru_cache(20000)
+def words(title):
+    out = set()
+    for w in re.findall(r"[\d.,]*\d|\w+", re.sub(r"['’]s\b", "", title.lower())):
+        if w not in STOP and len(w) > 1:
+            out.add(re.sub(r"(ing|ed|es|s)$", "", w) if len(w) > 4 else w)
+    return frozenset(out)
+
+
+def same_event(a, b):
+    if a["source"] == b["source"] or a["own"] != b["own"] or abs(a["time"] - b["time"]) > 2 * 86400:
+        return False
+    ta, tb = a["title"], b["title"]
+    x, y = words(ta), words(tb)
+    if len(x & y) < 4 or len(x & y) / min(len(x), len(y)) < 0.6:
+        return False
+    nums = lambda t: set(re.findall(r"\d[\d,.]*\d|\d", t))
+    if nums(ta) and nums(tb) and not nums(ta) & nums(tb):
+        return False
+    return not any(p.search(ta) and q.search(tb) and not q.search(ta) and not p.search(tb) for p, q in ((UP, DOWN), (DOWN, UP), (YES, NO), (NO, YES)))
+
+
+def group(articles):
+    """Joins reports of one event from different publishers. The earliest leads."""
+    stories = []
+    for a in sorted(articles, key=lambda a: (a["time"], a["url"])):
+        home = next((s for s in stories if a["source"] not in {s["source"], *(x["source"] for x in s["also"])} and same_event(s, a)), None)
+        if home:
+            home["also"].append({k: a[k] for k in ("source", "url", "title", "time")})
+            home["place"] = home["place"] or a["place"]
+        else:
+            stories.append({**a, "also": []})
+    return stories
+
+
+def pick(stories, now, w):
+    """The best few per section, then the best few per place. Publishers and repetitive kinds are capped."""
+    rank = lambda s: 3 * len(s["also"]) + w.WEIGHT.get(s["kind"], 0) - (now - s["time"]) / (w.FADE_HOURS * 3600)
+    ordered, out, taken = sorted(stories, key=lambda s: -rank(s)), [], set()
+    for own in w.IDS:
+        used, days, count = {}, {}, 0
+        for s in (s for s in ordered if s["own"] == own):
+            caps, day = w.DAILY_CAP.get(s["kind"]), (s["kind"], (s["time"] + IST) // 86400)
+            if caps and days.get(day, 0) >= caps.get(own, caps["*"]):
+                continue
+            if used.get(s["source"], 0) < w.PER_SOURCE and count < w.PER_SECTION:
+                used[s["source"]], days[day], count = used.get(s["source"], 0) + 1, days.get(day, 0) + 1, count + 1
+                taken.add(s["url"])
+                out.append({**s, "top": 1})
+    for place, _ in w.PLACES:
+        local = [s for s in ordered if s["place"] == place][: w.PER_PLACE]
+        out += [{**s, "top": 0} for s in local if s["url"] not in taken]
+    return out
+
+
+def make(title, url, source, when, text, own, kind, place):
+    return {"id": hashlib.sha1(url.encode()).hexdigest()[:10], "title": title, "url": url, "source": source,
+            "time": when, "text": text, "own": own, "kind": kind, "place": place}
+
+
+def parse(feed, raw, now, w):
+    entries = feedparser.parse(raw).entries
+    if not entries:
+        raise ValueError("no stories in feed")
+    good, binned = [], []
+    for e in entries:
+        try:
+            title, url = clean_text(e.get("title")), clean_url(e.get("link"))
+        except ValueError:
+            continue
+        stamp = e.get("published_parsed") or e.get("updated_parsed")
+        if not title or not url or not stamp or PAID.search(title):
+            continue
+        when = min(calendar.timegm(stamp), now)
+        if when < now - w.KEEP_DAYS * 86400:
+            continue
+        own, kind = w.judge(title, feed.get("hint"))
+        if own == "bin":
+            binned.append((url, when))
+        elif own in w.IDS:
+            good.append(make(title, url, feed["source"], when, snippet(e.get("summary")), own, kind, w.place(title, feed.get("place"))))
+    good.sort(key=lambda a: -a["time"])
+    return good[: feed.get("max", 80)], binned
+
+
+@lru_cache(None)
+def download(url):  # several sites share a feed, so each is fetched once
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, */*"})
+    with urllib.request.urlopen(req, timeout=20) as res:
+        return res.read(12_000_000)
+
+
+def collect(feeds, w, old=None, now=None, get=download):
+    now, old = now or int(time.time()), old or {}
+
+    def one(feed):
+        try:
+            return *parse(feed, get(feed["url"]), now, w), None
+        except Exception as err:  # one broken feed must never stop the others
+            return [], [], f"{type(err).__name__}: {err}"[:120]
+
+    with ThreadPoolExecutor(6) as pool:
+        results = list(pool.map(one, feeds))
+    arts = {}
+    for s in old.get("stories", []):  # keep stories that have dropped out of the feeds, judged afresh
+        for a in [s, *s.get("also", [])]:
+            own, kind = w.judge(a["title"], s["own"])
+            if own in w.IDS and now - a["time"] < w.KEEP_DAYS * 86400:
+                arts[a["url"]] = make(a["title"], a["url"], a["source"], a["time"], s["text"] if a is s else "", own, kind, w.place(a["title"], s.get("place")))
+    for good, _, _ in results:
+        for a in good:
+            if a["url"] in arts:  # the same story in a national and a city feed
+                a["place"] = a["place"] or arts[a["url"]]["place"]
+            arts[a["url"]] = a
+    binned = {url for _, b, _ in results for url, when in b if now - when < 86400}
+    stories = group(arts.values())
+    status = [{"source": f["source"], "url": f["url"], "ok": r[2] is None, "error": r[2]} for f, r in zip(feeds, results)]
+    return {"updated": now, "binned": len(binned), "total": len(stories), "feeds": status, "stories": pick(stories, now, w)}
+
+
+def run(name):
+    folder = SITES / name
+    out = folder / "site" / "data" / "news.json"
+    feeds = json.loads((folder / "feeds.json").read_text(encoding="utf-8"))
+    data = collect(feeds, Words(name), json.loads(out.read_text(encoding="utf-8")) if out.exists() else {})
+    bad = [f for f in data["feeds"] if not f["ok"]]
+    for f in bad:
+        print("  FAILED", f["source"], f["url"], f["error"])
+    if len(bad) == len(feeds):
+        print(f"{name}: every feed failed, so the existing news was left as it is")
+        return len(feeds), len(bad)
+    stories = data.pop("stories")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # One story per line keeps the hourly commits small.
+    out.write_text(json.dumps(data, ensure_ascii=False)[:-1] + ',\n"stories": [\n' + ",\n".join(json.dumps(s, ensure_ascii=False) for s in stories) + "\n]}\n", encoding="utf-8")
+    print(f"{name}: {len(stories)} stories shown of {data['total']}, {data['binned']} binned, {len(feeds) - len(bad)} of {len(feeds)} feeds working")
+    return len(feeds), len(bad)
+
+
+def main(names):
+    total = down = 0
+    for name in names or sorted(p.parent.name for p in SITES.glob("*/feeds.json")):
+        try:
+            feeds, bad = run(name)
+        except Exception:  # one site's mistake must not stop the others
+            traceback.print_exc()
+            feeds = bad = 1
+        total, down = total + feeds, down + bad
+    if "GITHUB_OUTPUT" in os.environ:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"many_down={'yes' if down > total / 3 else 'no'}\n")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
