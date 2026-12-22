@@ -27,7 +27,7 @@ BIN = runpy.run_path(str(Path(__file__).parent.parent / "invest" / "words.py"))[
     buy or sell|buy\?|do you own(?: any| this)?|should you|(?:stock|share) (?:under|below) (?:₹|rs\.? ?)[\d,]+!?|last chance to buy|ace investor|portfolio stock|(?:preferred|top) (?:bets?|picks?|themes)|downgrades?|turns (?:cautious|bullish|bearish)|valuations|earnings upgrade|for high-risk investors|stocks? to watch|multibagger\w*"""
 NOISE = r"""
     live(?: updates?)?|highlights|early trade|opening bell|closing bell|ahead of market|photos?|podcast|watch|quiz|today['’]?s gold rate|gold rate|prices? today|check (?:rates?|prices?) in|
-    vwap|share price history|earnings schedule|results date|schedule, share price|allotment today|subscription status|day [123]|sme ipo|mutual funds?|sips?|bitcoin|crypto\w*|cricket|film|recipe|horoscope|
+    vwap|share price history|earnings schedule|results date|schedule, share price|allotment today|subscription status|day [123]|sme ipo|mutual funds?|sips?|bitcoin|crypto\w*|cricket|film|box office|recipe|horoscope|
     \d+:\d+ \||recharge|(?:prepaid|postpaid|data) plans?|smart talk|candlestick|doji|technicals?|opinion|editorial|\d+-year-old|meet"""
 UPS = r"ris(?:e|es|ing)|rose|jumps?|surges?|soars?|gains?|gained|climbs?|rally|rallies|rebounds?|recovers?|zooms?|advances?|up(?! to)|higher|record high|snaps? (?:\d+-day )?(?:slide|losing)|tops|strengthens?|shoots? up|spurts?|widens? lead"
 DOWNS = r"pares?|falls?|fell|drops?|slips?|slides?|sinks?|tanks?|plunges?|crash(?:es|ed)?|tumbles?|slumps?|sheds?|loses?|lower|down|declines?|weakens?|dips?|cracks?|nosedives?|low|sell-?off|drags?|losing"

@@ -44,6 +44,7 @@ class Sorting(unittest.TestCase):
         self.check("market", ("world", "down"), ["Asian markets slip after continued rally at Wall Street; KOSPI down over 1%"])
         self.check("market", ("rules", "news"), ["Stock Market Holidays 2027: NSE, BSE Release Full List, Markets Shut On 10 Weekdays"])
         self.check("market", ("moves", "news"), ["Kotak Mahindra Bank plans to raise up to ₹50,000 crore in FY28", "Titan Company to raise Rs 2,500 crore through NCDs"])
+        self.check("market", "noise", ["Ramayana Box Office Collection Day 48: Nitesh Tiwari's Epic Continues To Impress, Check Earnings"])
         self.check("market", "skip", ["Nvidia troubles spur shareholder push for board accountability and lobbying"])
 
     def test_a_market_headline_can_name_several_companies(self):
@@ -58,13 +59,22 @@ class Sorting(unittest.TestCase):
             "Entire Opposition will be wiped out in 2027 U.P. Assembly election, says Amit Shah"])
         self.check("politics", ("laws", "decided"), ["Punjab Assembly passes Bill with strict provisions against acts of sacrilege"])
         self.check("politics", ("courts", "decided"), ["Kerala HC dismisses plea to disqualify MLA Mani C. Kappan amid cheque-bounce case convictions"])
+        for t in ["Yusuf Pathan files defamation case before Delhi High Court against TMC MP Mahua Moitra", "Kallakurichi TVK MLA arrested on charges of harassing IAS officer",
+                  "BJP announces Sabarimala protest march in Pandalam amid heavy pilgrim rush", "Supreme Court gets two new judges, reaches full sanctioned strength of 38",
+                  "Bill introduced in RS to extend protection for certain encroachments in Capital", "Delhi GST Bill proposes faster refunds, simpler rules for traders"]:
+            self.assertIn(W["politics"].judge(t)[1], ("news", "coming"), t)  # nothing was decided
+        self.check("politics", ("courts", "decided"), ["Victim can challenge police closure report even if someone else filed FIR: Supreme Court"])
+        self.check("politics", ("govt", "decided"), ["Foreigners barred from participating in protests against government as Centre tweaks immigration rules"])
+        self.check("politics", "bin", ['Exclusive | "Will Win All 182 Seats": Gujarat\'s New BJP Chief Ajaybhai Brahmbhatt Sets Big Target For 2027 Polls'])
+        self.check("politics", "noise", ["3 AAP-Linked Men Set Party MLA's Office On Fire To Frame Suspended Leader In Gujarat", "18th-C idol unearthed during house construction in MP’s Khargone"])
         self.check("politics", "elections", ["2027 Uttar Pradesh Assembly polls: BSP releases second list of 25 candidates"])
         self.check("politics", "noise", ["Two dead as minister's convoy meets with accident"])
         self.assertEqual(W["politics"].place("Punjab Assembly passes Bill with strict provisions"), "pb")
 
     def test_politics_treats_every_party_the_same(self):
         parties = ["BJP", "Congress", "AAP", "TMC", "DMK", "AIADMK", "TDP", "YSRCP", "BRS", "RJD", "Samajwadi Party", "BSP", "Shiv Sena", "NCP", "CPI(M)", "TVK"]
-        for text in ["{} slams rival over price rise", "{} hails its leader for new scheme", "{} joins alliance ahead of vote", "{} names new state president", "{} accuses rival of vote fraud", "{} government approves new housing scheme"]:
+        for text in ["{} slams rival over price rise", "{} hails its leader for new scheme", "{} joins alliance ahead of vote", "{} names new state president", "{} accuses rival of vote fraud", "{} government approves new housing scheme",
+                     "{} announces protest march", "{} MLA arrested in land case", "{} MP files defamation case", 'Exclusive | "Will win every seat": {} chief sets target']:
             self.assertEqual(len({W["politics"].judge(text.format(p)) for p in parties}), 1, text)
 
     def test_scams(self):
@@ -78,6 +88,7 @@ class Sorting(unittest.TestCase):
         self.check("exams", ("ssc", "card"), ["SSC JE city intimation slip 2026 OUT: How to check exam city and download details"])
         self.check("exams", ("rail", "result"), ["RRB JE Result 2026 for CBT 1 declared, direct link to check here"])
         self.check("exams", ("board", "dates"), ["Bihar Board 10th timetable 2027: BSEB matric exam datesheet released, check schedule here"])
+        self.check("exams", "noise", ["Recruitment gaps, pressure to meet targets, speeding expose gaps in DTC bus safety mechanism"])
         self.check("exams", "bin", ["Meet Vraj Shroff, who worked at Google and Facebook, joined Harvard and chose entrepreneurship"])
         for t in ["NDA faces tough seat-sharing negotiations in Uttar Pradesh as partners eye substantial share", "IIT Madras Researchers Develop Desalination System To Produce High-Purity Freshwater"]:
             self.assertNotIn(W["exams"].judge(t)[0], W["exams"].IDS, t)
@@ -87,7 +98,8 @@ class Sorting(unittest.TestCase):
         self.check("cricket", ("women", "result"), ["U-19 Women’s Asia Cup: India colts beat Sri Lanka by 65 runs to win title"])
         self.check("cricket", ("ipl", "squad"), ["Ben Stokes appointed Kolkata Knight Riders captain for IPL 2027"])
         self.check("cricket", ("world", "result"), ["New Zealand claim Adelaide cliffhanger for first test win over Australia in 15 years"])
-        self.check("cricket", "noise", ["Judgement Day ! Argentina court to deliver verdict in Maradona homicide trial on Tuesday"])
+        self.check("cricket", "noise", ["Judgement Day ! Argentina court to deliver verdict in Maradona homicide trial on Tuesday",
+            "KIYG 2026: Her sisters stepped away from sports, but Deepika kept running to clinch Khelo India Youth Games gold medal"])
         self.assertEqual(W["cricket"].place("Pooran appointed LSG captain"), "lsg")
 
     def test_health(self):
@@ -95,6 +107,7 @@ class Sorting(unittest.TestCase):
         self.check("health", ("food", "alert"), ["FSSAI orders recall of India Gate basmati rice batch after fungicide found in sample"])
         self.check("health", ("care", "rule"), ["Maha passes Bill to regulate hospitals, curbs hidden charges"])
         self.check("health", ("outbreak", "alert"), ["China tells WHO of first MERS cases since 2015, including death"])
+        self.check("health", "noise", ["Tribal man mowed down by bus, pregnant wife injured"])
         self.check("health", "skip", ["CPI(M)’s M.A. Baby takes veiled dig at A. Vijayaraghavan"])
 
     def test_careers(self):
@@ -102,6 +115,7 @@ class Sorting(unittest.TestCase):
         self.check("careers", ("visa", "rule"), ["US tax rule hits H-1B families"])
         self.check("careers", ("law", "rule"), ["Maharashtra finds POSH Act compliance gaps at 672 workplaces, issues show-cause notices"])
         self.check("careers", ("hiring", "hire"), ["Black Box may hire 1,000 as data center orders grow"])
+        self.check("careers", "noise", ["MSME trade receivables securitised for first time in India; Aditya Birla Capital buys certificates"])
         self.check("careers", "bin", ["India’s Gen Z hustle for a second paycheck in booming economy"])
         self.assertEqual(W["careers"].place("TCS to hire 80% of workforce with digital, AI skills"), "it")
 

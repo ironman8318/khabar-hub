@@ -19,7 +19,7 @@ BIN = r"""
     highest package|lands ₹|crore job offer|daughter of|son of|celebrity|alma mater"""
 NOISE = r"""
     live(?: updates?)?|photos?|suicide|dies|dead|death|killed|murder|assault\w*|rape\w*|beat\w*|sexual|harass\w*|protests?|marks? anniversary|school assembly|news headlines|holidays?|school closed|schools? (?:closed|shut|timings?)|winter (?:break|vacation)|
-    us|uk|canada|australia\w*|harvard|stanford|oxford|mit|h-1b|trump|visa|abroad|homeschool\w*|podcast|essay|speech|deportation|green card|alum\w*|bjp|congress|ministers?|cm|pm|scams?|sit|arrest\w*|caught|impersonat\w*|polls?|elections?|mourn|crash|slaps|mega-ptm|seat[- ]sharing|aspirants in|anxiety|divided|refunded|leak|campus (?:hiring|recruitment|placements?)"""
+    us|uk|canada|australia\w*|harvard|stanford|oxford|mit|h-1b|trump|visa|abroad|homeschool\w*|podcast|essay|speech|deportation|green card|alum\w*|bjp|congress|ministers?|cm|pm|scams?|sit|arrest\w*|caught|impersonat\w*|polls?|elections?|mourn|crash|slaps|mega-ptm|seat[- ]sharing|aspirants in|anxiety|divided|refunded|leak|campus (?:hiring|recruitment|placements?)|recruitment gaps|bus"""
 CARD = r"admit cards?|hall tickets?|city (?:intimation )?slips?|call letters?|exam city|e-admit"
 RESULT = r"results?|answer keys?|cut-?offs?|merit list|score ?cards?|scores|selection list|final list|response sheets?|toppers list|percentile|seat allotment|allotment"
 APPLY = r"registrations?|regist\w+|apply|application\w*|last date|deadline|correction window|notification|recruitment|vacanc\w+|posts?|begins?|counselling|admissions? (?:open|begin)"

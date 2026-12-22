@@ -26,7 +26,7 @@ def BIN_IF(title, own):
 
 NOISE = r"""
     live(?: updates?)?|watch|podcast|photos?|share price|shares|nifty|sensex|stocks?|ipo|drhp|raises|series [a-f]|cricket|film|actor|murder\w*|rape\w*|killed|suicide|election|polls|bjp|congress|mla|mlas|
-    admit card|exam\w*|neet|jee|madhyamik|scholarship|sicily|insurance cover|export controls|package for|package deliver\w+|bailout|relief package|board pulls|smuggling|theft|fraud|tourists?|insolvency|held over|antitrust"""
+    admit card|exam\w*|neet|jee|madhyamik|scholarship|sicily|insurance cover|export controls|package for|package deliver\w+|bailout|relief package|board pulls|smuggling|theft|fraud|tourists?|insolvency|held over|antitrust|receivables"""
 CUTS = r"lay(?:s|ing)?[ -]?offs?|laid[ -]off|job (?:cuts?|losses)|retrench\w*|downsiz\w+|cutting jobs|(?:cuts?|axes|sheds?) (?:[\w,.]+ ){0,3}?(?:jobs|staff|roles|workers|employees|workforce)|displaced|buyouts?|voluntary exits?|sacked"
 HIRE = r"hir(?:e|es|ing)|recruit\w*|to add|new jobs|jobs to be created|to create|openings|vacanc\w+|job market|placements?|expansion|may hire|freshers?"
 RULE = r"court|hc|sc|codes?|laws?|rules?|act|govt|government|epfo|ministry|notice|notices|visas?|h-?1b|compliance|tax|dgca|bill"

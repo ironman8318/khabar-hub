@@ -24,7 +24,7 @@ def BIN_IF(title, own):
 
 
 NOISE = r"""
-    live(?: updates?| score| blog| commentary)?|watch|\[watch\]|photos?|podcast|quiz|football|fifa|hockey|tennis|badminton|olympics?|santosh trophy|chess|kabaddi|f1|formula|wrestling|athletics|para-?sport|wwe|
+    live(?: updates?| score| blog| commentary)?|watch|\[watch\]|photos?|podcast|quiz|khelo india|football|fifa|hockey|tennis|badminton|olympics?|santosh trophy|chess|kabaddi|f1|formula|wrestling|athletics|para-?sport|wwe|
     boxing (?!day)\w+|maradona|argentina|jerseys?|takeaways|editorial|exclusive|catchin['’]|stamp duty|arrested|fir"""
 SQUAD = r"squads?|xi|captain\w*|vice-captain|injur\w*|ruled out|out of|replac\w*|appointed|named|call(?:s|ed)?[- ]up|omit\w*|omission|overlook\w*|retires?|retirement|calls time|returns?|signs?|signed|set to sign|joins|reinforcements|fitness|sidelin\w*|hamstring|coach|picked|dropped|lead"
 WHEN = r"schedule\w*|streaming|when and where|where to watch|fixtures?|postpon\w*|pushed back|resched\w*|venues?|tickets?|timings?|start(?:s|ing)? (?:on|from|time)|dates?|itinerary|points table|squads? and schedule|meet in|take on|eye"
