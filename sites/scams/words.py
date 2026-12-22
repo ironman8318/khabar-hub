@@ -17,7 +17,7 @@ SECTIONS = [
 NOISE = r"""
     live(?: updates?)?|government funds?|postal|tender|excise|liquor|coal|mining|teachers? recruitment scam|school jobs|(?:cr|crore) bank fraud|enforcement directorate|ed (?:attaches|raids|arrests|files|searches)|cbi (?:books|court|files|arrests|raids)|pmla|
     mlas?|mps?|minister|bjp|congress|aap|tmc|former officials?|bank manager|land scam|ration|mgnrega|vote|election|voter|film|actor|actress|cricket\w*|election|tax (?:fraud|evasion)|gst|corporate|insolvency|promoters?|
-    sebi (?:order|bars)|audit|embezzl\w+|fugitives?|company officials|loan accounts|cooperative bank|bank of maharashtra|chargesheets|hacking kits|cyber criminals$|ukraine|russian|fir against|municipal|panchayat|murder|suicide|sec|fbi|u\.s\.|us|uk|china|chinese|australia\w*|korea\w*|quiz|podcast"""
+    sebi (?:order|bars)|audit|embezzl\w+|fugitives?|company officials|loan accounts|cooperative bank|bank of maharashtra|chargesheets|hacking kits|cyber criminals$|ukraine|russian|security testing|heist|hall ticket|fir against|municipal|panchayat|murder|suicide|sec|fbi|u\.s\.|us|uk|china|chinese|australia\w*|korea\w*|quiz|podcast"""
 WARN = r"warn\w*|alerts?|advisor(?:y|ies)|caution\w*|beware|careful|avoid|new (?:rules?|scam|trick|fraud)|red flags?|don['’]t|never|rbi|i4c|trai|dot|npci|government|govt|centre|rules?|block\w*|awareness|surge|rise|rising"
 HOW = r"how to|what to do|safe\w*|protect\w*|tips|steps?|explained|explainer|signs|spot|recover|report|refund|check"
 CAUGHT = r"arrest\w*|held|nabbed?|bust\w*|jail\w*|convict\w*|sentenced|racket|crackdown|raids?|gang|detained|kingpin|nab|apprehend\w*|seiz\w+|frozen"

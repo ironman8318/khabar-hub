@@ -33,11 +33,11 @@ def BIN_IF(title, own):
         return False
     said = re.search(r"\b(?:says?|said|claims?|claimed|asserts?|urges?|calls? for|calls? it|tells?|recalls?|believes?|feels|speaks)\b", title, re.I)
     # "Alliance remains strong: Some Leader", or a headline that opens with a quotation.
-    return bool(said or re.search(r": (?:[A-Z][\w.'’]*\s?){2,4}$", title) and not re.search(r": .*(?:Court|Government|Centre|Ministry|Commission|Report)$", title) or re.match(r"['‘\"“]", title))
+    return bool(said or re.search(r": (?:[A-Z][\w.'’]*\s?){1,4}$", title) and not re.search(r": .*(?:Court|Government|Govt|Centre|Ministry|Commission|Reports?|Explained|Experts|Data|Survey)$", title) or re.match(r"['‘\"“]", title))
 
 
 NOISE = r"""
-    british|sexual harassment|live(?: updates?| blog)?|photos?|in pics|watch|podcast|quiz|horoscope|cricket|ipl|film|actor|actress|bollywood|murder\w*|killed|kills|dead|dies|death toll|accident|collision|crash(?:es|ed)?|
+    british|us congress|sexual harassment|live(?: updates?| blog)?|photos?|in pics|watch|podcast|quiz|horoscope|cricket|ipl|film|actor|actress|bollywood|murder\w*|killed|kills|dead|dies|death toll|accident|collision|crash(?:es|ed)?|
     rape\w*|assault\w*|stabb\w+|shot|shooting|shooter|gangster|gang|suicide|robb\w+|theft|stolen|drugs?|smuggl\w+|fire (?:breaks|at)|cyclone|rainfall|fog|weather|air quality|aqi|cold wave|
     share price|stocks?|sensex|nifty|recruitment|admit card|cbse|neet|jee|who is|opinion|birthday|coffee-table|temple|farmers? leader|tiger|leopard|elephant"""
 PLACES = [

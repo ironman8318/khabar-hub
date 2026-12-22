@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Cricket results, squads and fixtures for the teams and tournaments you follow. Fantasy tips and drama are left out.">
+<title>Cricket Khabar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>:root{--ground:#c3e84f;--deep:#1b2b08}</style>
+<link rel="stylesheet" href="../shared/khabar.css">
+</head>
+<body>
+<noscript>This page needs JavaScript to show the news.</noscript>
+<script>
+window.SITE={
+key:'ck1',name:'Cricket Khabar',h1:'The cricket. Not the drama.',
+sub:d=>d.binned?`Results, squads and fixtures. We threw out <b>${d.binned} quotes, fantasy tips and feuds</b> from the last day.`:'Results, squads and fixtures. Quotes, fantasy tips and feuds are left out.',
+ask:'I follow',example:['india','women','ipl','world'],lead:'Top story',fade:28000,
+placeName:'My IPL team',placeAsk:'Choose your team',placeText:'News about your side.',places:[["csk", "Chennai Super Kings"], ["dc", "Delhi Capitals"], ["gt", "Gujarat Titans"], ["kkr", "Kolkata Knight Riders"], ["lsg", "Lucknow Super Giants"], ["mi", "Mumbai Indians"], ["pbks", "Punjab Kings"], ["rr", "Rajasthan Royals"], ["rcb", "Royal Challengers Bengaluru"], ["srh", "Sunrisers Hyderabad"]],
+kinds:{result:['Result','#0a6b52',3],squad:['Team news','#1558d6',2],when:['Fixtures','#8a5200',2],news:['News','#54605a',0]},
+foot:"News only, no live scores. We don't publish betting or fantasy tips. Headlines belong to the publishers we link to and are sorted automatically, so a few will land in the wrong place.",
+sections:{
+ india:['India men','Tests, ODIs and T20Is.','#1558d6','<path d="M62 8l14 10-38 56-14-10z" fill="#ffb61e"/><path d="M24 64l14 10-8 14-14-10z" fill="#fff"/><circle cx="74" cy="72" r="15" fill="#fff"/><path d="M66 62c6 6 8 12 7 24" fill="none" stroke="#1558d6" stroke-width="4"/>'],
+ women:["Women's cricket",'India, WPL and world events.','#6a35c9','<path d="M34 14h32v22c0 16-8 26-16 26s-16-10-16-26z" fill="#fff"/><path d="M34 20H18c0 16 8 24 18 24M66 20h16c0 16-8 24-18 24" fill="none" stroke="#fff" stroke-width="7"/><path d="M46 60h8v14h-8zM32 76h36v12H32z" fill="#ffb61e"/>'],
+ ipl:['IPL','Auctions, captains and matches.','#c4175f','<path d="M52 6L22 54h22l-8 40 42-54H54l14-34z" fill="#fff"/><path d="M52 6L22 54h22l4-18z" fill="#ffb61e"/>'],
+ icc:['World Cup and rankings','ICC events, WTC and rankings.','#8a5200','<path d="M50 10l12 24 27 4-19 19 4 27-24-13-24 13 4-27-19-19 27-4z" fill="#fff"/><circle cx="50" cy="51" r="11" fill="#ffb61e"/>'],
+ world:['Other countries','Test series around the world.','#0a6b52','<circle cx="50" cy="50" r="38" fill="#fff"/><path d="M12 50h76M50 12c-24 24-24 52 0 76M50 12c24 24 24 52 0 76" fill="none" stroke="#0a6b52" stroke-width="5"/><circle cx="66" cy="42" r="8" fill="#ffb61e"/>'],
+ domestic:['Domestic and U-19','Ranji, Vijay Hazare and juniors.','#a3162e','<path d="M26 24h9v64h-9zM45 24h9v64h-9zM64 24h9v64h-9z" fill="#fff"/><path d="M24 14h24v7H24zM51 14h24v7H51z" fill="#ffb61e"/>'],
+ leagues:['T20 leagues','BBL, PSL, SA20 and more.','#2f4858','<path d="M20 90V34l30-20 30 20v56z" fill="#fff"/><path d="M34 90V56h32v34z" fill="#ffb61e"/><path d="M36 38h28" stroke="#2f4858" stroke-width="6" stroke-linecap="round"/>']
+},
+art:`<svg viewBox="0 0 400 300" aria-hidden="true"><path d="M0 268h400v32H0z" fill="#7fae1e"/><g fill="#1b2b08"><path d="M88 96h20v176H88zM126 96h20v176h-20z"/><path d="M164 100l20-4 26 172-20 4z"/></g><g fill="#fff"><path d="M84 92h20v176H84zM122 92h20v176h-20z"/><path d="M160 96l20-4 26 172-20 4z"/></g><path d="M84 122h20v10H84zM122 122h20v10h-20zM164 124l20-4 2 10-20 4z" fill="#cf1f3c"/><path d="M96 62l44-16 5 13-44 16z" fill="#ffb61e"/><path d="M186 42l40 22-7 12-40-22z" fill="#ffb61e"/><circle cx="282" cy="140" r="56" fill="#8f1026"/><circle cx="276" cy="134" r="56" fill="#cf1f3c"/><path d="M246 88c26 24 36 58 26 100M258 82c28 28 38 66 26 106" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 7"/><path d="M346 96l34-20M350 134h40M344 172l32 18" stroke="#1b2b08" stroke-width="9" stroke-linecap="round"/></svg>`
+};
+</script>
+<script src="../shared/khabar.js"></script>
+</body>
+</html>

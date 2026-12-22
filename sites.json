@@ -5,5 +5,8 @@
   {"folder": "politics", "path": "politics"},
   {"folder": "scams", "path": "scams"},
   {"folder": "exams", "path": "exams"},
+  {"folder": "cricket", "path": "cricket"},
+  {"folder": "health", "path": "health"},
+  {"folder": "careers", "path": "careers"},
   {"folder": "shared", "path": "shared", "assets": true}
 ]

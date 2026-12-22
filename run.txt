@@ -1,7 +1,0 @@
-exams: 25 stories shown of 25, 6 binned, 14 of 14 feeds working
-invest: 72 stories shown of 243, 45 binned, 18 of 18 feeds working
-  FAILED ThePrint https://theprint.in/category/politics/feed/ ValueError: no stories in feed
-politics: 102 stories shown of 195, 95 binned, 28 of 29 feeds working
-  FAILED The420 https://the420.in/feed/ HTTPError: HTTP Error 415: Unsupported Media Type
-  FAILED MediaNama https://www.medianama.com/feed/ RemoteDisconnected: Remote end closed connection without response
-scams: 10 stories shown of 10, 0 binned, 34 of 36 feeds working
