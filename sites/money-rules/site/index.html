@@ -5,99 +5,63 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Indian money rule changes that affect you: tax, PF, UPI, cards and loans, with what to do and by when.">
 <title>My money rules: tax, PF, UPI and card changes in India</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@700&family=Baloo+2:wght@800&family=Mukta:wght@400;700&display=swap">
+<style>:root{--ground:#ffb61e;--deep:#2a0f2e}</style>
+<link rel="stylesheet" href="../shared/khabar.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1020);--ink:light-dark(#2a0f2e,#fbeefc);--soft:light-dark(#67506b,#c9b3cd);--card:light-dark(#fff,#2a1a30);--line:light-dark(#e6d9e8,#47324e);--sun:#ffb61e;--plum:#2a0f2e;--red:#cf1f3c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",Arial,sans-serif;overflow-x:clip}
-.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1080px;margin:auto}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,.logo,.num,.fig,.leaf b{font-family:"Baloo 2",Mukta,Arial,sans-serif;font-weight:800;line-height:1.05}
-h1{font-size:clamp(34px,6vw,52px);text-wrap:balance}
-h2{font-size:30px}h3{font-size:21px;line-height:1.15}
-button,.btn{font:700 17px/1.2 Mukta,Arial,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--plum);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.num,.fig,.leaf b{font-family:"Baloo 2",Mukta,Arial,sans-serif;font-weight:800;line-height:1.05}
+button,.btn{display:inline-flex;align-items:center;justify-content:center}
+.btn{font-weight:700;min-height:46px;padding:9px 20px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none}
 .ghost{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-:focus-visible{outline:3px solid #1558d6;outline-offset:3px}
-.sun{background:var(--sun);color:var(--plum)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
-.logo{font-size:22px;color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .top button{min-height:44px;padding:8px 16px;font-size:15px}
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 52px}
-.hero p{font-size:19px;margin:14px 0 22px;max-width:36ch}
-.scene{position:relative;height:330px}
-.cal{position:absolute;left:50%;top:26px;width:232px;height:280px;margin-left:-116px;transform:rotate(4deg)}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:center}
+.hero>div:first-child{padding-block:20px 30px}.hero p{margin:10px 0 18px}
+.scene{position:relative;height:290px}
+.cal{position:absolute;left:50%;top:22px;width:200px;height:240px;margin-left:-100px;transform:rotate(4deg)}
 .cal i{position:absolute;inset:0;background:#fff;border-radius:10px;box-shadow:0 2px 0 #d9c9b0}
 .cal i:nth-child(1){transform:rotate(-7deg);background:#ffe9b8}.cal i:nth-child(2){transform:rotate(-3deg);background:#fff5dc}
-.page{position:absolute;inset:0;background:#fff;color:var(--plum);border-radius:10px;overflow:hidden;text-align:center;transform-origin:50% 0;animation:drop .7s cubic-bezier(.2,1.5,.4,1) both}
-.page div{background:var(--red);color:#fff;font-weight:700;padding:16px 8px 9px;font-size:18px}
-.num{font-size:148px;line-height:1.08;color:var(--red);letter-spacing:-.03em}
-.num.w{font-size:62px;line-height:2.5}
-.page small{display:block;font-size:19px;font-weight:700}
-.page::after{content:"";position:absolute;right:0;bottom:0;border:22px solid;border-color:#f1dca8 var(--sun) var(--sun) #f1dca8}
-@keyframes drop{from{transform:rotateX(-70deg);opacity:0}}
-.coin{position:absolute;width:62px;height:62px;border-radius:50%;background:#ffd970;border:5px solid #d98a00;color:#a35f00;display:grid;place-items:center;font:800 30px/1 "Baloo 2",Arial,sans-serif;box-shadow:0 6px 0 #c67d00}
-.demo{background:var(--plum);color:#fff}
-.demo .in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:16px}
-.demo button{background:var(--sun);color:var(--plum)}
-main{padding-block:38px 56px}
+.page{position:absolute;inset:0;background:#fff;color:var(--deep);border-radius:10px;overflow:hidden;text-align:center}
+.page div{background:var(--red);color:#fff;font-weight:700;padding:13px 6px 7px;font-size:17px}
+.num{font-size:124px;line-height:1.08;color:var(--red);letter-spacing:-.03em}
+.num.w{font-size:50px;line-height:2.5}
+.page small{display:block;font-size:17px;font-weight:700}
+.page::after{content:"";position:absolute;right:0;bottom:0;border:20px solid;border-color:#f1dca8 var(--ground) var(--ground) #f1dca8}
+.coin{position:absolute;width:56px;height:56px;border-radius:50%;background:#ffd970;border:5px solid #d98a00;color:#7d4600;display:grid;place-items:center;font:800 27px/1 "Baloo 2",Arial,sans-serif;box-shadow:0 6px 0 #c67d00}
 .score{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 20px}
-.score p{color:var(--soft)}
-.bar{height:14px;border-radius:9px;background:var(--line);margin:14px 0 26px;overflow:hidden}
-.bar i{display:block;height:100%;background:#0b7a45;border-radius:9px;transition:width .4s}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:196px;padding:18px;border-radius:22px;background:var(--c);color:#fff;text-decoration:none;overflow:hidden;transition:transform .15s}
-.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
-.tiles[data-n="5"] .tile:nth-child(-n+2),.tiles[data-n="4"] .tile,.tiles[data-n="2"] .tile{grid-column:span 3}
-.tile h2{max-width:8em}
-.tile svg{position:absolute;right:-8px;top:-6px;width:112px;height:112px;opacity:.95}
-.tile p{font-size:16px;line-height:1.3}.tile b{display:block;font-size:17px}
-.skip{margin-top:24px;color:var(--soft)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:10px 4px;scrollbar-width:none}
-.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:6px 16px;border-radius:99px;color:#fff;text-decoration:none;font-weight:700;box-shadow:inset 0 0 0 2px #ffffff80}
-.tabs a[aria-current]{background:#fff;color:var(--plum);box-shadow:none}
-.sec{background:var(--c);color:#fff}
-.sech{display:flex;justify-content:space-between;align-items:end;padding-block:18px 26px}
-.sech p{font-size:18px;margin-top:8px}
-.sech svg{width:120px;height:120px;flex:none;margin-bottom:-26px}
-details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-bottom:14px}
-details[open]{border-color:var(--c)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px}
-summary::-webkit-details-marker{display:none}
-.leaf{border-radius:10px;overflow:hidden;text-align:center;background:#fff;color:var(--plum);box-shadow:0 0 0 2px var(--line);font-size:14px;line-height:1.3;padding-bottom:5px}
-.leaf span{display:block;background:var(--c);color:#fff;font-weight:700}
+.score p,.skip{color:var(--soft)}
+.done-bar{height:12px;border-radius:9px;background:var(--line);margin:10px 0 20px;overflow:hidden}
+.done-bar i{display:block;height:100%;background:#0b7a45;border-radius:9px;transition:width .4s}
+.when{font-weight:700;color:light-dark(#8a4b00,#ffcf70)}.when.now{color:light-dark(#c3203a,#ff9aa8)}
+.skip{margin-top:22px}
+summary{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px}
+.leaf{border-radius:10px;overflow:hidden;text-align:center;background:#fff;color:var(--deep);box-shadow:0 0 0 2px var(--line);font-size:14px;line-height:1.3;padding-bottom:5px}
+.leaf span{display:block;background:var(--deep);color:#fff;font-weight:700}
 .due .leaf span{background:var(--red)}
 .leaf b{display:block;font-size:27px;padding-top:5px}
 summary p{color:var(--soft);margin-top:3px;line-height:1.35}
-.fig{font-size:28px;text-align:right;color:light-dark(var(--c),var(--ink));max-width:7em}
-.more{padding:2px 16px 18px 106px}
-.do{background:light-dark(#fff3d6,#40300f);border-radius:14px;padding:12px 16px;margin-top:12px}
+.fig{font-size:26px;text-align:right;max-width:7em}
+.more{padding:2px 16px 18px 106px}.more p{color:inherit}
+.do{background:var(--tint);border-radius:14px;padding:12px 16px;margin-top:12px}
 .do b{display:block}
-.src{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px;font-size:15px}
-.src a{color:inherit;min-height:32px;display:inline-flex;align-items:center}
+.src{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:12px;font-size:16px}
+.src a,.link{color:inherit;min-height:44px;display:inline-flex;align-items:center}
 .tag{font-weight:700;padding:2px 12px;border-radius:99px;background:#0b7a45;color:#fff}
 .tag.r{background:light-dark(#8a5200,#ffcf70);color:light-dark(#fff,#2a0f2e)}
-.more button{margin-top:14px;font-size:16px;min-height:44px}.more button:not(.ghost){background:light-dark(#2a0f2e,#ffb61e);color:light-dark(#fff,#2a0f2e)}
+.more button{margin-top:8px}
 .done{opacity:.72}.done h3{text-decoration:line-through}
-.quiz{min-height:62vh;padding-block:24px 48px;max-width:720px}
-.dots{display:flex;gap:6px;margin-bottom:26px}.dots i{flex:1;height:8px;border-radius:9px;background:#2a0f2e33}.dots i.on{background:var(--plum)}
+.quiz{min-height:62vh;padding-block:24px 48px;max-width:720px}.quiz button{background:var(--deep);color:#fff}
+.dots{display:flex;gap:6px;margin-bottom:26px}.dots i{flex:1;height:8px;border-radius:9px;background:#2a0f2e33}.dots i.on{background:var(--deep)}
 .quiz p{margin-top:8px;font-size:18px}
 .opts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
-.opts button{background:#fff;color:var(--plum);font-size:19px;min-height:58px;padding:12px 24px}
-.opts button[aria-pressed=true]{background:var(--plum);color:#fff}
-.row{display:flex;gap:12px}
-footer{border-top:2px solid var(--line);padding-block:24px 40px;font-size:15px;color:var(--soft)}
-footer p{max-width:72ch}footer p+p{margin-top:6px}footer a{color:inherit}
-@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);padding-block:12px 32px;gap:6px}.scene{height:282px;order:-1}.cal{top:16px;width:196px;height:240px;margin-left:-98px}.num{font-size:118px}.num.w{font-size:50px}
-.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tiles .tile{grid-column:span 1!important;min-height:184px;padding:16px}.tiles:is([data-n="3"],[data-n="5"]) .tile:first-child{grid-column:span 2!important;min-height:150px}.tile{gap:10px;justify-content:flex-start}.tile h2{font-size:25px}.tile p{margin-top:auto}.tile svg{position:static;width:64px;height:64px;margin:-4px 0 -4px -6px}
-summary{grid-template-columns:62px minmax(0,1fr);gap:4px 14px}.leaf{grid-row:span 2;align-self:start}.fig{grid-column:2;text-align:left;font-size:23px;max-width:none}.more{padding-left:16px}.sech svg{width:88px;height:88px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.quiz .opts button{background:#fff;color:var(--deep);font-size:18px;min-height:56px;padding:12px 24px}
+.quiz .opts button[aria-pressed=true]{background:var(--deep);color:#fff}.quiz .ghost{background:none;color:inherit}
+.row2{display:flex;gap:12px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr) 122px;align-items:start;gap:10px}.hero p{display:block;font-size:17px;margin:8px 0 14px}.hero>div:first-child{padding-block:10px 22px}.scene{height:170px}.coin{display:none}.cal{top:18px;width:104px;height:128px;margin-left:-52px}.page div{font-size:12px;padding:7px 2px 4px}.num{font-size:64px}.num.w{font-size:27px}.page small{font-size:13px}.page::after{border-width:10px}
+summary{grid-template-columns:62px minmax(0,1fr);gap:4px 14px}.leaf{grid-row:span 2;align-self:start}.fig{grid-column:2;text-align:left;font-size:22px;max-width:none}.more{padding-left:16px}}
 </style>
 </head>
 <body>
-<div id="app"><header class="sun band"><div class="in top"><span class="logo">My money rules</span></div><div class="in" style="padding-block:28px 40px"><h1>Money rule changes in India that affect you</h1><p style="margin-top:12px">Tax, PF, UPI, cards and loans, with what to do and by when. <a style="color:inherit" href="./all/">See every rule</a></p></div></header></div>
+<div id="app"><header class="ground band"><div class="in top"><span class="logo">My money rules</span></div><div class="in" style="padding-block:28px 40px"><h1>Money rule changes in India that affect you</h1><p style="margin-top:12px">Tax, PF, UPI, cards and loans, with what to do and by when. <a style="color:inherit" href="./all/">See every rule</a></p></div></header></div>
 <footer class="band"><div class="in"><p>General information, not tax, legal or financial advice. Rules checked on <span id="chk"></span>. "Official" means we read the regulator's, the government's or the bank's own page. "News reports" means we could not, so check with your bank first.</p><p>Your answers stay in this browser.</p></div></footer>
 <script src="./rules.js"></script>
 <script>
@@ -138,28 +102,28 @@ function mine(){
 const isDone=r=>p.done.includes(r.id),pl=(n,w)=>n+' '+w+(n==1?'':'s');
 const ico=g=>`<svg viewBox="0 0 100 100" aria-hidden="true">${S[g][3]}</svg>`;
 const when=r=>{const k=kind(r),n=r.d?gap(r.d):0;return k=='wait'?'No date yet':k=='live'?'In force now':k=='past'?'Deadline passed':n==0?'Last day today':n==1?'Tomorrow':`In ${n} days`};
-const top=(b,l)=>`<div class="in top"><a class="logo" href="#">My money rules</a><button type="button" class="ghost" data-quiz>${l}</button></div>`;
+const top=()=>'<div class="in top"><a class="logo" href="#">My money rules</a><a href="../">All sites</a></div>';
 function home(){
  const m=mine(),open=m.filter(r=>!isDone(r)),n=open.find(r=>['due','chg'].includes(kind(r))),g=n&&gap(n.d),dn=m.length-open.length,secs=Object.keys(S).filter(k=>m.some(r=>r.g==k));
- return `<header class="sun band">${top(0,p.own?'Change my answers':'Set up mine')}
+ return `<header class="ground band">${top()}
  <div class="in hero"><div><h1>${n?n.h:'All sorted. Go have chai.'}</h1><p>${n?(kind(n)=='due'?`Your next deadline is ${fm(n.d)}. ${n.b}`:`Starts ${fm(n.d)}. ${n.b}`):'Nothing on your list needs you right now.'}</p>${n?`<a class="btn" href="#${n.g}" data-go="${n.id}">Show me what to do</a>`:''}</div>
  <div class="scene" aria-hidden="true"><span class="coin" style="left:4%;top:44px;transform:rotate(-14deg)">₹</span><span class="coin" style="right:3%;top:196px;transform:rotate(12deg)">₹</span><div class="cal"><i></i><i></i><div class="page"><div>${n?(g?(kind(n)=='due'?'DAYS LEFT':'DAYS TO GO'):'LAST DAY'):'TODAY'}</div><span class="num ${n&&g?'':'w'}" style="display:block">${n?(g||'Today'):'Relax'}</span><small>${n?fm(n.d):''}</small></div></div></div></div></header>
- ${p.own?'':`<div class="demo band"><div class="in"><span>You're seeing an example: salaried, HDFC Bank, return filed.</span><button type="button" data-quiz>Make it mine in 6 questions</button></div></div>`}
- <main class="band"><div class="in"><div class="score"><h2>Pick what you care about</h2><p>${dn} of ${m.length} sorted</p></div><div class="bar"><i style="width:${m.length?dn/m.length*100:0}%"></i></div>
- <div class="tiles" data-n="${secs.length}">${secs.map(k=>{const l=m.filter(r=>r.g==k),o=l.filter(r=>!isDone(r)),f=o[0];return `<a class="tile" style="--c:${S[k][2]}" href="#${k}">${ico(k)}<h2>${S[k][0]}</h2><p>${f?`<b>${when(f)}</b>${f.t}`:'<b>All sorted</b>'}</p></a>`}).join('')}</div>
+ <div class="own band"><div class="in say"><p>${p.own?'Matched to your answers':"You're seeing an example"}</p><button type="button" data-quiz>${p.own?'Change':'Make it mine'}</button></div></div>
+ <main class="band"><div class="in"><div class="score"><h2>Your rules</h2><p>${dn} of ${m.length} sorted</p></div><div class="done-bar"><i style="width:${m.length?dn/m.length*100:0}%"></i></div>
+ <div class="boxes">${secs.map(k=>{const l=m.filter(r=>r.g==k),o=l.filter(r=>!isDone(r)),rows=(o.length?o:l).slice(0,3);return `<section class="box"><a class="bar" href="#${k}">${ico(k)}<h2>${S[k][0]}</h2><span>${l.length>rows.length?`See all ${l.length}`:'Open'}</span></a>${rows.map(r=>`<a class="row" href="#${k}" data-go="${r.id}"><h3>${r.t}</h3><div class="meta"><span class="when ${['due','chg'].includes(kind(r))&&gap(r.d)<15&&!isDone(r)?'now':''}">${isDone(r)?'Sorted':when(r)}</span><span>${r.f}</span></div></a>`).join('')}</section>`}).join('')}</div>
  <p class="skip">We checked ${R.length} changes. ${R.length-m.length} don't affect you, so we left them out. <a style="color:inherit" href="./all/">See all of them</a></p></div></main>`;
 }
 const card=r=>{const k=kind(r),t=r.d&&D(r.d);return `<details class="${k=='due'?'due':''} ${isDone(r)?'done':''}" data-id="${r.id}" ${openId==r.id?'open':''}><summary><div class="leaf"><span>${k=='wait'?'Date':MON(t)}</span><b>${k=='wait'?'?':t.getDate()}</b></div><div><h3>${r.t}</h3><p>${isDone(r)?'Sorted':when(r)+'. '+r.b}</p></div><div class="fig">${r.f}</div></summary>
- <div class="more"><p>${r.x}</p><div class="do"><b>What to do</b>${r.a}</div><div class="src"><span class="tag ${r.o?'':'r'}">${r.o?'Official':'News reports'}</span>${r.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div><p><a style="color:inherit" href="./${r.u}/">More about this, with a link to share</a></p><button type="button" class="${isDone(r)?'ghost':''}" data-done="${r.id}">${isDone(r)?'Not done yet':'Sorted it'}</button></div></details>`};
+ <div class="more"><p>${r.x}</p><div class="do"><b>What to do</b>${r.a}</div><div class="src"><span class="tag ${r.o?'':'r'}">${r.o?'Official':'News reports'}</span>${r.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div><p><a class="link" href="./${r.u}/">More about this, with a link to share</a></p><button type="button" class="${isDone(r)?'ghost':''}" data-done="${r.id}">${isDone(r)?'Not done yet':'Sorted it'}</button></div></details>`};
 function sect(g){
  const m=mine(),secs=Object.keys(S).filter(k=>m.some(r=>r.g==k)),l=m.filter(r=>r.g==g);
- return `<header class="sec band" style="--c:${S[g][2]}">${top(0,'Change my answers')}<nav class="in tabs" aria-label="Sections">${secs.map(k=>`<a href="#${k}" ${k==g?'aria-current="page"':''}>${S[k][0]}</a>`).join('')}</nav><div class="in sech"><div><h1>${S[g][0]}</h1><p>${S[g][1]}</p></div>${ico(g)}</div></header>
- <main class="band" style="--c:${S[g][2]}"><div class="in">${l.length?l.map(card).join(''):'<p>Nothing here affects you. Enjoy the peace.</p>'}</div></main>`;
+ return `<header class="sec band">${top()}<nav class="in tabs" aria-label="Sections">${secs.map(k=>`<a href="#${k}" ${k==g?'aria-current="page"':''}>${S[k][0]}</a>`).join('')}</nav><div class="in sech"><div><h1>${S[g][0]}</h1><p>${S[g][1]}</p></div>${ico(g)}</div></header>
+ <main class="band"><div class="in">${l.length?l.map(card).join(''):'<p>Nothing here affects you. Enjoy the peace.</p>'}</div></main>`;
 }
 function quiz(){
  const qs=Q.filter(q=>q[0]!='reg'||p.work=='sal');step=Math.min(step,qs.length-1);
  const [k,t,s,multi,o]=qs[step];
- return `<div class="sun band"><div class="in top"><a class="logo" href="#">My money rules</a></div><main class="in quiz"><div class="dots" role="img" aria-label="Question ${step+1} of ${qs.length}">${qs.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><h1 tabindex="-1" id="qh">${t}</h1><p>${s}</p><div class="opts">${o.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${[].concat(p[k]).includes(v)}">${l}</button>`).join('')}</div><div class="row">${step?'<button type="button" class="ghost" data-back>Back</button>':''}<button type="button" data-next>${step==qs.length-1?'Show my rules':'Next'}</button></div></main></div>`;
+ return `<div class="ground band"><div class="in top"><a class="logo" href="#">My money rules</a></div><main class="in quiz"><div class="dots" role="img" aria-label="Question ${step+1} of ${qs.length}">${qs.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><h1 tabindex="-1" id="qh">${t}</h1><p>${s}</p><div class="opts">${o.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${[].concat(p[k]).includes(v)}">${l}</button>`).join('')}</div><div class="row2">${step?'<button type="button" class="ghost" data-back>Back</button>':''}<button type="button" data-next>${step==qs.length-1?'Show my rules':'Next'}</button></div></main></div>`;
 }
 let view='';
 function draw(){

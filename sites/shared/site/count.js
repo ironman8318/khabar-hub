@@ -14,7 +14,7 @@ if(/^[a-z0-9-]+$/.test(code)){
  const section=()=>{const h=location.hash.slice(1);if(/^[a-z]+$/.test(h))tally(`section-${site}-${h}`,`Section opened: ${site}, ${h}`)};
  addEventListener('hashchange',section);section();
  document.addEventListener('click',e=>{const a=e.target.closest?.('a[target=_blank]');if(a)tally('read-'+site,'Story or source opened: '+site)});
- const p=document.createElement('p');p.textContent='We count visits and taps without cookies, using GoatCounter.';
+ const p=document.createElement('p');p.className='note';p.textContent='We count visits and taps without cookies, using GoatCounter.';
  (document.querySelector('footer .in')||document.querySelector('main')).append(p);
 }
 }

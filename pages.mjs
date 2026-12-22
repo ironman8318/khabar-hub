@@ -43,8 +43,8 @@ function page(p){
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
-${tags(path,p.title,p.desc,p.site,'article')}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
-<style>:root{--ground:${p.ground};--deep:${p.deep};--c:${p.color}}</style>
+${tags(path,p.title,p.desc,p.site,'article')}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@700&family=Baloo+2:wght@800&family=Mukta:wght@400;700&display=swap">
+<style>:root{--ground:${p.ground};--deep:${p.deep}}</style>
 <link rel="stylesheet" href="../../shared/khabar.css">
 <link rel="stylesheet" href="../../shared/page.css">
 ${ld({'@type':'BreadcrumbList',itemListElement:[[HUB.name,''],[p.name,p.site+'/'],[p.title,path]].map(([name,u],i)=>({'@type':'ListItem',position:i+1,name,item:HUB.url+u}))})}
@@ -77,7 +77,7 @@ function money(){
  const when=r=>r.k=='wait'?['When','No date yet']:r.k=='due'?[r.d<TODAY?'Deadline passed':'Last date',day(r.d)]:[r.d<=TODAY?'In force since':'Starts',day(r.d)];
  for(const r of rules){
   const [w,d]=when(r);
-  page({...base,u:r.u,title:r.q,desc:`${r.b} ${r.k=='wait'?'':`${w}: ${d}. `}What changes, who it affects and what to do.`,lead:r.b,color:S[r.g][2],icon:S[r.g][3],
+  page({...base,u:r.u,title:r.q,desc:`${r.b} ${r.k=='wait'?'':`${w}: ${d}. `}What changes, who it affects and what to do.`,lead:r.b,icon:S[r.g][3],
    body:`<dl class="facts"><div><dt>${w}</dt><dd>${d}</dd></div><div><dt>The number to know</dt><dd>${esc(r.f)}</dd></div></dl>
 ${r.k=='due'&&r.d<TODAY?'<p class="old">This date has passed. The page stays here for reference.</p>':''}
 <h2>What changes</h2><p>${esc(r.x)}</p>${r.extra||''}
@@ -88,7 +88,7 @@ ${r.m?'<h2>Questions people ask</h2>'+r.m.map(([a,b])=>`<h3>${esc(a)}</h3><p>${e
    more:[...rules.filter(o=>o.g==r.g&&o!=r).slice(0,5).map(o=>[o.q,o.u]),['All money rule changes','all']]});
  }
  page({...base,u:'all',title:'New money rules in India: tax, PF, UPI, cards and loans',desc:`All ${rules.length} money rule changes we track, with dates, amounts and what to do. Checked against official notices where we could.`,
-  lead:'Every change we track, with its date.',color:'#2a0f2e',icon:S.tax[3],more:[],cta:['Show only what affects me','../'],
+  lead:'Every change we track, with its date.',icon:S.tax[3],more:[],cta:['Show only what affects me','../'],
   body:Object.keys(S).map(g=>`<h2>${S[g][0]}</h2><ul class="links">${rules.filter(r=>r.g==g).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')).map(r=>`<li><a href="../${r.u}/">${esc(r.q)}</a><span>${when(r).join(': ')}</span></li>`).join('')}</ul>`).join('')});
  return {links:[['All money rules, with dates','all']]};
 }
@@ -103,7 +103,7 @@ const newsOf=folder=>{try{const n=json(`sites/${folder}/site/data/news.json`);re
 // ---- Scam guides
 function scams(){
  const C=siteData('scams'),news=newsOf('scams').stories,G=Object.entries(C.guide),checked=C.checked;
- for(const [k,g] of G)page({site:'scams',name:C.name,ground:C.ground,deep:C.deep,color:C.sections[k][2],icon:C.sections[k][3],u:g.u,title:g.q,desc:`${C.sections[k][1]} How the trick works, the signs to look for, and what to do if you lost money.`,lead:C.sections[k][1],checked,
+ for(const [k,g] of G)page({site:'scams',name:C.name,ground:C.ground,deep:C.deep,icon:C.sections[k][3],u:g.u,title:g.q,desc:`${C.sections[k][1]} How the trick works, the signs to look for, and what to do if you lost money.`,lead:C.sections[k][1],checked,
   body:`<h2>How the trick works</h2><p>${g.trick}</p><h2>Remember</h2><ul class="tips">${g.tips.map(t=>`<li>${t}</li>`).join('')}</ul>${sources(g.src)}
 ${C.help.replaceAll('href="../','href="../../')}${(l=>l.length?`<h2>In the news</h2>${heads(l)}`:'')(news.filter(s=>s.own==k).sort((a,b)=>b.time-a.time).slice(0,4))}`,
   cta:['See scams going around now','../'],moreName:'Other tricks to know',more:G.filter(([o])=>o!=k).map(([,o])=>[o.q,o.u]),foot:'General information, not legal advice. Based on official advice, linked above.'});
@@ -119,7 +119,7 @@ function exams(){
  const C=siteData('exams'),{checked,exams:E}=json('sites/exams/dates.json'),news=newsOf('exams').stories;
  for(const e of E){
   const seen=new RegExp(`\\b(?:${e.match})\\b`,'i');
-  page({site:'exams',name:C.name,ground:C.ground,deep:C.deep,color:C.sections[e.sec][2],icon:C.sections[e.sec][3],u:e.u,title:e.q,desc:e.b,lead:e.b,checked,
+  page({site:'exams',name:C.name,ground:C.ground,deep:C.deep,icon:C.sections[e.sec][3],u:e.u,title:e.q,desc:e.b,lead:e.b,checked,
    body:`${table(e.head,e.rows.map(r=>[r[0],...r.slice(1).map(span)]))}${e.note.map(n=>`<p>${esc(n)}</p>`).join('')}
 <p class="src"><span class="tag ${e.official?'':'r'}">${e.official?'Official':'News reports'}</span></p>${sources(e.src)}${(l=>l.length?`<h2>Latest on ${esc(e.name)}</h2>${heads(l)}`:'')(news.filter(s=>seen.test(s.title)).sort((a,b)=>b.time-a.time).slice(0,5))}`,
    cta:['Follow my exams','../'],moreName:'Other exam dates',more:E.filter(o=>o!=e).map(o=>[o.q,o.u]),foot:'Always confirm a date on the exam body\'s own website before you act on it.'});
@@ -132,7 +132,7 @@ function holidays(){
  const C=siteData('market'),H=json('sites/market/holidays.json'),weekend=d=>['Saturday','Sunday'].includes(week(d)),next=H.closed.find(h=>h[0]>=TODAY),long=H.closed.filter(h=>['Monday','Friday'].includes(week(h[0])));
  for(const [d,n] of H.closed)if(weekend(d))throw Error(`${n} is on a weekend`);
  for(const [d,n] of H.weekend)if(!weekend(d))throw Error(`${n} is not on a weekend`);
- page({site:'market',name:C.name,ground:C.ground,deep:C.deep,color:'#1d3fa8',icon:C.sections.rules[3],u:H.u,title:H.q,desc:`NSE and BSE are shut on ${H.closed.length} weekdays in 2027, from ${H.closed[0][1]} to ${H.closed.at(-1)[1]}. Full list with days, long weekends and Muhurat trading.`,
+ page({site:'market',name:C.name,ground:C.ground,deep:C.deep,icon:C.sections.rules[3],u:H.u,title:H.q,desc:`NSE and BSE are shut on ${H.closed.length} weekdays in 2027, from ${H.closed[0][1]} to ${H.closed.at(-1)[1]}. Full list with days, long weekends and Muhurat trading.`,
   lead:`The share market is shut on ${H.closed.length} weekdays in 2027, besides Saturdays and Sundays.`,checked:H.checked,
   body:`${next?`<dl class="facts"><div><dt>Next holiday</dt><dd>${next[1]}</dd></div><div><dt>Date</dt><dd>${week(next[0])}, ${short(next[0])}</dd></div></dl>`:''}
 <h2>Days the market is shut</h2>${table(['Holiday','Date','Day'],H.closed.map(h=>[h[1],day(h[0]),week(h[0])]))}
@@ -151,14 +151,14 @@ function sites(extra){
   const title=h.match(/<title>(.*?)<\/title>/)[1],desc=h.match(/name="description" content="(.*?)"/)[1],more=extra[s.path];
   const put=(a,b)=>{if(h.split(a).length!=2)throw Error(`${s.folder}: expected one ${a}`);h=h.replace(a,()=>b)};
   put('</title>','</title>\n'+tags(path,title,desc,s.path||'home')+(s.path?'':ld({'@type':'WebSite',name:HUB.name,url:HUB.url})));
-  const nav=more?`<h2>${esc(more.title||'More')}</h2><ul class="links">${more.links.map(m=>`<li><a href="./${m[1]}/">${esc(m[0])}</a></li>`).join('')}</ul>`:'';
+  const nav=more?`<h2 class="handy">${esc(more.title||'More')}</h2><ul class="links">${more.links.map(m=>`<li><a href="./${m[1]}/">${esc(m[0])}</a></li>`).join('')}</ul>`:'';
   let changed=null;
   if(h.includes('window.SITE=')){
    const C=siteData(s.folder),news=newsOf(s.folder);changed=news.updated&&new Date(news.updated*1e3).toISOString();
    // khabar.js keeps this on screen until the news has loaded, then replaces it.
    const secs=Object.keys(C.sections).map(k=>[k,news.stories.filter(x=>x.own==k&&x.top!==0).slice(0,3)]).filter(x=>x[1].length);
-   put('<noscript>This page needs JavaScript to show the news.</noscript>',`<div id="static"><header class="ground band"><div class="in top"><a class="logo" href="./">${C.name}</a><a href="../">All sites</a></div><div class="in hero"><div><h1>${C.h1}</h1><p>${C.sub(news)}</p></div><div class="bin">${C.art}</div></div></header>
-<main class="band"><div class="in read">${secs.map(([k,l])=>`<h2>${C.sections[k][0]}</h2>${heads(l)}`).join('')}${nav}</div></main></div>
+   put('<noscript>This page needs JavaScript to show the news.</noscript>',`<div id="static"><header class="ground band"><div class="in top"><a class="logo" href="./">${C.name}</a><a href="../">All sites</a></div><div class="in hero"><div><h1>${C.h1}</h1><p>${C.sub(news)}</p></div><div class="bin">${C.art}</div></div></header><div class="own band"><div class="in"><div class="say"><p>Getting the latest news</p><button type="button" disabled>Make it mine</button></div></div></div>
+<main class="band"><div class="in"><div class="boxes">${secs.map(([k,l])=>`<section class="box"><div class="bar"><svg viewBox="0 0 100 100" aria-hidden="true">${C.sections[k][3]}</svg><h2>${C.sections[k][0]}</h2></div>${l.map(x=>`<a class="row" href="${link(x.url)}" target="_blank" rel="noopener"><h3>${esc(x.title)}</h3><div class="meta">${esc(x.source)}</div></a>`).join('')}</section>`).join('')}</div>${nav}</div></main></div>
 <noscript><p class="band">Turn on JavaScript to choose your sections.</p></noscript>`);
    if(more)put('window.SITE={',`window.SITE={more:${JSON.stringify([more.title,more.links]).replace(/</g,'\\u003c')},`);
    put('khabar.css">','khabar.css">\n<link rel="stylesheet" href="../shared/page.css">');

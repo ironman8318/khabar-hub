@@ -19,7 +19,7 @@ BIN = r"""
     ayurved\w+|herbs?|horoscope|celebrit(?:y|ies)|actor|actress|secret|what to eat|should you (?:eat|drink|oil)|natural(?:ly)?|pediasure"""
 NOISE = r"""
     live(?: updates?)?|watch|quiz|podcast|photos?|nhs|england|uk|britain|scotland|shares?|stake|ipo|nifty|acquires?|bernstein|raises|q[1-4]|(?:₹|rs\.?) ?[\d,.k]+ ?(?:cr|crore|lakh)|capex|revenue|murder\w*|killed|suicide|
-    rape\w*|assault\w*|shot|arrested|accident|crash|mowed down|bribe|dog|tiger|election|polls|cricket|film|opinion|clat|aspirants|graduates|convocation|nasa|spacex|hubble"""
+    rape\w*|assault\w*|shot|arrested|accident|crash|mowed down|bribe|dog|tiger|election|polls|cricket|film|opinion|clat|aspirants|graduates|convocation|nasa|spacex|hubble|apology|slogans?"""
 ALERT = r"outbreaks?|warn\w*|recall\w*|unsafe|spurious|contaminat\w+|adulterat\w+|alert|(?:new|fresh|\d+) cases?|cases? (?:rise|report\w*|confirmed)|(?<!lower )(?<!fewer )deaths?(?! (?:fall|drop|decline)s?)|dies|died|non-compliant|spreads?|surge|high-?risk|banned|bans?|poisoning"
 RULE = r"govt|government|(?<!care )(?<!research )centre|court|hc|sc|rules?|schemes?|bill|law|polic(?:y|ies)|approv\w+|nod|nadda|minister|ministry|regulat\w+|notif\w+|orders?|cancels?|curbs|fssai|cdsco|nmc|extends|launch\w*|commission\w*|opens?|begin"
 STUDY = r"study|research\w*|lancet|icmr|trials?|survey|scientists?|report|finds?|found|data|breakthrough|new hope"

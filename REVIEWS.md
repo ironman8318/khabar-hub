@@ -11,6 +11,11 @@ To undo a change, ask Claude to revert that night's commit. To steer the reviews
 - Reliable above all. Official sources where possible, and say so when it is only news reports.
 - No stock tips, price targets, miracle cures or political shouting. They are counted and left out.
 - Plain, simple English.
+- The design, chosen on 23 December 2026 after an audit. Don't change the fonts, colours or page order without strong new evidence; small fixes are fine:
+  - The news is on the first screen of a phone. The reader's choices are one line that opens.
+  - Baloo 2 for names and titles, Anek Latin for headlines, Mukta for the rest.
+  - One colour for each site (`--ground`, with its dark `--deep`), the same on its front page card. No separate colour for each section.
+  - Sections show up to 3 real headlines under a dark bar. Headlines are the biggest text after the page title.
 - Free hosting on GitHub for now. The brand and web address will change once the owner buys a domain.
 - AI Khabar stays in its own repo until the owner moves it.
 - On 22 December 2026 the owner said that adding a site, removing a site and changing the brand name no longer need their yes. At most one such change a night, with a strong reason in the log. They like the name "Matlab Ki News" and plan to buy matlabkinews.in.

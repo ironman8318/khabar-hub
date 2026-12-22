@@ -110,7 +110,7 @@ class Sorting(unittest.TestCase):
         self.check("health", ("food", "alert"), ["FSSAI orders recall of India Gate basmati rice batch after fungicide found in sample"])
         self.check("health", ("care", "rule"), ["Maha passes Bill to regulate hospitals, curbs hidden charges"])
         self.check("health", ("outbreak", "alert"), ["China tells WHO of first MERS cases since 2015, including death"])
-        self.check("health", "noise", ["Tribal man mowed down by bus, pregnant wife injured"])
+        self.check("health", "noise", ["Nadda demands apology from SP MP for anti-Modi slogans", "Tribal man mowed down by bus, pregnant wife injured"])
         self.check("health", ("heart", "study"), ["Preventive dose of statins means lower deaths and hospitalisation from cardiac disease: study"])
         self.check("health", ("cancer", "news"), ["Cancer care centre at Thengilakkadavu in Kozhikode in a state of neglect", "AstraZeneca scraps development of experimental cancer drug volrustomig"])
         self.check("health", "skip", ["CPI(M)’s M.A. Baby takes veiled dig at A. Vijayaraghavan"])
