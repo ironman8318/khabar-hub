@@ -37,9 +37,11 @@ def rx(pattern):
 PAID = re.compile(r"brought to you by|sponsored|partner content|advertorial|brand ?(?:connect|post|studio)|impact feature|why flexibility matters", re.I)
 # Headlines that say opposite things are never the same story.
 UP, DOWN = rx(r"ris(?:e|es)|rose|jumps?|surges?|gains?|up|higher|rally|rallies|recovers?"), rx(r"falls?|fell|slips?|slides?|sinks?|drops?|down|lower|crash(?:es)?|tumbles?|plunges?")
-YES, NO = rx(r"approves?|allows?|passes|passed|upholds?|accepts?|clears?|grants?"), rx(r"rejects?|rejected|refuses?|strikes down|quashes|stays|den(?:y|ies)|withdraws?|blocks?")
+YES, NO = rx(r"approves?|allows?|passes|passed|upholds?|accepts?|clears?|grants?"), rx(r"reject(?:s|ed|ing)?|refus(?:es|ed|ing)|strikes down|quashes|stays|den(?:y|ies)|withdraws?|blocks?")
 STOP = set("""a an the of to in on for and or with by at from is are be its it as how why what new says after over into can now has have will this
-    that their your you we our more than but not up out about india indian check here know key top rs lakh crore 2026 2027""".split())
+    that their your you we our more than but not up out about india indian check here know key top rs lakh crore 2026 2027
+    direct link latest released exam admit card result results schedule datesheet timetable board class
+    fd fixed deposit interest rate rates much week""".split())  # the last two lines are in most exam and deposit headlines, so they prove nothing
 
 
 class Words:
@@ -106,24 +108,29 @@ def words(title):
 
 
 def same_event(a, b):
+    """How alike two headlines are, from 0 (different news) to 1."""
     if a["source"] == b["source"] or a["own"] != b["own"] or abs(a["time"] - b["time"]) > 2 * 86400:
-        return False
+        return 0
     ta, tb = a["title"], b["title"]
     x, y = words(ta), words(tb)
-    if len(x & y) < 4 or len(x & y) / min(len(x), len(y)) < 0.6:
-        return False
-    nums = lambda t: set(re.findall(r"\d[\d,.]*\d|\d", t))
+    both = len(x & y)
+    if both < 4 or both / min(len(x), len(y)) < (0.6 if both == 4 else 0.5):
+        return 0
+    nums = lambda t: set(re.findall(r"\d[\d,.]*\d|\d", t)) - {"2026", "2027"}  # a shared year proves nothing
     if nums(ta) and nums(tb) and not nums(ta) & nums(tb):
-        return False
-    return not any(p.search(ta) and q.search(tb) and not q.search(ta) and not p.search(tb) for p, q in ((UP, DOWN), (DOWN, UP), (YES, NO), (NO, YES)))
+        return 0
+    # "Passes a resolution rejecting X" and "rejects X" agree, so a headline with both sides clashes with neither.
+    clash = any(p.search(ta) and q.search(tb) and not q.search(ta) and not p.search(tb) for p, q in ((UP, DOWN), (DOWN, UP), (YES, NO), (NO, YES)))
+    return 0 if clash else both / min(len(x), len(y))
 
 
 def group(articles):
     """Joins reports of one event from different publishers. The earliest leads."""
     stories = []
     for a in sorted(articles, key=lambda a: (a["time"], a["url"])):
-        home = next((s for s in stories if a["source"] not in {s["source"], *(x["source"] for x in s["also"])} and same_event(s, a)), None)
-        if home:
+        free = [s for s in stories if a["source"] not in {s["source"], *(x["source"] for x in s["also"])}]
+        home = max(free, key=lambda s: same_event(s, a), default=None)
+        if home and same_event(home, a):
             home["also"].append({k: a[k] for k in ("source", "url", "title", "time")})
             home["place"] = home["place"] or a["place"]
         else:

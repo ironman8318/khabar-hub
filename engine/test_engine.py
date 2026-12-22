@@ -146,6 +146,24 @@ class Collect(unittest.TestCase):
         urls = [s["url"] for s in self.run_feeds({"a": feed(*many)}, site="market")["stories"]]
         self.assertEqual((len(urls), len(set(urls))), (5, 5))
 
+    def test_one_event_in_different_words_is_one_story(self):
+        mk = lambda n, t, own="x": {"title": t, "source": f"s{n}", "own": own, "time": NOW + n, "url": f"https://{n}.test/", "place": None}
+        joined = lambda *titles: len(c.group([mk(n, t) for n, t in enumerate(titles)]))
+        self.assertEqual(joined("Karnataka assembly rejects delimitation-linked Constitution Amendment Bill",
+                                "Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment amid BJP protests"), 1)
+        self.assertEqual(joined("Steve Smith set to sign with Multan Sultans in Pakistan Super League", "Steve Smith set to join PSL side Multan Sultans on Rs. 27 crore three-year deal: Reports"), 1)
+        # Different exams and different banks must stay apart, however alike the headlines.
+        self.assertEqual(joined("GATE 2027 admit card released, direct link to check here", "JEE Main 2027 admit card released, direct link to check here"), 2)
+        self.assertEqual(joined("Bihar Board 12th Exam 2027 Timetable: BSEB Higher Secondary datesheet released, check schedule here", "Assam Board HS Exam 2027 Timetable: AHSEC Class 12 revised datesheet released, check schedule here",
+                                "Bihar Board 10th timetable 2027: BSEB matric exam datesheet released, check schedule here"), 3)
+        self.assertEqual(joined("Fixed deposit rates compared: Check latest FD interest rates of SBI, ICICI, PNB, Canara Bank and 7 others", "Bank of India launches Samriddhi Fixed Deposit: Interest rates, tenure explained"), 2)
+
+    def test_a_report_joins_its_closest_match(self):
+        titles = ["Karnataka assembly rejects delimitation law amid BJP protests; Oppn questions House's authority", "Karnataka assembly rejects delimitation-linked Constitution Amendment Bill",
+                  "Karnataka legislature passes resolution rejecting delimitation-linked Constitution amendment amid BJP protests"]
+        out = c.group([{"title": t, "source": f"s{n}", "own": "x", "time": NOW + n, "url": f"https://{n}.test/", "place": None} for n, t in enumerate(titles)])
+        self.assertEqual([len(s["also"]) for s in out], [0, 1])
+
     def test_opposite_news_is_not_joined(self):
         mk = lambda s, t: {"title": t, "source": s, "own": "gold", "time": NOW}
         self.assertFalse(c.same_event(mk("a", "Gold price rises on Fed rate decision Monday"), mk("b", "Gold price falls on Fed rate decision Monday")))
