@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v7
-      - run: pip install -q feedparser==6.0.14 && python3 probe.py
+      - run: pip install -q feedparser==6.0.14 && python3 sites/invest/collect.py
       - run: |
           git config user.name news-bot; git config user.email news-bot@users.noreply.github.com
-          git add probe.json; git commit -qm "Feed test result"; git push
+          git add sites/invest/site/data/news.json; git commit -qm "Feed test result"; git push
