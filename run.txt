@@ -1,0 +1,8 @@
+careers: 32 stories shown of 32, 0 binned, 18 of 18 feeds working
+cricket: 59 stories shown of 185, 53 binned, 13 of 13 feeds working
+exams: 24 stories shown of 24, 6 binned, 14 of 14 feeds working
+health: 55 stories shown of 78, 16 binned, 16 of 16 feeds working
+invest: 72 stories shown of 255, 44 binned, 18 of 18 feeds working
+market: 112 stories shown of 252, 47 binned, 16 of 16 feeds working
+politics: 110 stories shown of 210, 88 binned, 29 of 29 feeds working
+scams: 12 stories shown of 12, 0 binned, 36 of 36 feeds working
