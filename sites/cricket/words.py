@@ -37,4 +37,9 @@ PLACES = [
     ("srh", r"srh|sunrisers hyderabad"), ("rr", r"rajasthan royals"), ("dc", r"delhi capitals"), ("pbks", r"pbks|punjab kings"), ("lsg", r"lsg|lucknow super giants"), ("gt", r"gujarat titans"),
 ]
 KEEP_DAYS = 6
+PER_NAME = 2
+NOT_NAMES = r"""
+    india\w*|australia\w*|england|zealand|new|pakistan\w*|south|africa\w*|sri|lanka\w*|bangladesh|west|indies|windies|zimbabwe|afghan\w*|ireland|asia|
+    chennai|kolkata|lucknow|delhi|punjab|gujarat|rajasthan|sunrisers|hyderabad|mumbai|bengaluru|royals?|challengers|super|kings|knight|riders|giants|capitals|titans|indians|
+    vijay|hazare|ranji|duleep|syed|mushtaq|trophy|boxing|ashes|border-gavaskar|league|premier|big|bash|sultans|multan|stars|sixers|tests?|t20\w*|odis?|jan\w*|feb\w*|march|april|dec\w*"""
 PER_SOURCE = 3

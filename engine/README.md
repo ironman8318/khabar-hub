@@ -21,6 +21,7 @@
 | `MANY` | `True` lets a reader follow several places, such as companies, and lets a headline name several. Set `many:1` in the page too |
 | `PLACES`, `PER_PLACE` | A second choice, such as state, IPL team or industry, and how many stories each keeps. Name it in the page with `placeName`, `placeAsk` and `placeText` |
 | `SAME` | Names, such as exams. Two reports with the same label that share one join more easily |
+| `PER_NAME`, `NOT_NAMES` | Most stories in one section that may name the same person, and the capitalised words, such as teams, that are not people |
 | `LAST_DATE` | `True` finds the last date to apply or object in each report and saves it as `end`. The page shows it, puts a last date that is today or tomorrow on top, and drops an "Apply" story once the date has passed |
 | `KEEP_DAYS`, `PER_SECTION`, `PER_SOURCE` | Days kept, stories per section, stories per publisher in a section |
 

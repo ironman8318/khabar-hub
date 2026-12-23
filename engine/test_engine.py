@@ -228,6 +228,11 @@ class Collect(unittest.TestCase):
         self.assertEqual(joined("CUET PG 2027 registration open: Check application deadline and fees", "CUET UG 2027 registration open: Check application deadline and fees"), 2)
         self.assertEqual(joined("GATE 2027 admit card released, direct link to check here", "JEE Main 2027 admit card released, direct link to check here"), 2)
 
+    def test_one_player_does_not_fill_a_section(self):
+        titles = ["Smriti Mandhana is back as No.1 in ODI rankings", "Mandhana hits a century as India sweep South Africa", "Smriti Mandhana sets world record for most hundreds", "New Zealand women win ODI series over Bangladesh", "Shafali named captain of Delhi Capitals for WPL"]
+        data = self.run_feeds({f"s{n}": feed((t, f"https://s{n}.test/1", n + 1, "")) for n, t in enumerate(titles)}, site="cricket")
+        self.assertEqual(sorted(s["title"] for s in data["stories"]), sorted(titles[:2] + titles[3:]))
+
     def test_a_state_keeps_stories_that_miss_the_main_sections(self):
         many = [(f"Bihar cabinet approves scheme number {n} for {w}", f"https://a.test/{n}", n, "") for n, w in enumerate("roads schools farms wells".split(), 1)]
         data = self.run_feeds({"a": feed(*many)}, site="politics")

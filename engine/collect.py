@@ -27,7 +27,7 @@ SNIPPET_CHARS = 180
 IST = 19800  # India time, seconds ahead of UTC
 USER_AGENT = "KhabarHubBot/1.0 (RSS news reader)"
 DEFAULTS = {"MUST": None, "BIN": None, "BIN_IF": None, "NOISE": None, "KINDS": [], "OTHER_KIND": "news", "WEIGHT": {}, "DAILY_CAP": {},
-            "BIN_ANY": True, "PLACES": [], "MANY": False, "PER_PLACE": 6, "KEEP_DAYS": 7, "PER_SECTION": 9, "PER_SOURCE": 4, "FADE_HOURS": 12, "SAME": None, "LAST_DATE": False}
+            "BIN_ANY": True, "PLACES": [], "MANY": False, "PER_PLACE": 6, "KEEP_DAYS": 7, "PER_SECTION": 9, "PER_SOURCE": 4, "FADE_HOURS": 12, "SAME": None, "LAST_DATE": False, "PER_NAME": None, "NOT_NAMES": None}
 
 
 def rx(pattern):
@@ -57,7 +57,7 @@ class Words:
         self.SECTIONS = [(k, rx(p)) for k, p in module.SECTIONS]
         self.PLACES = [(k, rx(p)) for k, p in self.PLACES]
         self.KINDS = [(k, rx(p)) for k, p in self.KINDS]
-        self.MUST, self.BIN, self.NOISE, self.SAME = (rx(p) if p else None for p in (self.MUST, self.BIN, self.NOISE, self.SAME))
+        self.MUST, self.BIN, self.NOISE, self.SAME, self.NOT_NAMES = (rx(p) if p else None for p in (self.MUST, self.BIN, self.NOISE, self.SAME, self.NOT_NAMES))
         self.IDS = [k for k, _ in self.SECTIONS]
 
     def judge(self, title, hint=None):
@@ -179,21 +179,35 @@ def last_date(title, text, when):
     return None
 
 
+def people(stories, w):
+    """{link: the names in its headline}, for a site with PER_NAME. A name is a word never seen without its capital letter."""
+    if not w.PER_NAME:
+        return {}
+    usual = set(re.findall(r"(?<![\w-])[a-z][\w-]+", " ".join(f"{s['title']} {s['text']}" for s in stories)))
+    names = lambda title: {n for n in re.findall(r"(?<!\w)[A-Z][a-z][\w-]{2,}", title) if n.lower() not in usual and not (w.NOT_NAMES and w.NOT_NAMES.fullmatch(n))}
+    return {s["url"]: names(s["title"]) for s in stories}
+
+
 def pick(stories, now, w):
     """The best few per section, then the best few per place. Publishers and repetitive kinds are capped."""
     soon = {india_day(now + d * 86400).isoformat() for d in (0, 1)}
     rank = lambda s: 6 * (s.get("end") in soon) + 3 * len(s["also"]) + w.WEIGHT.get(s["kind"], 0) - (now - s["time"]) / (w.FADE_HOURS * 3600)
     ordered, out, taken = sorted(stories, key=lambda s: -rank(s)), [], set()
+    names = people(stories, w)
     for own in w.IDS:
-        used, days, count = {}, {}, 0
+        used, days, count, seen = {}, {}, 0, {}
         for s in (s for s in ordered if s["own"] == own):
             caps, day = w.DAILY_CAP.get(s["kind"]), (s["kind"], (s["time"] + IST) // 86400)
             if caps and days.get(day, 0) >= caps.get(own, caps["*"]):
+                continue
+            if any(seen.get(n, 0) >= w.PER_NAME for n in names.get(s["url"], ())):  # one player must not fill a section
                 continue
             if used.get(s["source"], 0) < w.PER_SOURCE and count < w.PER_SECTION:
                 used[s["source"]], days[day], count = used.get(s["source"], 0) + 1, days.get(day, 0) + 1, count + 1
                 taken.add(s["url"])
                 out.append({**s, "top": 1})
+                for n in names.get(s["url"], ()):
+                    seen[n] = seen.get(n, 0) + 1
     for place, _ in w.PLACES:
         local = [s for s in ordered if place in (s["place"] or "").split()][: w.PER_PLACE]
         out += [{**s, "top": 0} for s in local if s["url"] not in taken]
