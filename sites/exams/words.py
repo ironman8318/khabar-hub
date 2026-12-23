@@ -19,11 +19,11 @@ BIN = r"""
     highest package|lands ₹|crore job offer|daughter of|son of|celebrity|alma mater"""
 NOISE = r"""
     live(?: updates?)?|photos?|suicide|dies|dead|death|killed|murder|assault\w*|rape\w*|beat\w*|sexual|harass\w*|protests?|marks? anniversary|school assembly|news headlines|holidays?|school closed|schools? (?:closed|shut|timings?)|winter (?:break|vacation)|
-    us|uk|canada|australia\w*|harvard|stanford|oxford|mit|h-1b|trump|visa|abroad|homeschool\w*|podcast|essay|speech|deportation|green card|alum\w*|bjp|congress|ministers?|cm|pm|scams?|sit|arrest\w*|caught|impersonat\w*|polls?|elections?|mourn|crash|slaps|mega-ptm|seat[- ]sharing|aspirants in|anxiety|divided|refunded|leak|campus (?:hiring|recruitment|placements?)|recruitment gaps|bus"""
+    us|uk|canada|australia\w*|harvard|stanford|oxford|mit|h-1b|trump|visa|abroad|homeschool\w*|podcast|essay|speech|deportation|green card|alum\w*|bjp|congress|ministers?|cm|pm|scams?|sit|arrest\w*|caught|impersonat\w*|polls?|elections?|mourn|crash|slaps|mega-ptm|seat[- ]sharing|aspirants in|anxiety|divided|refunded|leak|campus (?:hiring|recruitment|placements?)|recruitment (?:gaps|row)|bus|applauds|alleges"""
 CARD = r"admit cards?|hall tickets?|city (?:intimation )?slips?|call letters?|exam city|e-admit"
 RESULT = r"results?|answer keys?|cut-?offs?|merit list|score ?cards?|scores|selection list|final list|response sheets?|toppers list|percentile|seat allotment|allotment"
 APPLY = r"registrations?|regist\w+|apply|application\w*|last date|deadline|correction window|notification|recruitment|vacanc\w+|posts?|begins?|counselling|admissions? (?:open|begin)"
-DATES = r"exam dates?|dates announced|datesheet|date sheet|schedules?|time ?table|calendar|postpon\w*|resched\w*|exam pattern|syllabus|pattern|scheme|shift|exam (?:on|from|to)"
+DATES = r"exam dates?|dates announced|datesheet|date sheet|schedules?|time ?table|calendar|postpon\w*|resched\w*|exam pattern|syllabus|pattern|scheme|shifts|shift (?:\d|timings?)|exam (?:on|from|to)"
 OTHER_KIND = None  # a headline that is none of these is left out
 KINDS = [("card", CARD), ("result", RESULT), ("apply", APPLY), ("dates", DATES)]
 WEIGHT = {"card": 4, "result": 3, "apply": 4, "dates": 3}

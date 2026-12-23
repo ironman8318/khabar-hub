@@ -101,6 +101,8 @@ class Sorting(unittest.TestCase):
         self.check("exams", ("rail", "result"), ["RRB JE Result 2026 for CBT 1 declared, direct link to check here"])
         self.check("exams", ("board", "dates"), ["Bihar Board 10th timetable 2027: BSEB matric exam datesheet released, check schedule here"])
         self.check("exams", "noise", ["Recruitment gaps, pressure to meet targets, speeding expose gaps in DTC bus safety mechanism"])
+        self.check("exams", "noise", ["JNU teachers' body seeks freeze on fresh recruitment, alleges norm violations by outgoing VC", "Exam Body Applauds Chandigarh Police For Helping Student Make It To UGC NET Exam On Time"])
+        self.check("exams", "skip", ["Karnataka to shift government school built on Shikaripalya lake bed"])
         self.check("exams", "bin", ["Meet Vraj Shroff, who worked at Google and Facebook, joined Harvard and chose entrepreneurship"])
         for t in ["NDA faces tough seat-sharing negotiations in Uttar Pradesh as partners eye substantial share", "IIT Madras Researchers Develop Desalination System To Produce High-Purity Freshwater"]:
             self.assertNotIn(W["exams"].judge(t)[0], W["exams"].IDS, t)
@@ -188,6 +190,8 @@ class Collect(unittest.TestCase):
             ("2026-12-24", "RPSC Special Education Lecturer Exam 2026: Answer key out for 121 posts, objections open until December 24", ""),
             ("2027-01-06", "NLC Apprentice Recruitment 2026: Registration for 544 posts begins tomorrow", "Applications open December 23 for 544 apprentice positions, with a deadline of January 6, 2027."),
             ("2027-01-11", "CUET PG 2027: Registration begins", "Applicants can submit forms by January 11 or pay a late fee through January 15."),
+            ("2027-01-02", "DU Technical Assistant Recruitment 2026: Last date extended to January 2 for 112 posts", ""),
+            ("2027-02-15", "IGNOU January 2027 admission begins, last date to apply February 15", ""),
             # A date that is not a last date to act.
             (None, "Odisha Police SI Admit Card 2026 out: Exam on December 26 and 27, check hall ticket download steps", ""),
             (None, "CAT 2026 result expected soon; check scorecard date", "The CAT 2026 result is expected by January 4."),
@@ -205,6 +209,14 @@ class Collect(unittest.TestCase):
         at = lambda day: {s["title"][:4]: s["end"] for s in self.run_feeds({"z": None}, site="exams", old=old, now=noon + day * 86400)["stories"]}
         self.assertEqual(at(0), {"CMAT": "2026-12-23", "RPSC": "2026-12-22"})  # the newer report knows about the extension
         self.assertEqual(at(2), {"RPSC": "2026-12-22"})  # too late to apply, but the answer key is still out
+
+    def test_the_report_of_an_extension_leads(self):
+        noon = 1797921000
+        data = self.run_feeds({"a": None}, site="exams", now=noon + 86400, old={"stories": [{**c.make(t, f"https://{s}.test/1", s, when, "Text " + s, "upsc", "apply", None), "also": []} for t, s, when in [
+            ("UPSC CDS, NDA I Exam 2027: Last date to apply today at upsc.gov.in, exam to be held in April", "a", noon), ("UPSC extends NDA 1, CDS 1 2027 application deadline, apply by December 24", "b", noon + 80000)]]})
+        for d in (data, self.run_feeds({"a": None}, site="exams", now=noon + 90000, old=data)):  # and it stays that way at the next update
+            s, = d["stories"]
+            self.assertEqual((s["source"], s["end"], s["text"], [a["source"] for a in s["also"]]), ("b", "2026-12-24", "Text b", ["a"]))
 
     def test_reports_of_one_exam_step_join(self):
         def joined(*titles):

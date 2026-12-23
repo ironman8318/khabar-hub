@@ -149,7 +149,7 @@ def group(articles, names=None):
 
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 MONTH = rf"({'|'.join(MONTHS)})[a-z]*\.?"
-CLOSES = r"\b(?:till|until|(?<!declared )(?<!released )(?<!announced )(?<!expected )by|before|close[sd]? on|closes?|clos(?:e|ing) date(?: is)?|ends? on|deadline (?:of|is)|last date (?:is|to \w+(?: online)? is))"
+CLOSES = r"\b(?:till|until|(?<!declared )(?<!released )(?<!announced )(?<!expected )by|before|close[sd]? on|closes?|clos(?:e|ing) date(?: is)?|ends? on|deadline (?:of|is)|last date (?:is|(?:is )?extended to|to \w+(?: online)?(?: is)?))"
 LAST = re.compile(rf"{CLOSES} (?:{MONTH} (\d{{1,2}})\b|(\d{{1,2}})(?:st|nd|rd|th)? {MONTH})(?:,? (20\d\d))?", re.I)
 LAST_TODAY = re.compile(r"\blast (?:date|day)\b[^.:;]*\btoday\b|\b(?:closes?|ends?) today\b|\btoday is the last (?:date|day)\b", re.I)
 FORMS = re.compile(r"\b(?:appl(?:y|ications?)|regist\w+|forms?|objections?|deadline|last date)\b", re.I)
@@ -275,7 +275,12 @@ def collect(feeds, w, old=None, now=None, get=download):
     if w.LAST_DATE:
         today = india_day(now).isoformat()
         for s in stories:
-            s["end"] = max((a for a in [s, *s["also"]] if a["end"]), key=lambda a: a["time"], default=s)["end"]  # the newest report knows about an extension
+            newest = max((a for a in [s, *s["also"]] if a["end"]), key=lambda a: a["time"], default=s)  # it knows about an extension
+            if newest["end"] != s["end"] and s["end"]:  # the older headline may still say "last date today", so the newest one leads
+                lead = {k: s[k] for k in ("source", "url", "title", "time", "end")}
+                s["also"] = [lead if a is newest else a for a in s["also"]]
+                s.update({k: arts[newest["url"]][k] for k in ("id", *lead, "text")})
+            s["end"] = newest["end"]
         stories = [s for s in stories if s["kind"] != "apply" or not s["end"] or s["end"] >= today]  # too late to apply
         extended = lambda s, n: n["kind"] == s["kind"] == "apply" and s["end"] and n["end"] and n["end"] > s["end"] and n["time"] > s["time"] and named(w.SAME, s) & named(w.SAME, n)
         stories = [s for s in stories if not any(extended(s, n) for n in stories)]
