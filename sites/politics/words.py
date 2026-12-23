@@ -33,13 +33,13 @@ def BIN_IF(title, own):
         return False
     said = re.search(r"\b(?:says?|said|claims?|claimed|asserts?|urges?|calls? for|calls? it|tells?|recalls?|believes?|feels|speaks)\b", title, re.I)
     # "Alliance remains strong: Some Leader", or a headline that opens with a quotation.
-    return bool(said or re.search(r": (?:[A-Z][\w.'’]*\s?){1,4}$", title) and not re.search(r": .*(?:Court|Government|Govt|Centre|Ministry|Commission|Reports?|Explained|Experts|Data|Survey)$", title) or re.match(r"(?:exclusive\W+)?['‘\"“]", title, re.I))
+    return bool(said or re.search(r": (?:[A-Z][\w.'’]*\s?){1,4}$", title) and not re.search(r": .*(?:Court|Government|Govt|Centre|Ministry|Commission|Reports?|Explained|Experts|Data|Survey)$", title) or re.search(r": (?:\S+ ){1,3}leader$", title, re.I) or re.match(r"(?:exclusive\W+)?['‘\"“]", title, re.I))
 
 
 NOISE = r"""
     british|us congress|sexual harassment|live(?: updates?| blog)?|photos?|in pics|watch|podcast|quiz|horoscope|cricket|ipl|film|actor|actress|bollywood|murder\w*|killed|kills|dead|dies|death toll|accident|collision|crash(?:es|ed)?|
     rape\w*|assault\w*|stabb\w+|shot|shooting|shooter|gangster|gang|suicide|robb\w+|theft|stolen|drugs?|smuggl\w+|fire (?:breaks|at)|cyclone|rainfall|fog|weather|air quality|aqi|cold wave|
-    share price|stocks?|sensex|nifty|recruitment|admit card|cbse|neet|jee|who is|opinion|birthday|coffee-table|temple|farmers? leader|tiger|leopard|elephant|on fire|arson|idol"""
+    share price|stocks?|sensex|nifty|recruitment|admit card|cbse|neet|jee|who is|opinion|registrations open|call for papers|moot court|birthday|coffee-table|temple|farmers? leader|tiger|leopard|elephant|on fire|arson|idol"""
 PLACES = [
     ("up", r"uttar pradesh|up|lucknow|kanpur|varanasi|noida|ghaziabad|prayagraj|agra|meerut|ayodhya|gorakhpur|mathura"),
     ("mh", r"maharashtra|mumbai|bmc|pune|nagpur|nashik|thane|palghar|marathwada|vidarbha"),
@@ -57,10 +57,13 @@ PLACES = [
 EXPLAIN = r"explained|explainer|what (?:is|are|does|changes)|how|why|what|vs|all you need to know|decoded|analysis"
 # Something settled. A case filed, an arrest, a bill just brought in or a planned protest is not.
 DECIDED = r"""
-    pass(?:es|ed)|approves?|approved|clears?|cleared|notif(?:y|ies|ied)|rejects?|rejected|upholds?|upheld|strikes down|quash(?:es|ed)|orders|ordered|directs?|(?:court|hc|sc) rules|rules(?= (?:that|out|against|in favour|\w+ (?:court|hc)|sc|hc))|ruled|stays|allows?|refus(?:es|ed)|
-    launch(?:es|ed)|signs?|signed|appoint(?:s|ed)|resigns?|resigned|elected|sworn in|(?<!will )wins?|won|suspend(?:s|ed)(?! (?:leader|m(?:la|p)s?|minister|officer))|disqualif(?:ies|ied)|bans?|banned|revok(?:es|ed)|withdraws?|scraps?|gives? nod|gets? nod|
-    announc(?:es|ed)(?!.*\b(?:protest|march|rally|stir|bandh)\b)|declar(?:es|ed)|transfers?|sanction(?:s|ed)(?! (?:strength|posts))|extend(?:s|ed)|joins|quits|dismiss(?:es|ed)|summons|issues|convict(?:s|ed)|barred|tweaks|(?<=: )(?:supreme court|sc|\w+ (?:high court|hc))$"""
-COMING = r"to|will|likely|plans?|proposes?|proposed|may|set to|soon|seeks?|mulls?|considers?|eyes|begins?|from (?:january|february|march|april)|deadline|proposal|tables?|tabled|introduc(?:es|ed)"
+    pass(?:es|ed)|approve[sd]|clear(?:s|ed)|notif(?:y|ies|ied)|reject(?:s|ed)|upholds?|upheld|strikes down|quash(?:es|ed)|orders|ordered|directs?|(?:court|hc|sc) rules|rules(?= (?:that|out|against|in favour|\w+ (?:court|hc)|sc|hc))|ruled|stays|allow(?:s|ed)|refus(?:es|ed)|
+    launch(?:es|ed)|signs?|signed|appoint(?:s|ed)|resigns?|resigned|elected|sworn in|wins|won(?!['’]t)|suspend(?:s|ed)(?! (?:leader|m(?:la|p)s?|minister|officer))|disqualif(?:ies|ied)|bans|banned|revok(?:es|ed)|withdraws|withdrawn|scrap(?:s|ped)|gives? nod|gets? nod|
+    announc(?:es|ed)(?!.*\b(?:protest|march|rally|stir|bandh)\b)|declar(?:es|ed)|transfer(?:s|red)|sanction(?:s|ed)(?! (?:strength|posts))|extend(?:s|ed)|joins|quits|dismiss(?:es|ed)|summons|issues (?:\w+ ){0,2}(?:notices?|orders?|guidelines?|rules|norms|circulars?|advisor(?:y|ies)|directions?|warrants?|notifications?)|convict(?:s|ed)|barred|tweaks|(?<=: )(?:supreme court|sc|\w+ (?:high court|hc))$"""
+# "To" only before something a government, court or party will do. "Visit to Asansol", "more time to submit" and a plea that "seeks" something are not coming up.
+COMING = r"""
+    (?<!unlikely )to (?:be|meet|move|hold|launch|unveil|stage|probe|lead|consult|introduce|table|visit|hear|shift|challenge|share|open|begin|start|roll out|test|come up|contest|field|release|announce|implement|build|vote|resume)|
+    will|likely|(?<!action )plans?|proposes?|may|set to|soon|mulls?|considers?|eyes|begins?|from (?:january|february|march|april)|deadline|proposal|tables?|tabled|introduc(?:es|ed)"""
 KINDS = [("explain", EXPLAIN), ("decided", DECIDED), ("coming", COMING)]
 BIN_ANY = False  # only political talk is counted
 WEIGHT = {"decided": 2, "explain": 2, "coming": 1}

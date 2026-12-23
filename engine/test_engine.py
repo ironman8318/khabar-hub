@@ -71,13 +71,22 @@ class Sorting(unittest.TestCase):
         self.check("politics", "bin", ['Exclusive | "Will Win All 182 Seats": Gujarat\'s New BJP Chief Ajaybhai Brahmbhatt Sets Big Target For 2027 Polls'])
         self.check("politics", "noise", ["3 AAP-Linked Men Set Party MLA's Office On Fire To Frame Suspended Leader In Gujarat", "18th-C idol unearthed during house construction in MP’s Khargone"])
         self.check("politics", "elections", ["2027 Uttar Pradesh Assembly polls: BSP releases second list of 25 candidates"])
+        self.check("politics", "bin", ["Pakistan occupied J&K will become part of India, displaced people will return home: Jammu RSS leader"])
         self.check("politics", "noise", ["Two dead as minister's convoy meets with accident"])
         self.assertEqual(W["politics"].place("Punjab Assembly passes Bill with strict provisions"), "pb")
+
+        for t in ["Bengal mine blast: BJP workers sprinkle Gangaajal on road after Rahul Gandhi's visit to Asansol", "Bid to defame 'demolished': Congress shares 1982 news report on Sonia Gandhi's name deletion from voter roll",
+                  "PIL before Supreme Court seeks SIT probe into West Bengal mine blast", "VDS in spotlight amid UDF’s decisive win, Congress’ internal strife", "INDIA bloc unlikely to meet during winter session amid Congress-allies rift",
+                  "Parliament logjam ends as government agrees to discuss tribal issues", "Messi visit row: Kerala High Court grants interim protection to former Minister’s personal staff"]:
+            self.assertEqual(W["politics"].judge(t)[1], "news", t)  # neither decided nor coming up
+        for t in ["Union minister Mansukh Mandaviya to move National Anti-Doping (Amendment) Bill in Rajya Sabha today", "State cabinet to meet at Vaishali Buddhist complex on Dec 30", "Cong to unveil 5 guarantees for UP before manifesto"]:
+            self.assertEqual(W["politics"].judge(t)[1], "coming", t)
+        self.check("politics", ("govt", "decided"), ["Bengal mine tragedy: NHRC issues notices to coal ministry, state govt, ECL CMD, DG mines safety"])
 
     def test_politics_treats_every_party_the_same(self):
         parties = ["BJP", "Congress", "AAP", "TMC", "DMK", "AIADMK", "TDP", "YSRCP", "BRS", "RJD", "Samajwadi Party", "BSP", "Shiv Sena", "NCP", "CPI(M)", "TVK"]
         for text in ["{} slams rival over price rise", "{} hails its leader for new scheme", "{} joins alliance ahead of vote", "{} names new state president", "{} accuses rival of vote fraud", "{} government approves new housing scheme",
-                     "{} announces protest march", "{} MLA arrested in land case", "{} MP files defamation case", 'Exclusive | "Will win every seat": {} chief sets target']:
+                     "{} announces protest march", "{} MLA arrested in land case", "{} MP files defamation case", "{} to unveil manifesto on Friday", "{} workers march after leader's visit to Delhi", 'Exclusive | "Will win every seat": {} chief sets target']:
             self.assertEqual(len({W["politics"].judge(text.format(p)) for p in parties}), 1, text)
 
     def test_scams(self):
@@ -113,6 +122,11 @@ class Sorting(unittest.TestCase):
         self.check("health", "noise", ["Nadda demands apology from SP MP for anti-Modi slogans", "Tribal man mowed down by bus, pregnant wife injured"])
         self.check("health", ("heart", "study"), ["Preventive dose of statins means lower deaths and hospitalisation from cardiac disease: study"])
         self.check("health", ("cancer", "news"), ["Cancer care centre at Thengilakkadavu in Kozhikode in a state of neglect", "AstraZeneca scraps development of experimental cancer drug volrustomig"])
+        self.check("health", "noise", ["Assam CM Sarma attributes rising kidney ailments to ‘fertilizer jihad’"])
+        self.check("health", ("cancer", "news"), ["Punjab cancer cases rose 9.3% in 5 years: Centre to Seechewal"])
+        self.check("health", ("mental", "rule"), ["Supreme Court questions age bar in proposed stem cell trials for autistic children"])
+        self.check("health", ("care", "rule"), ["Centre adds five rare diseases to national policy, extends financial aid"])
+        self.check("health", "skip", ["Modi on the banner, Charan Singh in the heart: Noorpur readies for PM’s visit"])
         self.check("health", "skip", ["CPI(M)’s M.A. Baby takes veiled dig at A. Vijayaraghavan"])
 
     def test_careers(self):

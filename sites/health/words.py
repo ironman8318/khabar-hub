@@ -5,7 +5,7 @@ SECTIONS = [
     ("cancer", r"cancers?|tumou?rs?|oncolog\w+|leukaemia|leukemia|lymphoma|chemotherapy|car-t"),
     ("women", r"pregnan\w+|maternal|maternity|pcos|pmos|menstru\w+|period (?:leave|products|pain)|menopaus\w+|cervical|hpv|ivf|abortion|gynaec\w+|sanitary (?:pads?|napkins?)|surrogacy|anaemia|c-sections?|caesarean|oocyte|termination of"),
     ("kids", r"newborns?|infants?|baby (?:deaths?|swap|food)|babies|paediatric\w*|pediatric\w*|immuni[sz]ation|child(?:ren)?(?:['’]s)? (?:health|vaccin\w*|nutrition|hospital|obesity|deaths?|digital safety|sleep)|(?=.*child).*\b(?:hospital|vaccine|cough syrup|disease|malnutrition|doctors?)|midday meals?|adolescents?"),
-    ("heart", r"heart|cardiac|cardio\w*|blood pressure|hypertension|strokes?|cholesterol|diabet\w+|blood sugar|insulin|obesity|kidneys?|liver"),
+    ("heart", r"(?<!in the )heart|cardiac|cardio\w*|blood pressure|hypertension|strokes?|cholesterol|diabet\w+|blood sugar|insulin|obesity|kidneys?|liver"),
     ("mental", r"mental (?:health|illness)|depress(?:ion|ed)|anxiety|autis\w+|adhd|dementia|alzheimer\w*|parkinson\w*|epilepsy|ptsd|psychiatr\w+|de-?addiction|addiction|tele-?manas|bipolar"),
     ("food", r"fssai|food (?:safety|poisoning|adulteration|label\w*|regulator|samples?)|adulterat\w+|ultra-processed|bottled water|packaged water|spurious (?:milk|liquor|paneer)|junk food|energy drinks?|warning labels?|trans fats?|contaminat\w+|bromate|coliform"),
     ("medicine", r"cdsco|medicines?|cough syrups?|spurious drugs?|(?:generic|cancer|new|anti-\w+|experimental) drugs?|drug (?:prices?|pricing|regulator|recall|controller|quality|trial)s?|antibiotics?|vaccines?|clinical trials?|pharmac(?:y|ies|ists?)|nppa|jan aushadhi|tablets?|pills?|tamiflu|medical devices?|usfda|us fda"),
@@ -19,12 +19,14 @@ BIN = r"""
     ayurved\w+|herbs?|horoscope|celebrit(?:y|ies)|actor|actress|secret|what to eat|should you (?:eat|drink|oil)|natural(?:ly)?|pediasure"""
 NOISE = r"""
     live(?: updates?)?|watch|quiz|podcast|photos?|nhs|england|uk|britain|scotland|shares?|stake|ipo|nifty|acquires?|bernstein|raises|q[1-4]|(?:₹|rs\.?) ?[\d,.k]+ ?(?:cr|crore|lakh)|capex|revenue|murder\w*|killed|suicide|
-    rape\w*|assault\w*|shot|arrested|accident|crash|mowed down|bribe|dog|tiger|election|polls|cricket|film|opinion|clat|aspirants|graduates|convocation|nasa|spacex|hubble|apology|slogans?"""
+    rape\w*|assault\w*|shot|arrested|accident|crash|mowed down|bribe|dog|tiger|election|polls|cricket|film|opinion|clat|aspirants|graduates|convocation|nasa|spacex|hubble|apology|slogans?|jihad|prohibition"""
 ALERT = r"outbreaks?|warn\w*|recall\w*|unsafe|spurious|contaminat\w+|adulterat\w+|alert|(?:new|fresh|\d+) cases?|cases? (?:rise|report\w*|confirmed)|(?<!lower )(?<!fewer )deaths?(?! (?:fall|drop|decline)s?)|dies|died|non-compliant|spreads?|surge|high-?risk|banned|bans?|poisoning"
-RULE = r"govt|government|(?<!care )(?<!research )centre|court|hc|sc|rules?|schemes?|bill|law|polic(?:y|ies)|approv\w+|nod|nadda|minister|ministry|regulat\w+|notif\w+|orders?|cancels?|curbs|fssai|cdsco|nmc|extends|launch\w*|commission\w*|opens?|begin"
+# A name after a colon only says who gave a figure: "Cancer cases rose 9.3%: Centre".
+RULE = r"(?<!: )(?:govt|government(?! facilities)|(?<!care )(?<!research )centre(?! attributes)|nadda|minister|ministry|cdsco)|court|(?<!moves )hc|sc|rules?|schemes?|bill|law|polic(?:y|ies)|approv\w+|nod|regulat\w+|notif\w+|orders?|cancels?|curbs|fssai|nmc|extends|launch\w*|commission\w*|opens?|begin"
 STUDY = r"study|research\w*|lancet|icmr|trials?|survey|scientists?|report|finds?|found|data|breakthrough|new hope"
 EXPLAIN = r"explained|what|how|why|symptoms|should you|can|is|are|need to know|here['’]s"
-KINDS = [("alert", ALERT), ("explain", EXPLAIN), ("study", STUDY), ("rule", RULE)]
+COURT = r"(?:supreme court|high court|sc|hc) (?:questions?|directs?|orders?|refuses|rejects|sets aside|allows)"  # a court asking about trials is not research
+KINDS = [("alert", ALERT), ("rule", COURT), ("explain", EXPLAIN), ("study", STUDY), ("rule", RULE)]
 WEIGHT = {"alert": 4, "rule": 2, "explain": 2, "study": 1}
 KEEP_DAYS = 10
 FADE_HOURS = 24
