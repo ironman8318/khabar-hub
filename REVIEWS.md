@@ -34,7 +34,7 @@ Good points that were not done yet, best first.
 - Join the same event across two sections, such as the RBI bond rules in both Bonds and Stocks on Investment Khabar.
 - Career Khabar: thin sections on some days (one story in Pay, two in Office). Look for a better source. The SpiceJet pay protest also sits in both Pay and Your rights at work.
 - Cricket Khabar: the same news from two papers in different words still makes two cards, such as Ben Stokes and Nicholas Pooran as IPL captains.
-- ThePrint's three feeds came back empty in most updates on 23 December 2026 (Political and Health). Both sites have other sources. Remove or replace them if they are still empty after several days.
+- ThePrint's feeds (two on Political, one on Health) and Bar and Bench come back empty in some updates since 22 December 2026, then work again. Remove or replace one only if it stays empty for several days.
 - Scam Khabar: some stories are not about tricks on ordinary people, such as a tax refund fraud at a port or an exam cheating gang.
 - Change the brand name to "Matlab Ki News", best done together with the new web address once the owner has bought it.
 
@@ -50,7 +50,7 @@ Points that were considered and turned down, with the reason.
 
 Newest first: date, what changed, why, and the commit.
 
-**24 December 2026.** Pictures: front page, Political, Cricket, Health and one Exam section. Used Cricket Khabar as a reader, with choices saved earlier. Read the headlines of all eight news sites; only ThePrint's feeds were empty.
+**24 December 2026.** Pictures: front page, Political, Cricket, Health and one Exam section. Used Cricket Khabar as a reader, with choices saved earlier. Read the headlines of all eight news sites; only ThePrint and Bar and Bench were empty.
 - Political Khabar gives "Coming up" and "Decided" only to news that is that. "BJP workers sprinkle Gangaajal on road after Rahul Gandhi's visit to Asansol" said "Coming up", and "UDF's decisive win" said "Decided". The rule is the same for every party. A party leader's claim at the end of a headline now goes in the bin. On Health Khabar, a figure given by the Centre is no longer called "Rules and services", a court's questions are no longer called "Research", and a "fertilizer jihad" claim is left out. Commit "Give Coming up, Decided".
 - Exam Khabar: when a last date is extended, the newest report leads the card. The UPSC NDA and CDS card still had the headline "Last date to apply today" from 22 December, beside the new date of 24 December. Two more ways of writing a last date are now read, and three stories that were not about exams are left out. Commit "Let the report of an extended last date lead".
 - Cricket Khabar: at most two stories in a section may name the same player. Seven of the nine Women stories were about Smriti Mandhana. A short section is better than a repeated one. Commit "Stop one player from filling a section".
