@@ -1,4 +1,6 @@
-# Khabar Hub
+# Matlab Ki News
+
+The front page and brand are called Matlab Ki News since 25 December 2026. The repository keeps its first name, `khabar-hub`.
 
 One repo for all the aggregator websites. Each has its own folder in `sites/`.
 

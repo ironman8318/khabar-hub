@@ -16,9 +16,11 @@ To undo a change, ask Claude to revert that night's commit. To steer the reviews
   - Baloo 2 for names and titles, Anek Latin for headlines, Mukta for the rest.
   - One colour for each site (`--ground`, with its dark `--deep`), the same on its front page card. No separate colour for each section.
   - Sections show up to 3 real headlines under a dark bar. Headlines are the biggest text after the page title.
-- Free hosting on GitHub for now. The brand and web address will change once the owner buys a domain.
+- The brand is "Matlab Ki News", changed from Khabar Hub on 25 December 2026 because the owner is starting to promote it on Instagram. This is final. The sites keep their own names, such as Market Khabar.
+- Free hosting on GitHub for now. The web address changes to matlabkinews.com once the owner has bought it. Until then, never show or link to matlabkinews.com, because it is not theirs yet.
+- The `instagram/` folder, if it exists, belongs to another job. Leave it alone.
 - AI Khabar stays in its own repo until the owner moves it.
-- On 22 December 2026 the owner said that adding a site, removing a site and changing the brand name no longer need their yes. At most one such change a night, with a strong reason in the log. They like the name "Matlab Ki News" and plan to buy matlabkinews.in.
+- On 22 December 2026 the owner said that adding a site, removing a site and changing the brand name no longer need their yes. At most one such change a night, with a strong reason in the log.
 - GitHub's own timer has not started the news update, so a separate scheduled Claude task starts it every 3 hours from 6:39 am to 9:39 pm. This is settled: only mention it if news on main is more than 12 hours old.
 
 ## Waiting for the owner
@@ -36,7 +38,6 @@ Good points that were not done yet, best first.
 - Cricket Khabar: the same news from two papers in different words still makes two cards, such as Ben Stokes and Nicholas Pooran as IPL captains.
 - ThePrint's feeds (two on Political, one on Health) and Bar and Bench come back empty in some updates since 22 December 2026, then work again. Remove or replace one only if it stays empty for several days.
 - Scam Khabar: some stories are not about tricks on ordinary people, such as a tax refund fraud at a port or an exam cheating gang.
-- Change the brand name to "Matlab Ki News", best done together with the new web address once the owner has bought it.
 
 ## Said no
 
@@ -44,7 +45,6 @@ Points that were considered and turned down, with the reason.
 
 - Live headlines on every front page card: ten more headlines is the plain feed the owner does not want, and it would slow the first page. "My feed" is the better answer.
 - Joining reports when only a name and a few words match: it hid real news under the wrong story, such as one bank's new deposit under a comparison of all banks. (Exam reports may join on the exam's name and the same label, because two different exams are now always kept apart.)
-- Changing the brand name before the web address is bought: readers would see one name on the page and another in the link, and the address could still be taken. 23 December 2026.
 
 ## Log
 
