@@ -27,8 +27,6 @@ To undo a change, ask Claude to revert that night's commit. To steer the reviews
 
 Ideas that need a yes: a new web address, anything that costs money, ads, logins, or collecting reader details.
 
-- Money rules draft of 24 December 2026 (pull request 1): the UPI merchant fee is on hold. Until it is merged, the live page still says "Announced, but no start date yet".
-
 ## Ideas for later
 
 Good points that were not done yet, best first.
@@ -56,6 +54,7 @@ Newest first: date, what changed, why, and the commit.
 - Market and Investment Khabar promise no tips, but brokers' favourites and index targets still got in, such as "ICICI Securities favours HAL, BEL" and "Nifty 50 target 2027". They now go in the bin. FDs and savings on Investment Khabar opened with three stories that were not about FDs (income tax dates, a tax case and US rates). Those are left out, so some sections are shorter. Commit "Keep brokers' favourites".
 - Scam Khabar: bank and company loan frauds, a port tax fraud, a visa fraud and an exam cheating gang are left out, because readers can't protect themselves from those. "Digital arrest scam: man loses Rs 1.37 crore" no longer says "Caught", which came from the word "arrest". Commit "Keep company loan frauds".
 - Political Khabar no longer says "Decided" for a party's campaign song or for a refusal to reply. A cash reward for slapping an MLA and a leader's attack line go in the bin, by the same rule for every party. Career Khabar no longer says "Hiring" when hiring falls, and four reports of the SpiceJet pay protest are one card. Exam Khabar leaves out a court case about riots. Commit "Fix wrong labels and repeats".
+- My money rules now says the UPI merchant fee is on hold. The owner approved pull request 1.
 - Not done: "My feed" stays first on the list, because broken promises about tips mattered more tonight.
 
 **24 December 2026.** Pictures: front page, Political, Cricket, Health and one Exam section. Used Cricket Khabar as a reader, with choices saved earlier. Read the headlines of all eight news sites; only ThePrint and Bar and Bench were empty.
