@@ -32,6 +32,10 @@ class Sorting(unittest.TestCase):
         self.check("invest", ("retire", "rule"), ["PPF, Sukanya Samriddhi Account holders alert: Govt to share PAN and ITR details with DEA"])
         self.check("invest", ("gold", "move"), ["Gold hits near three-week low; US inflation data in focus"])
         self.check("invest", ("bonds", "learn"), ["InvITs vs bonds: What investors need to know before investing"])
+        self.check("invest", "bin", ["Gold prices face fresh pressure as Fed rate hike bets rise: Should Indian investors buy, hold or wait?", "Budget 2027: If STT Is Cut, Watch These Broker, Exchange And AMC Stocks", "Nifty may rally to 29,500 by December 2027: Emkay"])
+        self.check("invest", "skip", ["Income tax deadlines in January 2027: Key dates for TDS, TCS deposits and filings", "MUFG Sees US Two-Year Yield at 3.75% in 2027 on Fed Rate Cuts"])  # not about FDs
+        self.check("invest", ("fd", "move"), ["PNB revises FD rates: New 680-day fixed deposit offers 7% interest, up to 7.5% for senior citizens"])
+        self.check("invest", ("bonds", "move"), ["India bonds boxed in; oil spike adds to caution"])
 
     def test_market(self):
         self.check("market", "bin", ["PSU stock under ₹100 jumps 13%: SJVN share price surges on heavy volumes; Navratna stock falls 23% in 2026 | Buy?",
@@ -49,6 +53,12 @@ class Sorting(unittest.TestCase):
         self.check("market", "noise", ["Sold SIM cards, cleaned hotel rooms, and started OYO at 19: Ritesh Agarwal shares his story after IPO success"])
         self.check("market", "moves", ["Kross shares jump 19% in biggest rally since IPO; trading volumes surge. What triggered the sudden buying interest?"])
         self.check("market", "skip", ["Nvidia troubles spur shareholder push for board accountability and lobbying"])
+        # A broker's favourites and an index target are tips too.
+        self.check("market", "bin", ["TCS, Infosys, Wipro: Motilal Oswal Sees No Q3 Shock For IT Stocks, Prefers HCLTech, Tech Mahindra And Coforge", "ICICI Securities favours HAL, BEL on Tejas deliveries and expected order inflows",
+            "Vedanta Aluminium buyback to be EPS accretive, says CLSA; sets ₹525 target", "Nifty 50 target 2027: Can index hit 36,500 by year-end? Smallcase managers bet on defence, AI, manufacturing and financials",
+            "Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti Airtel"])
+        self.check("market", ("moves", "news"), ["ONGC targets FY28 commercial gas production from Kankpul-1 discovery in Bengal", "BEL bags ₹440-crore Navy order for two indigenous electronic warfare systems"])
+        self.check("market", "noise", ["AI Agents Find Love? OpenAI Shares Pictures Of Virtual Wedding Organised By 17 Bots", "iPhone 17 Pro At Rs 49,990? Check Reliance Digital Christmas Offer, Bank Discount And Exchange Bonus"])
 
     def test_a_market_headline_can_name_several_companies(self):
         self.assertEqual(W["market"].place("IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026"), "infy wipro")

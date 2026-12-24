@@ -8,7 +8,7 @@ SECTIONS = [
     ("retire", r"ppf|epf|epfo|eps|nps|pfrda|provident fund|pension(?:s|ers?)?|retire(?:e|es|ment|d)?|gratuity|annuit(?:y|ies)|atal pension"),
     ("mf", r"mutual funds?|mfs?|sips?|swps?|stps?|nfos?|amcs?|fund houses?|etfs?|index funds?|elss|sifs?|amfi|expense ratios?|(?:flexi|small|mid|large|multi)[- ]?caps? (?:mfs?|funds?)|(?:debt|equity|hybrid|liquid) funds?|specialised investment funds?"),
     ("bonds", r"bonds?|g-?secs?|debentures?|ncds?|treasury bills?|t-bills?|(?:bond|10-year) yields?|rbi retail direct"),
-    ("fd", r"fds?|fixed deposits?|(?:term|bank|recurring) deposits?|deposit (?:rates?|insurance)|deposits|small savings|post office|scss|nsc|kvp|ssy|sukanya samriddhi|savings (?:accounts?|schemes?)|repo rate|rate (?:cut|hike)s?"),
+    ("fd", r"fds?|fixed deposits?|(?:term|bank|recurring) deposits?|deposit (?:rates?|insurance)|(?<!cash )(?<!tcs )deposits|small savings|post office|scss|nsc|kvp|ssy|sukanya samriddhi|savings (?:accounts?|schemes?)|repo rate|^(?!.*\bfed\b).*\brate (?:cut|hike)s?\b.*$"),
     ("stocks", r"sensex|nifty(?: \d+)?|stock markets?|share markets?|markets? (?:close|open|crash|rally|holiday)s?|d-street|dalal street|fiis?|fpis?|diis?|demat|brokers?|f&o|futures and options|t\+[01]|stt|securities transaction tax|equit(?:y|ies)|bse|nse|sebi|circuit limits?|dividend tax|buybacks? tax|retail investors?"),
 ]
 
@@ -22,17 +22,19 @@ BIN = (r"""
     experts? (?:recommend|suggest|picks?|see)|analysts? (?:recommend|see|raise|cut)|best (?:\w+ ){0,3}stocks?|which (?:\w+ ){0,3}stocks?|money-?making|portfolio picks?|(?:do you )?own any|broker['’]s call|vwap|rsi|\d+-dma|
     have you invested|in your portfolio|are any in|top \d+ (?:\w+[- ]){0,4}(?:funds?|mfs|sifs?|stocks?|performers?|shares?|holdings)|
     (?:these|among) (?:top )?\d+ (?:\w+[- ]){0,5}(?:funds?|mfs|sifs?|stocks?|categories)|\d+ (?:\w+[- ]){0,4}(?:stocks?|funds?|mfs) (?:that|with|mutual funds)|
-    bought and sold|outperform\w*|bottom-performing|top returns|top-performing|biggest winner|how do portfolios compare|should you bet|windfall|\d[\d,.]*% returns?""")
+    bought and sold|outperform\w*|bottom-performing|top returns|top-performing|biggest winner|how do portfolios compare|should you bet|windfall|\d[\d,.]*% returns?|
+    prefers|favou?rs|positive on|thumbs-up|best pick|winning (?:sectors|stocks)|watch these (?:[\w,]+ ){0,6}stocks?|on \d+ (?:\w+ )?stocks|value in (?:\w+ )?stocks|q[1-4] (?:results? )?preview|theme offers|returns comparison|top schemes|leads (?:\S+ ){0,2}returns|
+    entry point|opportunity to buy|buy,? hold or \w+|stock picking|valuation premium|ipo pricey|revises targets|(?:₹|rs\.? ?)[\d,.]+ target|(?:nifty|sensex)(?: 50)? (?:target|(?:may|could|can|to) (?:rally|rise|climb|hit|reach|touch|fall|slip)(?: to)? \d[\d,]*)""")
 
 # Not tips, but not worth a reader's time: live blogs, city price lists, one company's shares.
 NOISE = (r"""
     live(?: updates?)?|today['’]?s gold rate|prices? today|retail rates|gold (?:and silver )?(?:rate|price)s? today|gold prices? (?:down|up) in|check (?:rates?|prices?) in|horoscope|quiz|web stories|photos?|
     share price (?:history|crashes?|jumps?|falls?|rises?)|q[1-4] results?|(?:block|bulk) deals?|opening bell|closing bell|early trade|ahead of market|podcast|
-    paise|rupee|highlights|price in|8th pay|fitment|annual increment|social security|pensioners?|kerala pension|pension payments?|wants to retire|korean?|jitters|morning brief|
+    paise|rupee|highlights|price in|8th pay|fitment|annual increment|social security|pensioners?|kerala pension|pension payments?|wants to retire|cash schemes?|korean?|jitters|morning brief|
     (?:shares?|stock) (?:jumps?|falls?|slides?|slips?|tumbles?|plunges?|recovers?|surges?|skyrockets?|crashes?|rebounds?)|bank stock|bribery|crude|oil prices?|natural gas|mcx|alumini?um|copper""")
 RULE = (r"""
     rules?|norms?|regulations?|regulatory|guidelines|circular|(?<!pre-)tax(?:es|ed|ation|able)?|tds|ltcg|stcg|stt|itr|pan|deadlines?|last date|mandatory|kyc|
-    nomin(?:ee|ees|ation)|budget|bans?|banned|notif(?:y|ies|ied)|from (?:january|april) 1|compliance|frauds?|scams?|ponzi|cautions?|warns?""")
+    nomin(?:ee|ees|ation)|budget|bans?|banned|notif(?:y|ies|ied)|from (?:january|april) 1|compliance|frauds?|scams?|ponzi|cautions|warns?""")
 LEARN = (r"""
     how|what|why|which|when|where|who|should|can|vs|versus|explained|things|guide|steps?|need to know|you|your|mistakes?|calculat\w+|compared?|comparison|eligibility|key changes|outlook""")
 
