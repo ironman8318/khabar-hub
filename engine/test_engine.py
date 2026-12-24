@@ -106,6 +106,11 @@ class Sorting(unittest.TestCase):
         self.check("scams", "skip", ["RBI launches new app for retail investors"])
 
     def test_exams(self):
+        self.check("scams", "noise", ["CBI registers Rs 100-crore loan fraud case against UAE-based Shrenuj Dubai Multi Commodities Centre and its Mumbai directors", "Rs 5.50 Crore Gold Loan Fraud Unearthed Across Four Canara Bank Branches in Lucknow",
+            "11 Containers Declared to Carry 270 Tonnes of Goods Found with Just 26 Kg of Noodles, ₹2.78 Crore IGST Refund Fraud Unearthed at Mundra Port", "UP STF busts bluetooth-powered TGT exam cheating racket, arrests four in three districts", "PerfectVIPs CEO Pleads Guilty to Rs 48.98 Crore H-1B Visa Fraud Involving 85 Fake Applications and COVID Relief Loan Scam"])
+        self.check("scams", ("chat", "warn"), ["Loan app fraud: Over 1.8 lakh complaints since 2023, Centre tells Rajya Sabha"])
+        self.check("scams", ("calls", "case"), ["Digital arrest scam: Elderly Coimbatore man loses Rs 1.37 crore", "Retired RBI Employee Loses Rs 10 Lakh in Hyderabad Digital Arrest Scam"])  # nobody was caught
+        self.check("scams", ("calls", "caught"), ["Fake matrimonial call centre busted in Indore; Rs 40 lakh transactions traced"])
         self.check("exams", ("upsc", "apply"), ["UPSC CDS, NDA I Exam 2027: Last date to apply today at upsc.gov.in, exam to be held in April"])
         self.check("exams", ("ssc", "card"), ["SSC JE city intimation slip 2026 OUT: How to check exam city and download details"])
         self.check("exams", ("rail", "result"), ["RRB JE Result 2026 for CBT 1 declared, direct link to check here"])
