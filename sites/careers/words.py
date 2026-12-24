@@ -4,7 +4,7 @@ import re
 SECTIONS = [
     ("layoffs", r"lay(?:s|ing)?[ -]?offs?|laid[ -]off|job (?:cuts?|losses)|workforce reductions?|retrench\w*|downsiz\w+|pink slips?|(?:buyout|voluntary exit|voluntary separation) (?:offer|scheme)\w*|voluntary exits?|cutting jobs|(?:cuts?|cutting|slash(?:es|ing)?|axes|sheds?) (?:[\w,.]+ ){0,3}?(?:jobs|staff|roles|workers|employees|workforce)|cuts staff|displaced|hiring freezes?|(?:freez\w+|froze|pauses?) (?:\w+ )?hiring"),
     ("visa", r"h-?1b|h-1b1|work (?:visas?|permits?)|(?:us|uk|canada|german|skilled) (?:\w+ )?visas?|green cards?|visa (?:uncertainty|rules?|holders?|fee)|return home|back home|overseas jobs?|skilled migra\w+|stem opt"),
-    ("law", r"labour (?:codes?|laws?|ministry|court)|posh act|provident fund|epfo?|unpaid (?:pf|salar\w+|dues)|notice period|non-compete|moonlight\w*|gig workers?|platform workers?|working hours|maternity leave|paternity leave|period leave|gratuity|wrongful(?:ly)? terminat\w+|minimum wages?|labou?r board|(?:trade|anti)[ -]unions?|employees['’]? unions?|contract workers?|full and final|nasscom.*law|sacked|unpaid leave"),
+    ("law", r"labour (?:codes?|laws?|ministry|court)|posh act|provident fund|epfo?|unpaid (?:pf|salar\w+|dues)|notice period|non-compete|moonlight\w*|gig workers?|platform workers?|working hours|maternity leave|paternity leave|period leave|gratuity|wrongful(?:ly)? terminat\w+|minimum wages?|labou?r board|(?:trade|anti)[ -]unions?|employees['’]? unions?|contract workers?|salary delays?|delayed salar\w+|non-payment of salar\w+|full and final|nasscom.*law|sacked|unpaid leave"),
     ("pay", r"salar(?:y|ies)|pay (?:hikes?|rise|cuts?|commission|gap)|(?:wage|salary) hikes?|appraisals?|increments?|bonus(?:es)?|variable pay|esops?|ctc|packages?|compensation|second paycheck|paychecks?"),
     ("office", r"work[- ]from[- ]home|wfh|rto|return[- ]to[- ]office|back to office|hybrid work\w*|four-day|4-day|five-day|workweek|burnout|workplaces?|work-life|toxic|managers?(?=.*(?:employees?|team|work))|hr (?:head|leaders?|policy)|employee (?:wellbeing|engagement|benefits)|winter break|attrition"),
     ("skills", r"skills?|upskill\w*|reskill\w*|(?=.*\b(?:ai|automation)\b).*\b(?:jobs?|workers?|employees|workforce|talent|roles|careers?|techies)|certificate courses?|ai courses?|productivity"),
@@ -26,9 +26,10 @@ def BIN_IF(title, own):
 
 NOISE = r"""
     live(?: updates?)?|watch|podcast|photos?|share price|shares|nifty|sensex|stocks?|ipo|drhp|raises|series [a-f]|cricket|film|actor|murder\w*|rape\w*|killed|suicide|election|polls|bjp|congress|mla|mlas|
-    admit card|exam\w*|neet|jee|madhyamik|scholarship|sicily|insurance cover|export controls|package for|package deliver\w+|bailout|relief package|board pulls|smuggling|theft|fraud|tourists?|insolvency|held over|antitrust|receivables|lines? of defen[cs]e"""
+    admit card|exam\w*|neet|jee|madhyamik|scholarship|sicily|insurance cover|export controls|package for|package deliver\w+|bailout|relief package|board pulls|smuggling|theft|fraud|tourists?|insolvency|held over|antitrust|receivables|bonus (?:issue|shares?)|seed round|lines? of defen[cs]e"""
 CUTS = r"lay(?:s|ing)?[ -]?offs?|laid[ -]off|job (?:cuts?|losses)|retrench\w*|downsiz\w+|cutting jobs|(?:cuts?|axes|sheds?) (?:[\w,.]+ ){0,3}?(?:jobs|staff|roles|workers|employees|workforce)|displaced|buyouts?|voluntary exits?|sacked|hiring freezes?|(?:freez\w+|froze|pauses?) (?:\w+ )?hiring"
-HIRE = r"hir(?:e|es|ing)|recruit\w*|to add|new jobs|jobs to be created|to create|openings|vacanc\w+|placements?|expansion|may hire|freshers?"
+# Less hiring is not "Hiring".
+HIRE = r"^(?!.*\b(?:declines?|falls?|fell|drops?|slows?|slump\w*|fewer|shift from)\b).*\b(?:hir(?:e|es|ing)|recruit\w*|to add|new jobs|jobs to be created|to create|openings|vacanc\w+|placements?|expansion|may hire|freshers?)\b.*$"
 RULE = r"court|hc|sc|codes?|laws?|rules?|act|govt|government|epfo|ministry|notice|notices|visas?|h-?1b|compliance|tax|dgca|bill"
 LEARN = r"explained|what|how|why|survey|report|study|trends?|should|need to know|guide|outlook"
 KINDS = [("cuts", CUTS), ("hire", HIRE), ("rule", RULE), ("learn", LEARN)]
@@ -44,5 +45,7 @@ PLACES = [
     ("shop", r"retail\w*|e-?commerce|quick commerce|fmcg|unilever|p&g|nestle|gig workers?|delivery"),
     ("media", r"media|broadcast\w*|newspaper|telecom|airtel|jio|vodafone|disney|warner|advertis\w+"),
 ]
+# Two reports with the same label that name the same one of these are usually one event.
+SAME = r"spicejet|air india|indigo|oracle|microsoft|google|amazon|meta|intel|accenture|tcs|infosys|wipro|cognizant"
 KEEP_DAYS = 12
 FADE_HOURS = 36

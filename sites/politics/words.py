@@ -24,7 +24,7 @@ BIN = r"""
     blasts|rips into|trashes|tears into|ridicules?|scoffs?|sneers?|fumes?|spars?|spat|face-?off|counters?|retorts?|fires back|rakes up|nepo|anti-national|tukde|
     praises?|praised|praising|lauds?|lauded|hails?|hailed|gets emotional|heaps|showers|flays|decries|dares|dared|calls (?:him|her|them)|insults?|insulted|abus(?:e|es|ive) (?:remark|word|language)s?|
     maligning|look within|woos|alleg(?:es|ed|ing|edly)|accus(?:es|ed|ing)|vows?|uproar|remarks?|demands? (?:\w+ ){0,4}(?:resignation|apology|dismissal|action)|seeks? (?:\w+ ){0,3}(?:resignation|apology|dismissal)|provocative|anarchy|
-    viral video|reels to"""
+    viral video|reels to|takes? (?:a )?dig|reward for|slapping|stands for|targets (?:""" + dict(SECTIONS)["parties"] + r"""|centre|govt|government|pm|cm|rivals?)"""
 
 
 def BIN_IF(title, own):
@@ -39,7 +39,7 @@ def BIN_IF(title, own):
 NOISE = r"""
     british|us congress|sexual harassment|live(?: updates?| blog)?|photos?|in pics|watch|podcast|quiz|horoscope|cricket|ipl|film|actor|actress|bollywood|murder\w*|killed|kills|dead|dies|death toll|accident|collision|crash(?:es|ed)?|
     rape\w*|assault\w*|stabb\w+|shot|shooting|shooter|gangster|gang|suicide|robb\w+|theft|stolen|drugs?|smuggl\w+|fire (?:breaks|at)|cyclone|rainfall|fog|weather|air quality|aqi|cold wave|
-    share price|stocks?|sensex|nifty|recruitment|admit card|cbse|neet|jee|who is|opinion|registrations open|call for papers|moot court|birthday|coffee-table|temple|farmers? leader|tiger|leopard|elephant|on fire|arson|idol"""
+    share price|stocks?|sensex|nifty|recruitment|admit card|cbse|neet|jee|who is|opinion|registrations open|call for papers|moot court|birthday|coffee-table|temple|farmers? leader|tiger|leopard|elephant|on fire|catch(?:es)? fire|burnt|arson|idol|news ?wrap"""
 PLACES = [
     ("up", r"uttar pradesh|up|lucknow|kanpur|varanasi|noida|ghaziabad|prayagraj|agra|meerut|ayodhya|gorakhpur|mathura"),
     ("mh", r"maharashtra|mumbai|bmc|pune|nagpur|nashik|thane|palghar|marathwada|vidarbha"),
@@ -57,8 +57,8 @@ PLACES = [
 EXPLAIN = r"explained|explainer|what (?:is|are|does|changes)|how|why|what|vs|all you need to know|decoded|analysis"
 # Something settled. A case filed, an arrest, a bill just brought in or a planned protest is not.
 DECIDED = r"""
-    pass(?:es|ed)|approve[sd]|clear(?:s|ed)|notif(?:y|ies|ied)|reject(?:s|ed)|upholds?|upheld|strikes down|quash(?:es|ed)|orders|ordered|directs?|(?:court|hc|sc) rules|rules(?= (?:that|out|against|in favour|\w+ (?:court|hc)|sc|hc))|ruled|stays|allow(?:s|ed)|refus(?:es|ed)|
-    launch(?:es|ed)|signs?|signed|appoint(?:s|ed)|resigns?|resigned|elected|sworn in|wins|won(?!['’]t)|suspend(?:s|ed)(?! (?:leader|m(?:la|p)s?|minister|officer))|disqualif(?:ies|ied)|bans|banned|revok(?:es|ed)|withdraws|withdrawn|scrap(?:s|ped)|gives? nod|gets? nod|
+    pass(?:es|ed)|(?<!not )approve[sd]|clear(?:s|ed)|notif(?:y|ies|ied)|reject(?:s|ed)|upholds?|upheld|strikes down|quash(?:es|ed)|orders|ordered|directs|directed|(?:court|hc|sc) rules|rules(?= (?:that|out|against|in favour|\w+ (?:court|hc)|sc|hc))|ruled|stays|allow(?:s|ed)|refus(?:es|ed)(?! to (?:reply|answer|comment|attend|meet|resign))|
+    launch(?:es|ed)(?!.*\b(?:campaign|song|yatra)\b)|signs?|signed|appoint(?:s|ed)|resigns?|resigned|elected(?! (?:cecs?|members?|representatives?|government|govt|bod(?:y|ies)|m(?:la|p)s?))|sworn in|wins|won(?!['’]t)|suspend(?:s|ed)(?! (?:leader|m(?:la|p)s?|minister|officer))|disqualif(?:ies|ied)|bans|banned|revok(?:es|ed)|withdraws|withdrawn|scrap(?:s|ped)|gives? nod|gets? nod|
     announc(?:es|ed)(?!.*\b(?:protest|march|rally|stir|bandh)\b)|declar(?:es|ed)|transfer(?:s|red)|sanction(?:s|ed)(?! (?:strength|posts))|extend(?:s|ed)|joins|quits|dismiss(?:es|ed)|summons|issues (?:\w+ ){0,2}(?:notices?|orders?|guidelines?|rules|norms|circulars?|advisor(?:y|ies)|directions?|warrants?|notifications?)|convict(?:s|ed)|barred|tweaks|(?<=: )(?:supreme court|sc|\w+ (?:high court|hc))$"""
 # "To" only before something a government, court or party will do. "Visit to Asansol", "more time to submit" and a plea that "seeks" something are not coming up.
 COMING = r"""

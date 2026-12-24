@@ -92,25 +92,28 @@ class Sorting(unittest.TestCase):
         for t in ["Union minister Mansukh Mandaviya to move National Anti-Doping (Amendment) Bill in Rajya Sabha today", "State cabinet to meet at Vaishali Buddhist complex on Dec 30", "Cong to unveil 5 guarantees for UP before manifesto"]:
             self.assertEqual(W["politics"].judge(t)[1], "coming", t)
         self.check("politics", ("govt", "decided"), ["Bengal mine tragedy: NHRC issues notices to coal ministry, state govt, ECL CMD, DG mines safety"])
+        for t in ["BJP launches campaign song for Uttar Pradesh Assembly elections", "Anant refuses to reply to Speaker’s second notice", "Ladakh-Centre talks unlikely till reconstitution of MHA’s committee, with elected CECs as members"]:
+            self.assertEqual(W["politics"].judge(t)[1], "news", t)
+        self.check("politics", "bin", ["MNS announces Rs 1 lakh reward for slapping BJP MLA Amit Satam", "ED now stands for ‘Election Declared’: Punjab CM Bhagwant Mann targets BJP after raids at in-laws’ premises"])
 
     def test_politics_treats_every_party_the_same(self):
         parties = ["BJP", "Congress", "AAP", "TMC", "DMK", "AIADMK", "TDP", "YSRCP", "BRS", "RJD", "Samajwadi Party", "BSP", "Shiv Sena", "NCP", "CPI(M)", "TVK"]
         for text in ["{} slams rival over price rise", "{} hails its leader for new scheme", "{} joins alliance ahead of vote", "{} names new state president", "{} accuses rival of vote fraud", "{} government approves new housing scheme",
-                     "{} announces protest march", "{} MLA arrested in land case", "{} MP files defamation case", "{} to unveil manifesto on Friday", "{} workers march after leader's visit to Delhi", 'Exclusive | "Will win every seat": {} chief sets target']:
+                     "{} announces protest march", "{} MLA arrested in land case", "{} MP files defamation case", "{} to unveil manifesto on Friday", "{} workers march after leader's visit to Delhi", "{} launches campaign song", "Chief minister targets {} after raids", "{} announces reward for slapping rival", 'Exclusive | "Will win every seat": {} chief sets target']:
             self.assertEqual(len({W["politics"].judge(text.format(p)) for p in parties}), 1, text)
 
     def test_scams(self):
         self.check("scams", "calls", ["Fake matrimonial call centre busted in Indore; Rs 40 lakh transactions traced", "Retired teacher loses ₹18 lakh in digital arrest scam"])
         self.check("scams", "upi", ["Five held for duping people using Aadhaar-linked mule account network"])
         self.check("scams", "noise", ["CBI Court Jails Two Postal Officials in ₹2.79 Crore Government Funds Fraud", "Tender scam: HC rejects bail plea of Rishu Shree"])
-        self.check("scams", "skip", ["RBI launches new app for retail investors"])
-
-    def test_exams(self):
         self.check("scams", "noise", ["CBI registers Rs 100-crore loan fraud case against UAE-based Shrenuj Dubai Multi Commodities Centre and its Mumbai directors", "Rs 5.50 Crore Gold Loan Fraud Unearthed Across Four Canara Bank Branches in Lucknow",
             "11 Containers Declared to Carry 270 Tonnes of Goods Found with Just 26 Kg of Noodles, ₹2.78 Crore IGST Refund Fraud Unearthed at Mundra Port", "UP STF busts bluetooth-powered TGT exam cheating racket, arrests four in three districts", "PerfectVIPs CEO Pleads Guilty to Rs 48.98 Crore H-1B Visa Fraud Involving 85 Fake Applications and COVID Relief Loan Scam"])
         self.check("scams", ("chat", "warn"), ["Loan app fraud: Over 1.8 lakh complaints since 2023, Centre tells Rajya Sabha"])
         self.check("scams", ("calls", "case"), ["Digital arrest scam: Elderly Coimbatore man loses Rs 1.37 crore", "Retired RBI Employee Loses Rs 10 Lakh in Hyderabad Digital Arrest Scam"])  # nobody was caught
         self.check("scams", ("calls", "caught"), ["Fake matrimonial call centre busted in Indore; Rs 40 lakh transactions traced"])
+        self.check("scams", "skip", ["RBI launches new app for retail investors"])
+
+    def test_exams(self):
         self.check("exams", ("upsc", "apply"), ["UPSC CDS, NDA I Exam 2027: Last date to apply today at upsc.gov.in, exam to be held in April"])
         self.check("exams", ("ssc", "card"), ["SSC JE city intimation slip 2026 OUT: How to check exam city and download details"])
         self.check("exams", ("rail", "result"), ["RRB JE Result 2026 for CBT 1 declared, direct link to check here"])
@@ -118,6 +121,8 @@ class Sorting(unittest.TestCase):
         self.check("exams", "noise", ["Recruitment gaps, pressure to meet targets, speeding expose gaps in DTC bus safety mechanism"])
         self.check("exams", "noise", ["JNU teachers' body seeks freeze on fresh recruitment, alleges norm violations by outgoing VC", "Exam Body Applauds Chandigarh Police For Helping Student Make It To UGC NET Exam On Time"])
         self.check("exams", "skip", ["Karnataka to shift government school built on Shikaripalya lake bed"])
+        for t in ["Surat court acquits 11 in 2002 post-Godhra riots case citing lack of evidence", "UP teacher recruitment exam under scanner as STF busts cheating racket; four held"]:
+            self.assertNotIn(W["exams"].judge(t)[0], W["exams"].IDS, t)
         self.check("exams", "bin", ["Meet Vraj Shroff, who worked at Google and Facebook, joined Harvard and chose entrepreneurship"])
         for t in ["NDA faces tough seat-sharing negotiations in Uttar Pradesh as partners eye substantial share", "IIT Madras Researchers Develop Desalination System To Produce High-Purity Freshwater"]:
             self.assertNotIn(W["exams"].judge(t)[0], W["exams"].IDS, t)
@@ -157,6 +162,9 @@ class Sorting(unittest.TestCase):
         self.check("careers", ("hiring", "news"), ["Brutal job market hits Black women hardest, with long-term unemployment soaring"])
         self.check("careers", "noise", ["MSME trade receivables securitised for first time in India; Aditya Birla Capital buys certificates", "GCCs: The evolving role of the second line of defence in governance, risk and compliance"])
         self.check("careers", "bin", ["India’s Gen Z hustle for a second paycheck in booming economy"])
+        self.check("careers", ("hiring", "news"), ["Young hires decline as IT workforce gets older", "Fewer offers, lower pay, longer bonds: Tech campus hiring falls up to 50% at Indian colleges amid AI shift"])
+        self.check("careers", "law", ["SpiceJet employees stage protest in Gurugram over non-payment of salaries for six months", "SpiceJet employees protest at Gurugram headquarters over salary delays, demand pending dues"])
+        self.check("careers", "noise", ["Shukra Medtech recommends 1:1 bonus issue"])
         self.assertEqual(W["careers"].place("TCS to hire 80% of workforce with digital, AI skills"), "it")
 
 
@@ -242,6 +250,13 @@ class Collect(unittest.TestCase):
         self.assertEqual(joined("CLAT 2027 counselling process on hold amid row over final answer key and results", "Delhi HC issues notice on plea seeking fresh CLAT-UG answer key, revised results"), 2)
         self.assertEqual(joined("CUET PG 2027 registration open: Check application deadline and fees", "CUET UG 2027 registration open: Check application deadline and fees"), 2)
         self.assertEqual(joined("GATE 2027 admit card released, direct link to check here", "JEE Main 2027 admit card released, direct link to check here"), 2)
+
+    def test_reports_about_one_employer_join(self):
+        def joined(*titles):
+            made = [c.make(t, f"https://{n}.test/", f"s{n}", NOW + n, "", *W["careers"].judge(t), None) for n, t in enumerate(titles)]
+            return len(c.group(made, W["careers"].SAME))
+        self.assertEqual(joined("SpiceJet employees protest at Gurugram headquarters over salary delays, demand pending dues", "SpiceJet employees stage protest in Gurugram over non-payment of salaries for six months"), 1)
+        self.assertEqual(joined("Accenture deploys 22 AI agents, reports 50-60% productivity gains in software development", "Infosys deploys AI agents, reports productivity gains in software development"), 2)
 
     def test_one_player_does_not_fill_a_section(self):
         titles = ["Smriti Mandhana is back as No.1 in ODI rankings", "Mandhana hits a century as India sweep South Africa", "Smriti Mandhana sets world record for most hundreds", "New Zealand women win ODI series over Bangladesh", "Shafali named captain of Delhi Capitals for WPL"]

@@ -11,7 +11,7 @@ SECTIONS = [
     ("eng", r"jee|jee (?:main|advanced)|gate \d*|bitsat|viteee|iits?|nits?|josaa|engineering|mht[- ]?cet|kcet|wbjee|comedk|eamcet|eapcet|polytechnic"),
     ("college", r"cuet\w*|cat \d*|xat|c?mat|snap|clat|ailet|nta|ca (?:final|inter|foundation|may|january|exam)|icai|cs (?:executive|professional)|icsi|cma|ugc|universit(?:y|ies)|admissions?|iims?|mba|phd|colleges?|du|jnu|ignou|law entrance|nift|nid"),
     ("board", r"cbse|cisce|icse|isc|nios|board exams?|class (?:10|12|x|xii|9|11)|(?:10th|12th)|bseb|upmsp|up board|bihar board|matric\w*|hsc|sslc|datesheet|half-yearly|school exams?"),
-    ("jobs", r"recruitment|vacanc(?:y|ies)|\d[\d,]* posts?|apprentic\w*|sarkari|govt jobs?|\w*psc|patwari|psu|isro|barc|ongc|ntpc|nlc|bhel|hal|esic|epfo|fci|high court (?:assistant|clerk)|group [abcd]|je|assistant (?:engineer|professor)"),
+    ("jobs", r"recruitment|vacanc(?:y|ies)|\d[\d,]* posts?(?!-)|apprentic\w*|sarkari|govt jobs?|\w*psc|patwari|psu|isro|barc|ongc|ntpc|nlc|bhel|hal|esic|epfo|fci|high court (?:assistant|clerk)|group [abcd]|je|assistant (?:engineer|professor)"),
 ]
 # Success stories and puzzles. These are counted and thrown away.
 BIN = r"""
@@ -19,7 +19,7 @@ BIN = r"""
     highest package|lands ₹|crore job offer|daughter of|son of|celebrity|alma mater"""
 NOISE = r"""
     live(?: updates?)?|photos?|suicide|dies|dead|death|killed|murder|assault\w*|rape\w*|beat\w*|sexual|harass\w*|protests?|marks? anniversary|school assembly|news headlines|holidays?|school closed|schools? (?:closed|shut|timings?)|winter (?:break|vacation)|
-    us|uk|canada|australia\w*|harvard|stanford|oxford|mit|h-1b|trump|visa|abroad|homeschool\w*|podcast|essay|speech|deportation|green card|alum\w*|bjp|congress|ministers?|cm|pm|scams?|sit|arrest\w*|caught|impersonat\w*|polls?|elections?|mourn|crash|slaps|mega-ptm|seat[- ]sharing|aspirants in|anxiety|divided|refunded|leak|campus (?:hiring|recruitment|placements?)|recruitment (?:gaps|row)|bus|applauds|alleges"""
+    us|uk|canada|australia\w*|harvard|stanford|oxford|mit|h-1b|trump|visa|abroad|homeschool\w*|podcast|essay|speech|deportation|green card|alum\w*|bjp|congress|ministers?|cm|pm|scams?|sit|arrest\w*|caught|impersonat\w*|polls?|elections?|mourn|crash|slaps|mega-ptm|seat[- ]sharing|aspirants in|anxiety|divided|refunded|leak|campus (?:hiring|recruitment|placements?)|recruitment (?:gaps|row)|bus|applauds|alleges|cheating|acquits"""
 CARD = r"admit cards?|hall tickets?|city (?:intimation )?slips?|call letters?|exam city|e-admit"
 RESULT = r"results?|answer keys?|cut-?offs?|merit list|score ?cards?|scores|selection list|final list|response sheets?|toppers list|percentile|seat allotment|allotment"
 APPLY = r"registrations?|regist\w+|apply|application\w*|last date|deadline|correction window|notification|recruitment|vacanc\w+|posts?|begins?|counselling|admissions? (?:open|begin)"
