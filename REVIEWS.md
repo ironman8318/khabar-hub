@@ -27,6 +27,7 @@ To undo a change, ask Claude to revert that night's commit. To steer the reviews
 
 Ideas that need a yes: a new web address, anything that costs money, ads, logins, or collecting reader details.
 
+- Money rules draft of 24 December 2026 (pull request 1): the UPI merchant fee is on hold. Until it is merged, the live page still says "Announced, but no start date yet".
 
 ## Ideas for later
 
@@ -34,10 +35,11 @@ Good points that were not done yet, best first.
 
 - One "My feed" page that mixes a reader's choices from all the sites. Suggested 22 December 2026.
 - Join the same event across two sections, such as the RBI bond rules in both Bonds and Stocks on Investment Khabar.
-- Career Khabar: thin sections on some days (one story in Pay, two in Office). Look for a better source. The SpiceJet pay protest also sits in both Pay and Your rights at work.
+- Market Khabar, Rules and holidays: one event can take four cards, such as SEBI and Sundaram-Clayton or SEBI's trading curbs for company staff on 24 December 2026.
+- Career Khabar: thin sections on some days (two stories each in Pay and Office). Look for a better source.
 - Cricket Khabar: the same news from two papers in different words still makes two cards, such as Ben Stokes and Nicholas Pooran as IPL captains.
 - ThePrint's feeds (two on Political, one on Health) and Bar and Bench come back empty in some updates since 22 December 2026, then work again. Remove or replace one only if it stays empty for several days.
-- Scam Khabar: some stories are not about tricks on ordinary people, such as a tax refund fraud at a port or an exam cheating gang.
+- Scam Khabar: "Stay safe" is sometimes on a story with no advice in it, such as a film star's court case about deepfakes.
 
 ## Said no
 
@@ -49,6 +51,12 @@ Points that were considered and turned down, with the reason.
 ## Log
 
 Newest first: date, what changed, why, and the commit.
+
+**25 December 2026.** Pictures: front page, Investment, Market, Career and Scam. Used Market Khabar as a reader, with choices saved earlier. Read the headlines of all eight news sites; only ThePrint (one feed on Political, one on Health) was empty.
+- Market and Investment Khabar promise no tips, but brokers' favourites and index targets still got in, such as "ICICI Securities favours HAL, BEL" and "Nifty 50 target 2027". They now go in the bin. FDs and savings on Investment Khabar opened with three stories that were not about FDs (income tax dates, a tax case and US rates). Those are left out, so some sections are shorter. Commit "Keep brokers' favourites".
+- Scam Khabar: bank and company loan frauds, a port tax fraud, a visa fraud and an exam cheating gang are left out, because readers can't protect themselves from those. "Digital arrest scam: man loses Rs 1.37 crore" no longer says "Caught", which came from the word "arrest". Commit "Keep company loan frauds".
+- Political Khabar no longer says "Decided" for a party's campaign song or for a refusal to reply. A cash reward for slapping an MLA and a leader's attack line go in the bin, by the same rule for every party. Career Khabar no longer says "Hiring" when hiring falls, and four reports of the SpiceJet pay protest are one card. Exam Khabar leaves out a court case about riots. Commit "Fix wrong labels and repeats".
+- Not done: "My feed" stays first on the list, because broken promises about tips mattered more tonight.
 
 **24 December 2026.** Pictures: front page, Political, Cricket, Health and one Exam section. Used Cricket Khabar as a reader, with choices saved earlier. Read the headlines of all eight news sites; only ThePrint and Bar and Bench were empty.
 - Political Khabar gives "Coming up" and "Decided" only to news that is that. "BJP workers sprinkle Gangaajal on road after Rahul Gandhi's visit to Asansol" said "Coming up", and "UDF's decisive win" said "Decided". The rule is the same for every party. A party leader's claim at the end of a headline now goes in the bin. On Health Khabar, a figure given by the Centre is no longer called "Rules and services", a court's questions are no longer called "Research", and a "fertilizer jihad" claim is left out. Commit "Give Coming up, Decided".
