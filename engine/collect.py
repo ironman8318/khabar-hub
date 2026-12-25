@@ -134,9 +134,12 @@ def same_event(a, b, names=None):
 
 
 def group(articles, names=None):
-    """Joins reports of one event from different publishers. The earliest leads."""
+    """Joins reports of one event from different publishers. The earliest leads. A publisher's own near copy within 12 hours is left out."""
     stories = []
     for a in sorted(articles, key=lambda a: (a["time"], a["url"])):
+        repeats = lambda s: a["source"] in {s["source"], *(x["source"] for x in s["also"])} and 0 <= a["time"] - s["time"] < 12 * 3600 and same_event({**s, "source": ""}, a, names) >= 0.9
+        if any(repeats(s) for s in stories):
+            continue
         free = [s for s in stories if a["source"] not in {s["source"], *(x["source"] for x in s["also"])}]
         home = max(free, key=lambda s: same_event(s, a, names), default=None)
         if home and same_event(home, a, names):

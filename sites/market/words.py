@@ -28,9 +28,9 @@ BIN = runpy.run_path(str(Path(__file__).parent.parent / "invest" / "words.py"))[
 NOISE = r"""
     live(?: updates?)?|highlights|early trade|opening bell|closing bell|ahead of market|photos?|podcast|watch|quiz|today['’]?s gold rate|gold rate|prices? today|check (?:rates?|prices?) in|
     vwap|share price history|earnings schedule|results date|schedule, share price|allotment today|subscription status|day [123]|sme ipo|mutual funds?|sips?|bitcoin|crypto\w*|cricket|film|box office|recipe|horoscope|
-    \d+:\d+ \||recharge|(?:prepaid|postpaid|data) plans?|smart talk|candlestick|doji|technicals?|opinion|editorial|\d+-year-old|meet|(?:his|her|their) story|top stories|shares (?:pictures|photos|videos?)|web traffic|internet (?:sends|reacts)|exchange bonus|bank discount|biryanis?|mba"""
-UPS = r"ris(?:e|es|ing)|rose|jumps?|surges?|soars?|gains?|gained|climbs?|rally|rallies|rebounds?|recovers?|zooms?|advances?|up(?! to)|higher|record high|snaps? (?:\d+-day )?(?:slide|losing)|tops|strengthens?|shoots? up|spurts?|widens? lead"
-DOWNS = r"pares?|falls?|fell|drops?|slips?|slides?|sinks?|tanks?|plunges?|crash(?:es|ed)?|tumbles?|slumps?|sheds?|loses?|lower|down|declines?|weakens?|dips?|cracks?|nosedives?|low|sell-?off|drags?|losing"
+    \d+:\d+ \||recharge|(?:prepaid|postpaid|data) plans?|smart talk|candlestick|doji|technicals?|opinion|editorial|\d+-year-old|meet|(?:his|her|their) story|top stories|shares (?:pictures|photos|videos?|\d+ (?:prompts|tips|tricks))|recruitment|web traffic|internet (?:sends|reacts)|exchange bonus|bank discount|biryanis?|mba"""
+UPS = r"ris(?:e|es|ing)|rose|jumps?|surges?|soars?|gains?|gained|climbs?|rally|rallies|rebounds?|recovers?|zooms?|advances?|up(?! to)|higher|record high|snaps? (?:[\w-]+ ){0,2}(?:slide|losing|fall|decline|loss)|tops|strengthens?|shoots? up|spurts?|widens? lead"
+DOWNS = r"pares?|snaps? (?:[\w-]+ ){0,2}(?:winning|gaining|rally|gains)|falls?|fell|drops?|slips?|slides?|sinks?|tanks?|plunges?|crash(?:es|ed)?|tumbles?|slumps?|sheds?|loses?|lower|down|declines?|weakens?|dips?|cracks?|nosedives?|low|sell-?off|drags?|losing"
 
 
 def first(words, others):

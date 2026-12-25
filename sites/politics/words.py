@@ -29,11 +29,11 @@ BIN = r"""
 
 def BIN_IF(title, own):
     """What someone merely said. Courts are exempt: what a judge says is the news."""
-    if own == "courts":
-        return False
+    if own == "courts":  # but "'No one can take away your rights': Some Leader to voters after HC order" is not a judge
+        return bool(re.match(r"['‘\"“].*?['’\"”]: (?!.{0,30}\b(?:court|hc|sc|cji|judges?|justice|bench|tribunal)\b)", title, re.I))
     said = re.search(r"\b(?:says?|said|claims?|claimed|asserts?|urges?|calls? for|calls? it|tells?|recalls?|believes?|feels|speaks)\b", title, re.I)
     # "Alliance remains strong: Some Leader", or a headline that opens with a quotation.
-    return bool(said or re.search(r": (?:[A-Z][\w.'’]*\s?){1,4}$", title) and not re.search(r": .*(?:Court|Government|Govt|Centre|Ministry|Commission|Reports?|Explained|Experts|Data|Survey)$", title) or re.search(r": (?:\S+ ){1,3}leader$", title, re.I) or re.match(r"(?:exclusive\W+)?['‘\"“]", title, re.I))
+    return bool(said or re.search(r": (?:[A-Z][\w.'’()]*\s?|\(\w+\)\s?){1,5}$", title) and not re.search(r": .*(?:Court|Government|Govt|Centre|Ministry|Commission|Reports?|Explained|Experts|Data|Survey)$", title) or re.search(r": (?:(?!(?:in|of|for|from) )\S+ ){0,3}(?:leader|(?:ex-|former )?(?:mla|mp|mlc)|spokesperson)$", title, re.I) or re.match(r"(?:exclusive\W+)?['‘\"“]", title, re.I))
 
 
 NOISE = r"""
@@ -58,8 +58,8 @@ EXPLAIN = r"explained|explainer|what (?:is|are|does|changes)|how|why|what|vs|all
 # Something settled. A case filed, an arrest, a bill just brought in or a planned protest is not.
 DECIDED = r"""
     pass(?:es|ed)|(?<!not )approve[sd]|clear(?:s|ed)|notif(?:y|ies|ied)|reject(?:s|ed)|upholds?|upheld|strikes down|quash(?:es|ed)|orders|ordered|directs|directed|(?:court|hc|sc) rules|rules(?= (?:that|out|against|in favour|\w+ (?:court|hc)|sc|hc))|ruled|stays|allow(?:s|ed)|refus(?:es|ed)(?! to (?:reply|answer|comment|attend|meet|resign))|
-    launch(?:es|ed)(?!.*\b(?:campaign|song|yatra)\b)|signs?|signed|appoint(?:s|ed)|resigns?|resigned|elected(?! (?:cecs?|members?|representatives?|government|govt|bod(?:y|ies)|m(?:la|p)s?))|sworn in|wins|won(?!['’]t)|suspend(?:s|ed)(?! (?:leader|m(?:la|p)s?|minister|officer))|disqualif(?:ies|ied)|bans|banned|revok(?:es|ed)|withdraws|withdrawn|scrap(?:s|ped)|gives? nod|gets? nod|
-    announc(?:es|ed)(?!.*\b(?:protest|march|rally|stir|bandh)\b)|declar(?:es|ed)|transfer(?:s|red)|sanction(?:s|ed)(?! (?:strength|posts))|extend(?:s|ed)|joins|quits|dismiss(?:es|ed)|summons|issues (?:\w+ ){0,2}(?:notices?|orders?|guidelines?|rules|norms|circulars?|advisor(?:y|ies)|directions?|warrants?|notifications?)|convict(?:s|ed)|barred|tweaks|(?<=: )(?:supreme court|sc|\w+ (?:high court|hc))$"""
+    launch(?:es|ed)(?!.*\b(?:campaign|song|yatras?)\b)|(?<!to )signs?|signed|appoint(?:s|ed)|resigns?|resigned|elected(?! (?:cecs?|members?|representatives?|government|govt|bod(?:y|ies)|m(?:la|p)s?))|sworn in|wins|won(?!['’]t)|suspend(?:s|ed)(?! (?:leader|m(?:la|p)s?|minister|officer))|disqualif(?:ies|ied)|bans|banned|revok(?:es|ed)|withdraws|withdrawn|scrap(?:s|ped)|gives? nod|gets? nod|
+    (?:releas|nam)(?:es|ed)(?=.*\bcandidates\b)|announc(?:es|ed)(?!.*\b(?:protest|march|rally|stir|bandh)\b)|declar(?:es|ed)|transfer(?:s|red)|sanction(?:s|ed)(?! (?:strength|posts))|extend(?:s|ed)|joins|quits|dismiss(?:es|ed)|summons|issues (?:\w+ ){0,2}(?:notices?|orders?|guidelines?|rules|norms|circulars?|advisor(?:y|ies)|directions?|warrants?|notifications?)|convict(?:s|ed)|barred|tweaks|(?<=: )(?:supreme court|sc|\w+ (?:high court|hc))$"""
 # "To" only before something a government, court or party will do. "Visit to Asansol", "more time to submit" and a plea that "seeks" something are not coming up.
 COMING = r"""
     (?<!unlikely )to (?:be|meet|move|hold|launch|unveil|stage|probe|lead|consult|introduce|table|visit|hear|shift|challenge|share|open|begin|start|roll out|test|come up|contest|field|release|announce|implement|build|vote|resume)|

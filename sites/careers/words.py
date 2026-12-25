@@ -14,7 +14,7 @@ SECTIONS = [
 BIN_ANY = False  # only career talk is counted
 BIN = r"""
     viral|linkedin post|reddit\w*|netizens|internet reacts|social media (?:post|reacts)|hustle|\d\d-hour|memes?|techie (?:shares|reveals|quits|says)|ceo['’]?s? (?:advice|message|tips?|mantra|post)|founder['’]?s? (?:advice|post|tips?)|
-    success story|inspiring|quits? (?:\w+ ){0,3}job|from (?:\w+ ){1,4}to (?:\w+ ){0,3}(?:ceo|google|microsoft|millionaire)|who is|meet|crorepati|net worth|books|side hustle|best husband|private chef|powerlift\w*|bosses?|horoscope"""
+    success story|inspiring|turned (?:\S+ ){1,5}into|quits? (?:\w+ ){0,3}job|from (?:\w+ ){1,4}to (?:\w+ ){0,3}(?:ceo|google|microsoft|millionaire)|who is|meet|crorepati|net worth|books|side hustle|best husband|private chef|powerlift\w*|bosses?|horoscope"""
 
 
 def BIN_IF(title, own):
@@ -26,7 +26,7 @@ def BIN_IF(title, own):
 
 NOISE = r"""
     live(?: updates?)?|watch|podcast|photos?|share price|shares|nifty|sensex|stocks?|ipo|drhp|raises|series [a-f]|cricket|film|actor|murder\w*|rape\w*|killed|suicide|election|polls|bjp|congress|mla|mlas|
-    admit card|exam\w*|neet|jee|madhyamik|scholarship|sicily|insurance cover|export controls|package for|package deliver\w+|bailout|relief package|board pulls|smuggling|theft|fraud|tourists?|insolvency|held over|antitrust|receivables|bonus (?:issue|shares?)|seed round|lines? of defen[cs]e"""
+    admit card|exam\w*|neet|jee|madhyamik|scholarship|sicily|insurance cover|export controls|package for|package deliver\w+|bailout|(?:relief|support) package|board pulls|smuggling|theft|fraud|tourists?|insolvency|held over|antitrust|receivables|bonus (?:issue|shares?)|seed round|lines? of defen[cs]e"""
 CUTS = r"lay(?:s|ing)?[ -]?offs?|laid[ -]off|job (?:cuts?|losses)|retrench\w*|downsiz\w+|cutting jobs|(?:cuts?|axes|sheds?) (?:[\w,.]+ ){0,3}?(?:jobs|staff|roles|workers|employees|workforce)|displaced|buyouts?|voluntary exits?|sacked|hiring freezes?|(?:freez\w+|froze|pauses?) (?:\w+ )?hiring"
 # Less hiring is not "Hiring".
 HIRE = r"^(?!.*\b(?:declines?|falls?|fell|drops?|slows?|slump\w*|fewer|shift from)\b).*\b(?:hir(?:e|es|ing)|recruit\w*|to add|new jobs|jobs to be created|to create|openings|vacanc\w+|placements?|expansion|may hire|freshers?)\b.*$"

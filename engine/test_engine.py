@@ -37,6 +37,8 @@ class Sorting(unittest.TestCase):
         self.check("invest", ("fd", "move"), ["PNB revises FD rates: New 680-day fixed deposit offers 7% interest, up to 7.5% for senior citizens"])
         self.check("invest", ("bonds", "move"), ["India bonds boxed in; oil spike adds to caution"])
 
+        self.check("invest", "noise", ["The Latest Fixed Deposit Interest Rates: Oct 30, 2026"])  # published on 25 December
+
     def test_market(self):
         self.check("market", "bin", ["PSU stock under ₹100 jumps 13%: SJVN share price surges on heavy volumes; Navratna stock falls 23% in 2026 | Buy?",
             "Small-cap stock jumps 15%; do you own this auto stock which was once owned by ace investor Dolly Khanna?", "Religare picks HAL among 10 names for its 2027 portfolio. Do you own any?"])
@@ -59,6 +61,10 @@ class Sorting(unittest.TestCase):
             "Telecom tariffs may rise 10% in 6 months; Axis Capital positive on Jio Platforms, Bharti Airtel"])
         self.check("market", ("moves", "news"), ["ONGC targets FY28 commercial gas production from Kankpul-1 discovery in Bengal", "BEL bags ₹440-crore Navy order for two indigenous electronic warfare systems"])
         self.check("market", "noise", ["AI Agents Find Love? OpenAI Shares Pictures Of Virtual Wedding Organised By 17 Bots", "iPhone 17 Pro At Rs 49,990? Check Reliance Digital Christmas Offer, Bank Discount And Exchange Bonus"])
+
+        self.check("market", ("today", "up"), ["Markets snap second-day slide amid sharp fall in crude oil prices; Sensex up 134 points"])
+        self.check("market", ("today", "down"), ["Nifty snaps three-day winning streak as banks weigh"])
+        self.check("market", "noise", ["Want Better AI Results? Google Shares 70 Prompts Worth Trying", "SEBI recruitment 2027: Regulator invites applications for 184 Officer Grade A posts"])
 
     def test_a_market_headline_can_name_several_companies(self):
         self.assertEqual(W["market"].place("IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026"), "infy wipro")
@@ -96,10 +102,18 @@ class Sorting(unittest.TestCase):
             self.assertEqual(W["politics"].judge(t)[1], "news", t)
         self.check("politics", "bin", ["MNS announces Rs 1 lakh reward for slapping BJP MLA Amit Satam", "ED now stands for ‘Election Declared’: Punjab CM Bhagwant Mann targets BJP after raids at in-laws’ premises"])
 
+        # A first list and a final list get the same label, whichever party releases it.
+        self.check("politics", ("elections", "decided"), ["Congress announces first list of 51 candidates for Punjab Assembly election 2027", "AAP releases final list for Punjab polls, Bhagwant Mann’s OSD among 7 candidates", "2027 Uttar Pradesh Assembly polls: BSP releases second list of 25 candidates"])
+        self.check("politics", "bin", ["YSRCP-backed candidates won many panchayats held by TDP members despite threats: ex-MLA", "'No one can take away your rights': Arvind Kejriwal to Punjab women after HC stays cash scheme",
+            "Maharashtra government must act on Jarange's demands amid rising tensions: NCP(SP) MP", "Maharashtra government must act on Manoj Jarange's demands amid rising tensions: NCP (SP) MP Bajrang Sonwane"])
+        self.check("politics", "courts", ["'Totally misleading, baseless': SC dismisses reports of guru, CM joining CJI Surya Kant on Tirupati visit"])
+        self.assertEqual(W["politics"].judge("BJP launches regional yatras in poll-bound Uttar Pradesh from Ayodhya, Varanasi, Mathura")[1], "news")
+        self.assertNotEqual(W["politics"].judge("Panchayat polls: Congress wins in MP")[0], "bin")
+
     def test_politics_treats_every_party_the_same(self):
         parties = ["BJP", "Congress", "AAP", "TMC", "DMK", "AIADMK", "TDP", "YSRCP", "BRS", "RJD", "Samajwadi Party", "BSP", "Shiv Sena", "NCP", "CPI(M)", "TVK"]
         for text in ["{} slams rival over price rise", "{} hails its leader for new scheme", "{} joins alliance ahead of vote", "{} names new state president", "{} accuses rival of vote fraud", "{} government approves new housing scheme",
-                     "{} announces protest march", "{} MLA arrested in land case", "{} MP files defamation case", "{} to unveil manifesto on Friday", "{} workers march after leader's visit to Delhi", "{} launches campaign song", "Chief minister targets {} after raids", "{} announces reward for slapping rival", 'Exclusive | "Will win every seat": {} chief sets target']:
+                     "{} announces protest march", "{} MLA arrested in land case", "{} MP files defamation case", "{} to unveil manifesto on Friday", "{} workers march after leader's visit to Delhi", "{} launches campaign song", "Chief minister targets {} after raids", "{} announces reward for slapping rival", "{} releases first list of 20 candidates for polls", "{}-backed candidates won despite threats: ex-MLA", 'Exclusive | "Will win every seat": {} chief sets target']:
             self.assertEqual(len({W["politics"].judge(text.format(p)) for p in parties}), 1, text)
 
     def test_scams(self):
@@ -112,6 +126,8 @@ class Sorting(unittest.TestCase):
         self.check("scams", ("calls", "case"), ["Digital arrest scam: Elderly Coimbatore man loses Rs 1.37 crore", "Retired RBI Employee Loses Rs 10 Lakh in Hyderabad Digital Arrest Scam"])  # nobody was caught
         self.check("scams", ("calls", "caught"), ["Fake matrimonial call centre busted in Indore; Rs 40 lakh transactions traced"])
         self.check("scams", "skip", ["RBI launches new app for retail investors"])
+
+        self.check("scams", ("upi", "case"), ["₹2.3 crore siphoned from Karaikal govt agriculture college account after dental college scam"])
 
     def test_exams(self):
         self.check("exams", ("upsc", "apply"), ["UPSC CDS, NDA I Exam 2027: Last date to apply today at upsc.gov.in, exam to be held in April"])
@@ -151,6 +167,10 @@ class Sorting(unittest.TestCase):
         self.check("health", "skip", ["Modi on the banner, Charan Singh in the heart: Noorpur readies for PM’s visit"])
         self.check("health", "skip", ["CPI(M)’s M.A. Baby takes veiled dig at A. Vijayaraghavan"])
 
+        self.check("health", ("care", "news"), ["Dr Phalke’s death exposes alleged procurement nexus in Maharashtra health department"])
+        self.check("health", ("outbreak", "alert"), ["Death of Hyderabad-returned teenager sparks fears of Nipah transmission in A.P."])
+        self.check("health", "noise", ["HC awards ₹50L to kin of private GP who died on Covid duty", "BJP seeks action-taken report on all scams, including oocyte racket", "Seven held over child marriage, sale of newborn"])
+
     def test_careers(self):
         self.check("careers", ("layoffs", "cuts"), ["Canva lays off over 1,200 people amid slowing growth", "Microsoft offers voluntary exits to 60,000 employees: What's in it, who qualifies"])
         self.check("careers", ("visa", "rule"), ["US tax rule hits H-1B families"])
@@ -165,6 +185,8 @@ class Sorting(unittest.TestCase):
         self.check("careers", ("hiring", "news"), ["Young hires decline as IT workforce gets older", "Fewer offers, lower pay, longer bonds: Tech campus hiring falls up to 50% at Indian colleges amid AI shift"])
         self.check("careers", "law", ["SpiceJet employees stage protest in Gurugram over non-payment of salaries for six months", "SpiceJet employees protest at Gurugram headquarters over salary delays, demand pending dues"])
         self.check("careers", "noise", ["Shukra Medtech recommends 1:1 bonus issue"])
+        self.check("careers", "noise", ["Wind turbine makers seek ₹4,700 crore support package in Budget 2027–28"])
+        self.check("careers", "bin", ["He chose Himachal over Germany: How an architect turned a ₹15,000 salary into a ₹3 crore business"])
         self.assertEqual(W["careers"].place("TCS to hire 80% of workforce with digital, AI skills"), "it")
 
 
@@ -250,6 +272,14 @@ class Collect(unittest.TestCase):
         self.assertEqual(joined("CLAT 2027 counselling process on hold amid row over final answer key and results", "Delhi HC issues notice on plea seeking fresh CLAT-UG answer key, revised results"), 2)
         self.assertEqual(joined("CUET PG 2027 registration open: Check application deadline and fees", "CUET UG 2027 registration open: Check application deadline and fees"), 2)
         self.assertEqual(joined("GATE 2027 admit card released, direct link to check here", "JEE Main 2027 admit card released, direct link to check here"), 2)
+
+    def test_a_publisher_does_not_repeat_itself(self):
+        def cards(*reports):
+            return len(c.group([c.make(t, f"https://{n}.test/", s, NOW + hours * 3600, "", *W["market"].judge(t), None) for n, (t, s, hours) in enumerate(reports)]))
+        straive = ("EQT-Backed Straive Files DRHP For Rs 3,000 Crore IPO, Existing Investors To Sell Shares", "a", 0), ("EQT-backed Straive files DRHP with Sebi for Rs 3,000 crore IPO; issue to be entirely OFS", "b", 1)
+        self.assertEqual(cards(*straive, ("EQT-backed Straive files DRHP for Rs 3,000 crore IPO", "b", 3)), 1)
+        self.assertEqual(cards(*straive, ("EQT-backed Straive files DRHP for Rs 3,000 crore IPO", "b", 20)), 2)  # another day may bring something new
+        self.assertEqual(cards(("Rupee falls 4 paise to close at 92.42 against US dollar", "a", 0), ("Rupee falls 21 paise to close at 93.00 against US dollar", "a", 5)), 2)
 
     def test_reports_about_one_employer_join(self):
         def joined(*titles):
