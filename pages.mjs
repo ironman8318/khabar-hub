@@ -144,6 +144,17 @@ function holidays(){
  return {title:'Keep this handy',links:[[H.q,H.u]]};
 }
 
+// ---- What "My feed" needs to know about each site. A site without a key is My money rules, which keeps its answers in its own way.
+function feeds(){
+ const home=text('sites/home/site/index.html');
+ return json('sites.json').filter(s=>s.path&&!s.assets&&!s.private).map(s=>{
+  const [,g,d,icon,name]=home.match(new RegExp(`--g:(#\\w+);--d:(#\\w+)" href="\\./${s.path}/">(<svg.*?</svg>)<h2>(.*?)</h2>`)),f={p:s.path,name,g,d,icon};
+  if(s.path=='money')return f;
+  const C=siteData(s.folder);
+  return {...f,key:C.key,fade:C.fade||36000,kinds:C.kinds,sections:Object.fromEntries(Object.entries(C.sections).map(([k,v])=>[k,v[0]]))};
+ });
+}
+
 // ---- The site pages themselves
 function sites(extra){
  for(const s of json('sites.json').filter(s=>!s.assets)){
@@ -163,7 +174,8 @@ function sites(extra){
    if(more)put('window.SITE={',`window.SITE={more:${JSON.stringify([more.title,more.links]).replace(/</g,'\\u003c')},`);
    put('khabar.css">','khabar.css">\n<link rel="stylesheet" href="../shared/page.css">');
   }
-  writeFileSync(file,h);map.push([path,changed]);
+  if(s.private)put('window.FEEDS=[]',`window.FEEDS=${JSON.stringify(feeds()).replace(/</g,'\\u003c')}`);
+  writeFileSync(file,h);if(!s.private)map.push([path,changed]); // a reader's own page is not for search engines
  }
 }
 

@@ -34,7 +34,7 @@ button{font:700 16px/1.2 Mukta,Arial,sans-serif;min-height:46px;padding:9px 18px
 .own .ch button[aria-pressed=true]{background:var(--ground);color:var(--deep);box-shadow:none}
 .own label{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:16px;font-weight:700}
 .own select{font:700 16px Mukta,Arial,sans-serif;min-height:46px;padding:6px 14px;border-radius:99px;border:0;background:#fff;color:#1b1b1b;max-width:100%}
-.own .sub{margin:14px 0 8px;color:#ffffffd0}
+.own .sub{margin:14px 0 8px;color:#ffffffd0}.own .sub a{color:#fff}
 main{padding-block:22px 48px}
 .lead{display:block;text-decoration:none;color:inherit;border-radius:20px;padding:17px 20px;margin-bottom:22px;background:var(--tint)}
 .lead h3{font-size:clamp(25px,3.4vw,34px);line-height:1.14;margin:5px 0 8px}

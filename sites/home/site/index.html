@@ -18,6 +18,7 @@ h1{font-size:clamp(31px,5.4vw,54px)}.hero p{font-size:20px}
 .tile svg{width:58px;height:58px;padding:8px;border-radius:15px;background:var(--d);margin-bottom:14px}
 .tile p{margin-top:6px;line-height:1.38}
 .go{margin-top:auto;padding-top:16px;font-weight:700;text-decoration:underline}
+.own a{flex:none;display:flex;align-items:center;min-height:46px;padding:9px 18px;border-radius:99px;background:var(--ground);color:var(--deep);font-weight:700;text-decoration:none}
 main p.note{margin-top:22px}
 @media(min-width:961px){.tile.ai{grid-column:1/-1}}
 @media(max-width:960px) and (min-width:721px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -36,6 +37,11 @@ main p.note{margin-top:22px}
 <rect x="124" y="160" width="222" height="62" rx="8" fill="#cf1f3c"/><rect x="140" y="174" width="150" height="13" rx="3" fill="#fff"/><rect x="140" y="196" width="104" height="11" rx="3" fill="#ffc2cc"/></g>
 <path d="M352 226l46 52" stroke="#2a0f2e" stroke-width="20" stroke-linecap="round"/><circle cx="308" cy="180" r="58" fill="#ffffff40" stroke="#2a0f2e" stroke-width="13"/><path d="M272 162a42 42 0 0 1 26-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
 </svg></div></div></div></header>
+<div class="own band" id="mine" hidden><div class="in say"><p>Your choices</p><a href="./my/">Open my feed</a></div></div>
+<script>
+// Shown only to a reader who has chosen something on at least one site.
+try{const has=k=>{const s=JSON.parse(localStorage.getItem(k)||'{}');return k=='mmr2'?s.own:s.own?.length||s.place?.length};document.getElementById('mine').hidden=!['mmr2','ik1','mk1','pk1','sk1','ek1','ck1','hk1','jk1'].some(has)}catch(e){}
+</script>
 <main class="band"><div class="in tiles">
 <a class="tile" style="--g:#ffb61e;--d:#2a0f2e" href="./money/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="20" width="62" height="68" rx="8" fill="#fff"/><path d="M14 28a8 8 0 0 1 8-8h46a8 8 0 0 1 8 8v12H14z" fill="#2a0f2e"/><path d="M30 12v14M60 12v14" stroke="#ffb61e" stroke-width="7" stroke-linecap="round"/><path d="M28 54h34M28 68h20" stroke="#2a0f2e" stroke-width="7" stroke-linecap="round"/><circle cx="76" cy="76" r="19" fill="#ffb61e"/><path d="M69 68h14M69 75h14M70 68c12 0 12 13 0 13l9 8" fill="none" stroke="#2a0f2e" stroke-width="3.6" stroke-linecap="round"/></svg><h2>My money rules</h2><p>Tax, PF, UPI, card and loan changes in India, matched to your job, banks and cards.</p><span class="go">See my deadlines</span></a>
 <a class="tile inv" style="--g:#6fe39a;--d:#0c2b1d" href="./invest/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90V46" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M50 54C22 54 14 36 14 20c24 0 36 12 36 34z" fill="#fff"/><path d="M50 44c0-22 12-32 36-32 0 20-10 34-36 32z" fill="#6fe39a"/><circle cx="50" cy="86" r="11" fill="#ffb61e"/></svg><h2>Investment Khabar</h2><p>News for the funds, FDs, gold and PF you own. Stock tips go in the bin.</p><span class="go">See my news</span></a>

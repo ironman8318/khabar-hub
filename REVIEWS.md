@@ -31,24 +31,29 @@ Ideas that need a yes: a new web address, anything that costs money, ads, logins
 
 Good points that were not done yet, best first.
 
-- One "My feed" page that mixes a reader's choices from all the sites. Suggested 22 December 2026.
 - Join the same event across two sections, such as the RBI bond rules in both Bonds and Stocks on Investment Khabar.
 - Market Khabar, Rules and holidays: one event can take four cards, such as SEBI and Sundaram-Clayton or SEBI's trading curbs for company staff on 24 December 2026.
 - Career Khabar: thin sections on some days (two stories each in Pay and Office). Look for a better source.
 - Cricket Khabar: the same news from two papers in different words still makes two cards, such as Ben Stokes and Nicholas Pooran as IPL captains.
-- ThePrint's feeds (two on Political, one on Health) and Bar and Bench come back empty in some updates since 22 December 2026, then work again. Remove or replace one only if it stays empty for several days.
-- Scam Khabar: "Stay safe" is sometimes on a story with no advice in it, such as a film star's court case about deepfakes.
+- ThePrint's feeds (two on Political, one on Health), Bar and Bench and ETCISO (Scam) come back empty in some updates since 22 December 2026, then work again. Remove or replace one only if it stays empty for several days.
+- Scam Khabar: RBI rule news fills "UPI and bank" on some days, and "Stay safe" is sometimes on a story with no advice in it, such as a film star's court case about deepfakes.
 
 ## Said no
 
 Points that were considered and turned down, with the reason.
 
-- Live headlines on every front page card: ten more headlines is the plain feed the owner does not want, and it would slow the first page. "My feed" is the better answer.
+- Live headlines on every front page card: ten more headlines is the plain feed the owner does not want, and it would slow the first page. "My feed" does this job since 26 December 2026.
+- My feed in the sitemap: it is empty for a search engine, so it is kept out.
 - Joining reports when only a name and a few words match: it hid real news under the wrong story, such as one bank's new deposit under a comparison of all banks. (Exam reports may join on the exam's name and the same label, because two different exams are now always kept apart.)
 
 ## Log
 
 Newest first: date, what changed, why, and the commit.
+
+**26 December 2026.** Pictures: front page, Health and My feed. Used Health, Political, My money rules and My feed as a reader, making choices and coming back a day later. Read the headlines of all eight news sites; only ThePrint (three feeds) and ETCISO on Scam were empty.
+- New page "My feed" (`/my/`): up to 3 stories from each site where the reader has chosen something, what is new since the last visit, and the next money dates. A daily reader had to open up to nine sites to see their own news. The front page shows a link to it only after a choice is made. To undo it, revert the commit "Add My feed".
+- Wrong labels: Health Khabar said "Alert" for a court payout to a doctor's family, and Market Khabar said "Down" on a day the Sensex rose. On Political Khabar, Congress's candidate list said "Decided" but AAP's did not; now every party's list does. Claims by an MLA or MP named at the end of a headline go in the bin. A list of FD rates from 30 October is left out. Commit "Fix wrong labels, claims and repeats".
+- A publisher's own near copy within 12 hours is left out, such as Straive's IPO and the NEET PG percentile. Same commit.
 
 **25 December 2026.** Pictures: front page, Investment, Market, Career and Scam. Used Market Khabar as a reader, with choices saved earlier. Read the headlines of all eight news sites; only ThePrint (one feed on Political, one on Health) was empty.
 - Market and Investment Khabar promise no tips, but brokers' favourites and index targets still got in, such as "ICICI Securities favours HAL, BEL" and "Nifty 50 target 2027". They now go in the bin. FDs and savings on Investment Khabar opened with three stories that were not about FDs (income tax dates, a tax case and US rates). Those are left out, so some sections are shorter. Commit "Keep brokers' favourites".

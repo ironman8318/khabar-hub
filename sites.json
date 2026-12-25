@@ -9,5 +9,6 @@
   {"folder": "cricket", "path": "cricket"},
   {"folder": "health", "path": "health"},
   {"folder": "careers", "path": "careers"},
+  {"folder": "my", "path": "my", "private": true},
   {"folder": "shared", "path": "shared", "assets": true}
 ]

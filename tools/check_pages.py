@@ -59,6 +59,23 @@ with sync_playwright() as p:
             page.goto(f"{base}{path}#{key}")
             page.wait_for_timeout(60)
             look(page, f"{path}#{key}")
+    # "My feed" with nothing chosen, then with a choice on two news sites and My money rules.
+    page.goto(base + "my/")
+    page.wait_for_timeout(300)
+    look(page, "my/ with no choices", "my_empty")
+    if page.locator(".pick").count() != 9 or page.locator(".bar").count():
+        bad.append("my/: should list the 9 sites when nothing is chosen")
+    page.evaluate("""() => { const put = (k, v) => localStorage.setItem(k, JSON.stringify(v)); put("ek1", {own: ["upsc", "college"], place: "", seen: {}}); put("mk1", {own: [], place: ["sbi"], seen: {}});
+        put("mmr2", {own: 1, work: "sal", itr: "no", reg: "ns", bank: ["hdfc", "canara"], card: [], loan: "n", done: []}); put("my1", {at: 1, since: 0}) }""")
+    page.goto(base + "my/")
+    page.wait_for_timeout(500)
+    look(page, "my/", "my")
+    if page.locator(".bar h2").all_inner_texts() != ["My money rules", "Market Khabar", "Exam Khabar"] or page.locator(".pick").count() != 6:
+        bad.append("my/: the chosen sites are not shown")
+    page.goto(base)
+    if not page.locator("#mine").is_visible():
+        bad.append("front page: no link to My feed for a reader with choices")
+    look(page, "front page with choices", "front_mine")
     if SHOTS:
         wide = browser.new_context(viewport={"width": 1200, "height": 900}, color_scheme="dark")
         wide.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())

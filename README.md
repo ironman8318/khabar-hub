@@ -16,8 +16,11 @@ One repo for all the aggregator websites. Each has its own folder in `sites/`.
 | Cricket Khabar | `sites/cricket` | `/cricket/` |
 | Health Khabar | `sites/health` | `/health/` |
 | Career Khabar | `sites/careers` | `/careers/` |
+| My feed | `sites/my` | `/my/` |
 
 AI Khabar is still in its own repo, `ai-khabar`, and will move here later. The front page links to it.
+
+My feed shows the reader's choices from all the sites on one page. It only reads what the other sites saved in the browser. `pages.mjs` gives it each site's name, colours and sections. `"private": true` in `sites.json` keeps it out of the sitemap.
 
 ## Publishing
 
@@ -64,4 +67,4 @@ What a reader picks or chooses is never sent.
 1. Make `sites/NAME/site/` with an `index.html` in it. Use relative links, such as `./app.css`, and add the `count.js` line from another site.
 2. Add a line to `sites.json`: the folder name, and the path it should have in the address.
 3. For a news site, give it a `feeds.json` and a `words.py` too, and copy the page from another news site. `engine/README.md` explains both. The collector finds it by itself.
-4. Link to it from `sites/home/site/index.html`.
+4. Link to it from `sites/home/site/index.html`, and add its `key` to the list in the small script there. My feed picks it up by itself.

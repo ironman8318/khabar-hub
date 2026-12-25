@@ -29,6 +29,8 @@ def site(folder):
         return "#ffb61e", "#2a0f2e", HUB, "Only the news that affects you", re.search(r'(<svg viewBox="0 0 440 300".*?</svg>)', s, re.S)[1]
     if folder == "money-rules":
         return "#ffb61e", "#2a0f2e", "My money rules", "Tax, PF, UPI and card changes that affect you", re.search(r'href="./money/"[^>]*>(<svg.*?</svg>)', home, re.S)[1].replace("#ffb61e", "#fff3d6")  # the icon's yellow would vanish on this ground
+    if folder == "my":
+        return "#ffb61e", "#2a0f2e", "My feed", "Everything you picked, in one place", re.search(r'(<svg viewBox="0 0 440 300".*?</svg>)', home, re.S)[1]
     text = lambda key: re.search(rf"{key}:(['\"])(.*?)\1", s)[2]
     return re.search(r"--ground:(#\w+)", s)[1], re.search(r"--deep:(#\w+)", s)[1], text("name"), text("h1"), re.search(r"\nart:`(.*?)`", s, re.S)[1]
 

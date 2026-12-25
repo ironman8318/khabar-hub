@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My feed: everything you picked, in one place</title>
+<meta name="description" content="The news you picked on each of our sites, together on one page.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@700&family=Baloo+2:wght@800&family=Mukta:wght@400;700&display=swap">
+<style>:root{--ground:#ffb61e;--deep:#2a0f2e}</style>
+<link rel="stylesheet" href="../shared/khabar.css">
+<style>
+/* Each box has the colours of the site it comes from. */
+.say2{padding-block:10px 20px}.say2 p{font-size:18px;margin-top:6px}
+.pick{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;font-weight:700;color:inherit;text-decoration:none}.pick+.pick{border-top:2px solid var(--line)}
+.pick svg{width:36px;height:36px;padding:5px;border-radius:10px;background:var(--deep);flex:none}
+main h2.sub{margin-top:30px}
+</style>
+</head>
+<body>
+<div id="app"><header class="ground band"><div class="in top"><span class="logo">My feed</span><a href="../">All sites</a></div><div class="in say2"><h1>Everything you picked, in one place</h1><p id="say">Getting your news</p></div></header>
+<main class="band"><div class="in" id="feed"></div></main></div>
+<footer class="band"><div class="in"><p>Headlines belong to the publishers we link to and are sorted automatically. Money rules, exam dates and health news are general information, not advice.</p><p>Your choices stay in this browser. This page only reads them.</p></div></footer>
+<noscript><p class="band">This page needs JavaScript, because your choices are saved in your browser.</p></noscript>
+<script>window.FEEDS=[]</script>
+<script src="../money/rules.js"></script>
+<script>
+{
+// FEEDS comes from pages.mjs: for each news site its address (p), name, colours, icon, where it saves the reader's choices (key), and its sections and labels.
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),link=u=>/^https?:\/\//.test(u)?esc(u):'#';
+const saved=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
+const now=Date.now()/1000,today=new Date(Date.now()+198e5).toISOString().slice(0,10),left=d=>d?Math.round((Date.parse(d)-Date.parse(today))/864e5):NaN; // India
+const ago=t=>{const m=Math.max(0,now-t)/60;return m<60?Math.max(1,Math.round(m))+' min ago':m<1410?Math.round(m/60)+' hr ago':m<2880?'yesterday':Math.round(m/1440)+' days ago'};
+const badge=(d,word)=>{const n=left(d);return n>=0?`<b class="end">${n>1?word+' '+new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',timeZone:'UTC'}):n?word+' tomorrow':word+' today'}</b>`:''};
+// A visit within half an hour of the last one is the same visit, so a reload does not clear what is new.
+const seen=saved('my1');let since=seen.since||0;
+if(!(now-seen.at<1800)){since=seen.at||0;try{localStorage.setItem('my1',JSON.stringify({at:now,since}))}catch(e){}}
+const box=(f,rows,n,to)=>`<section class="box" style="--ground:${f.g};--deep:${f.d}"><a class="bar" href="${to}">${f.icon}<h2>${esc(f.name)}</h2>${n?`<span class="new">${n} new</span>`:''}<span>Open</span></a>${rows}</section>`;
+const mine=f=>{const s=saved(f.key),own=[].concat(s.own||[]).filter(k=>f.sections[k]),place=[].concat(s.place||[]).filter(Boolean);return own.length||place.length?{own,place}:null};
+
+function money(f){
+ const p=saved('mmr2');if(!p.own||typeof R=='undefined')return '';
+ const q={work:'sal',itr:'yes',reg:'ns',bank:[],card:[],loan:'n',done:[],...p};
+ const sms=()=>q.bank.map(b=>SMS[b]?.[1]).filter(d=>left(d)>=0).sort()[0]; // the first of the reader's banks to stop its alerts
+ const l=R.filter(r=>r.on(q)&&!q.done.includes(r.id)&&(r.k=='due'||r.k=='chg')).map(r=>({...r,d:r.d||sms()})).filter(r=>left(r.d)>=0).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,3);
+ return box(f,l.map(r=>`<a class="row" href="../money/${r.u}/"><h3>${r.t}</h3><div class="meta"><span>${r.b}</span>${badge(r.d,r.k=='due'?'Last date':'Starts')}</div></a>`).join('')||'<p>Nothing on your list needs you right now.</p>',0,'../money/');
+}
+async function draw(){
+ const news=FEEDS.filter(f=>f.key),on=news.map(f=>[f,mine(f)]).filter(x=>x[1]),rules=FEEDS.find(f=>!f.key),shown=new Set();
+ const data=await Promise.all(on.map(([f])=>fetch(`../${f.p}/data/news.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)));
+ let total=0;
+ const boxes=on.map(([f,m],i)=>{
+  if(!data[i])return box(f,"<p>This news didn't load. Check your connection and reload the page.</p>",0,`../${f.p}/`);
+  const fresh=s=>since&&s.time>since,score=s=>(left(s.end)>=0&&left(s.end)<2?8:0)+3*s.also.length+(f.kinds[s.kind]?.[2]||0)-(now-s.time)/f.fade;
+  const l=data[i].stories.filter(s=>(s.top!==0&&m.own.includes(s.own)||(s.place||'').split(' ').some(p=>m.place.includes(p)))&&!(s.kind=='apply'&&left(s.end)<0)&&!shown.has(s.url)); // one story can be on two sites
+  const top=l.sort((a,b)=>!!fresh(b)-!!fresh(a)||score(b)-score(a)).slice(0,3),n=l.filter(fresh).length;top.forEach(s=>shown.add(s.url));total+=n;
+  return box(f,top.map(s=>{const k=f.kinds[s.kind];return `<a class="row" href="${link(s.url)}" target="_blank" rel="noopener"><h3>${esc(s.title)}</h3><div class="meta">${k&&s.kind!='news'?`<span class="k" style="--k:${k[1]}">${k[0]}</span>`:''}<span>${esc(s.source)}${s.also.length?` and ${s.also.length} more`:''}, ${ago(s.time)}</span>${badge(s.end,'Last date')}</div></a>`}).join('')||'<p>Nothing new right now.</p>',n,`../${f.p}/`);
+ });
+ const cash=rules?money(rules):'',rest=FEEDS.filter(f=>f.key?!mine(f):!cash),any=cash||boxes.length;
+ $('say').textContent=!any?'Nothing picked yet. Open a site below, press "Make it mine" and choose. It will then show up here.':!since?'The top stories for your choices.':total?`${total} new ${total==1?'story':'stories'} since your last visit.`:'Nothing new since your last visit.';
+ $('feed').innerHTML=(any?`<div class="boxes">${cash}${boxes.join('')}</div>`:'')+(rest.length?`<h2 class="sub">${any?'Add more':'Pick a site'}</h2><div class="box">${rest.map(f=>`<a class="pick" style="--deep:${f.d}" href="../${f.p}/">${f.icon}${esc(f.name)}</a>`).join('')}</div>`:'');
+}
+draw();
+}
+</script>
+<script src="../shared/count.js" data-site="my"></script>
+</body>
+</html>
