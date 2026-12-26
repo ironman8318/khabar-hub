@@ -171,6 +171,15 @@ class Sorting(unittest.TestCase):
         self.check("health", ("outbreak", "alert"), ["Death of Hyderabad-returned teenager sparks fears of Nipah transmission in A.P."])
         self.check("health", "noise", ["HC awards ₹50L to kin of private GP who died on Covid duty", "BJP seeks action-taken report on all scams, including oocyte racket", "Seven held over child marriage, sale of newborn"])
 
+        # A minister's travels are not health news, and a lobby's warning is not a health alert.
+        for h in ["Union Minister J.P. Nadda recalls former Prime Minister Atal Bihari Vajpayee’s close association with Bengaluru", "J.P. Nadda visits Kalighat temple ahead of Bengal BJP executive meet"]:
+            self.assertNotIn(W["health"].judge(h)[0], W["health"].IDS, h)
+        self.check("health", ("care", "rule"), ["Nadda likely to inaugurate PGIMER satellite centre at Ferozepur on Dec 31"])
+        self.check("health", ("medicine", "news"), ["IPA opposes data exclusivity, warns of delays in affordable generic medicines"])
+        self.check("health", ("kids", "news"), ["Ambulance driver allegedly abandons woman, newborn on ghat road in ASR district; CM seeks report, directs stern action"])
+        self.check("health", ("food", "news"), ["Gauri Khan’s TORII can reopen after meeting food safety norms: Maharashtra food safety commissioner"])
+        self.check("health", ("women", "rule"), ["‘A woman can’t be forced to continue pregnancy if harassed by husband’: Bombay high court"])
+
     def test_careers(self):
         self.check("careers", ("layoffs", "cuts"), ["Canva lays off over 1,200 people amid slowing growth", "Microsoft offers voluntary exits to 60,000 employees: What's in it, who qualifies"])
         self.check("careers", ("visa", "rule"), ["US tax rule hits H-1B families"])
