@@ -25,6 +25,8 @@ To undo a change, ask Claude to revert that night's commit. To steer the reviews
 
 ## Waiting for the owner
 
+- Pull request 2 (My money rules): a tax scheme for missed foreign assets that closes on 31 December 2026, and ₹100 a day for late refunds. The first is only useful if it is merged before then.
+
 Ideas that need a yes: a new web address, anything that costs money, ads, logins, or collecting reader details.
 
 ## Ideas for later
@@ -36,6 +38,7 @@ Good points that were not done yet, best first.
 - Career Khabar: thin sections on some days (two stories each in Pay and Office). Look for a better source.
 - Cricket Khabar: the same news from two papers in different words still makes two cards, such as Ben Stokes and Nicholas Pooran as IPL captains.
 - ThePrint's feeds (two on Political, one on Health), Bar and Bench and ETCISO (Scam) come back empty in some updates since 22 December 2026, then work again. Remove or replace one only if it stays empty for several days.
+- Scam Khabar: a politician's court case (Karti Chidambaram, visa case, 26 December 2026) sat in "Jobs", where readers can't protect themselves from anything. Leave out such cases for every party.
 - Scam Khabar: RBI rule news fills "UPI and bank" on some days, and "Stay safe" is sometimes on a story with no advice in it, such as a film star's court case about deepfakes.
 
 ## Said no
@@ -49,6 +52,12 @@ Points that were considered and turned down, with the reason.
 ## Log
 
 Newest first: date, what changed, why, and the commit.
+
+**27 December 2026.** Pictures: front page, Health, Investment, Scam, Career and My money rules. Used Investment and Career Khabar as a reader, making choices and reloading. Read the headlines of all eight news sites; only ThePrint (three feeds) and ETCISO on Scam were empty.
+- Health Khabar: "Hospitals and schemes" opened with the health minister's diary, "Nadda recalls former Prime Minister Vajpayee" (labelled "Alert") and "Nadda visits Kalighat temple". A minister's name alone no longer brings a story in. An ambulance story said "Research", and a drug lobby's complaint said "Alert"; both are fixed. Commit "Keep the health minister's diary".
+- Investment Khabar led the page with "Budget 2027: What Parents Want", labelled "Rule or tax". Wishes for the Budget are no longer called rules; more of them will come before 1 February. Also fixed, words with two meanings: a murder suspect's bail "bond" in Bonds, "self reliance" under Reliance, "wakes up" under Uttar Pradesh. "U.P." and "Keralam" now count as the states. Commit "Stop calling Budget wishes rules".
+- Career Khabar: "Hiring" is now only for hiring, not for the IIT-Accenture row, the risks of AI in recruitment or horoscope checks. A mine blast ("toxic gas") and a rocket "campus" are left out. Commit "Say Hiring only".
+- Not done: joining the same event across sections, because wrong labels mislead more than a repeat does.
 
 **26 December 2026.** Pictures: front page, Health and My feed. Used Health, Political, My money rules and My feed as a reader, making choices and coming back a day later. Read the headlines of all eight news sites; only ThePrint (three feeds) and ETCISO on Scam were empty.
 - New page "My feed" (`/my/`): up to 3 stories from each site where the reader has chosen something, what is new since the last visit, and the next money dates. A daily reader had to open up to nine sites to see their own news. The front page shows a link to it only after a choice is made. To undo it, revert the commit "Add My feed".
