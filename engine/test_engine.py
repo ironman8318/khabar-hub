@@ -214,6 +214,11 @@ class Sorting(unittest.TestCase):
         self.check("careers", "noise", ["Shukra Medtech recommends 1:1 bonus issue"])
         self.check("careers", "noise", ["Wind turbine makers seek ₹4,700 crore support package in Budget 2027–28"])
         self.check("careers", "bin", ["He chose Himachal over Germany: How an architect turned a ₹15,000 salary into a ₹3 crore business"])
+        # A row about hiring, or how people are screened, is not "Hiring", and no count of losses is not "Job cuts".
+        self.check("careers", ("hiring", "learn"), ["What we know so far about the IIT-Accenture campus recruitment row"])
+        self.check("careers", ("hiring", "news"), ["MeitY flags risks of AI-led recruitment, calls for transparency and human review", "Astrotalk brings ‘kundali’ screening into employee recruitment"])
+        self.check("careers", ("layoffs", "rule"), ["Govt says AI creating new job opportunities; no data maintained on AI-related job losses"])
+        self.check("careers", "skip", ["NDRF teams reach Meghalaya coal mine blast site, assess toxic gas levels before rescue operation", "India's first space unicorn Skyroot to build ₹400 crore rocket campus in Andhra Pradesh: What's inside?"])
         self.assertEqual(W["careers"].place("TCS to hire 80% of workforce with digital, AI skills"), "it")
 
 
