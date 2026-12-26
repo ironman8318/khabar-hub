@@ -30,15 +30,17 @@ BIN = (r"""
 NOISE = (r"""
     live(?: updates?)?|interest rates: \w+ \d+, 20\d\d|today['’]?s gold rate|prices? today|retail rates|gold (?:and silver )?(?:rate|price)s? today|gold prices? (?:down|up) in|check (?:rates?|prices?) in|horoscope|quiz|web stories|photos?|
     share price (?:history|crashes?|jumps?|falls?|rises?)|q[1-4] results?|(?:block|bulk) deals?|opening bell|closing bell|early trade|ahead of market|podcast|
-    paise|rupee|highlights|price in|8th pay|fitment|annual increment|social security|pensioners?|kerala pension|pension payments?|wants to retire|cash schemes?|korean?|jitters|morning brief|
+    murder|shooting|bond set at|paise|rupee|highlights|price in|8th pay|fitment|annual increment|social security|pensioners?|kerala pension|pension payments?|wants to retire|cash schemes?|korean?|jitters|morning brief|
     (?:shares?|stock) (?:jumps?|falls?|slides?|slips?|tumbles?|plunges?|recovers?|surges?|skyrockets?|crashes?|rebounds?)|bank stock|bribery|crude|oil prices?|natural gas|mcx|alumini?um|copper""")
+# What people hope the Budget will bring is not a rule yet.
+WISH = r"^(?!.*\b(?:wish ?lists?|wants?|seeks? (?:higher|lower|more|tax|relief)|hopes?)\b)(?!(?=.*\bbudget\b).*\b(?:may|could|likely|expect\w*|demands?|should)\b).*\b(?:"
 RULE = (r"""
     rules?|norms?|regulations?|regulatory|guidelines|circular|(?<!pre-)tax(?:es|ed|ation|able)?|tds|ltcg|stcg|stt|itr|pan|deadlines?|last date|mandatory|kyc|
     nomin(?:ee|ees|ation)|budget|bans?|banned|notif(?:y|ies|ied)|from (?:january|april) 1|compliance|frauds?|scams?|ponzi|cautions|warns?""")
 LEARN = (r"""
     how|what|why|which|when|where|who|should|can|vs|versus|explained|things|guide|steps?|need to know|you|your|mistakes?|calculat\w+|compared?|comparison|eligibility|key changes|outlook""")
 
-KINDS = [("rule", RULE), ("learn", LEARN)]
+KINDS = [("rule", WISH + RULE + r")\b.*$"), ("learn", LEARN)]
 OTHER_KIND = "move"
 WEIGHT = {"rule": 3, "move": 1}
 DAILY_CAP = {"move": {"ipo": 3, "*": 1}}  # one market move per section per day

@@ -41,14 +41,14 @@ NOISE = r"""
     rape\w*|assault\w*|stabb\w+|shot|shooting|shooter|gangster|gang|suicide|robb\w+|theft|stolen|drugs?|smuggl\w+|fire (?:breaks|at)|cyclone|rainfall|fog|weather|air quality|aqi|cold wave|
     share price|stocks?|sensex|nifty|recruitment|admit card|cbse|neet|jee|who is|opinion|registrations open|call for papers|moot court|birthday|coffee-table|temple|farmers? leader|tiger|leopard|elephant|on fire|catch(?:es)? fire|burnt|arson|idol|news ?wrap"""
 PLACES = [
-    ("up", r"uttar pradesh|up|lucknow|kanpur|varanasi|noida|ghaziabad|prayagraj|agra|meerut|ayodhya|gorakhpur|mathura"),
+    ("up", r"uttar pradesh|(?-i:UP)|u\.p\.|lucknow|kanpur|varanasi|noida|ghaziabad|prayagraj|agra|meerut|ayodhya|gorakhpur|mathura"),
     ("mh", r"maharashtra|mumbai|bmc|pune|nagpur|nashik|thane|palghar|marathwada|vidarbha"),
     ("br", r"bihar|patna|gaya|muzaffarpur|bhagalpur"), ("wb", r"west bengal|bengal|kolkata|calcutta|siliguri|darjeeling"),
     ("mp", r"madhya pradesh|bhopal|indore|gwalior|jabalpur|ujjain"), ("tn", r"tamil nadu|tn|chennai|madurai|coimbatore"),
     ("rj", r"rajasthan|jaipur|jodhpur|udaipur|kota|ajmer"), ("ka", r"karnataka|bengaluru|bangalore|mysuru|mysore|hubballi|mangaluru"),
     ("gj", r"gujarat|ahmedabad|surat|vadodara|rajkot|gandhinagar"), ("ap", r"andhra|andhra pradesh|amaravati|vijayawada|visakhapatnam|vizag|tirupati"),
     ("od", r"odisha|bhubaneswar|cuttack|puri"), ("ts", r"telangana|hyderabad|ghmc|warangal"),
-    ("kl", r"kerala|thiruvananthapuram|kochi|kozhikode|sabarimala|wayanad"), ("jh", r"jharkhand|ranchi|jamshedpur|dhanbad"),
+    ("kl", r"keralam?|thiruvananthapuram|kochi|kozhikode|sabarimala|wayanad"), ("jh", r"jharkhand|ranchi|jamshedpur|dhanbad"),
     ("as", r"assam|guwahati|dispur"), ("pb", r"punjab|ludhiana|amritsar|jalandhar|mohali"), ("cg", r"chhattisgarh|raipur|bastar|bilaspur"),
     ("hr", r"haryana|gurugram|gurgaon|faridabad|panipat|rohtak"), ("dl", r"delhi|mcd|delhi's"), ("jk", r"jammu|kashmir|j&k|srinagar|ladakh|leh"),
     ("uk", r"uttarakhand|dehradun|haridwar|nainital"), ("hp", r"himachal|shimla|dharamshala"),

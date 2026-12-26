@@ -39,6 +39,13 @@ class Sorting(unittest.TestCase):
 
         self.check("invest", "noise", ["The Latest Fixed Deposit Interest Rates: Oct 30, 2026"])  # published on 25 December
 
+        # A wish for the Budget is not a rule.
+        self.check("invest", ("mf", "move"), ["Budget 2027: Mutual Fund Investors' Wishlist, From Debt Fund Tax To ELSS"])
+        self.check("invest", ("retire", "learn"), ["Budget 2027: What Parents Want On Sukanya Samriddhi, PPF And Small Savings"])
+        self.check("invest", ("retire", "move"), ["ICAI seeks higher gratuity tax exemption in Budget 2027, says ₹20 lakh limit no longer reflects rising salaries and cost"])
+        self.check("invest", ("retire", "rule"), ["EPFO Amnesty Scheme For PF Trusts 2026 Extended By Six Months, New Deadline Set For June 2027"])
+        self.check("invest", "noise", ["Indian-Origin Woman Charged With Murder In US Family Shooting; Bond Set At $1 Million"])
+
     def test_market(self):
         self.check("market", "bin", ["PSU stock under ₹100 jumps 13%: SJVN share price surges on heavy volumes; Navratna stock falls 23% in 2026 | Buy?",
             "Small-cap stock jumps 15%; do you own this auto stock which was once owned by ace investor Dolly Khanna?", "Religare picks HAL among 10 names for its 2027 portfolio. Do you own any?"])
@@ -66,10 +73,16 @@ class Sorting(unittest.TestCase):
         self.check("market", ("today", "down"), ["Nifty snaps three-day winning streak as banks weigh"])
         self.check("market", "noise", ["Want Better AI Results? Google Shares 70 Prompts Worth Trying", "SEBI recruitment 2027: Regulator invites applications for 184 Officer Grade A posts"])
 
+        self.check("market", "noise", ["S Jaishankar Says Students Working Abroad Cannot Be Forced To Share Earnings With Parents In India"])
+        self.check("market", ("money", "news"), ["Indian oil companies face rising debt risks in FY27 as crude costs, LPG losses and capex pile up"])
+
     def test_a_market_headline_can_name_several_companies(self):
         self.assertEqual(W["market"].place("IT stocks mayhem! Infosys, Wipro, LTM tumble up to 31% in 2026"), "infy wipro")
         self.assertIsNone(W["market"].place("Rupee may weaken, says SBI Research"))
         self.assertIsNone(W["market"].place("City Union Bank plans gold loan auctions for these four days"))
+
+        self.assertIsNone(W["market"].place("Ahead of budget, finance minister calls for self reliance"))
+        self.assertEqual(W["market"].place("Reliance to acquire 52% stake in Hathway"), "reliance")
 
     def test_politics(self):
         self.check("politics", "bin", [
@@ -109,6 +122,11 @@ class Sorting(unittest.TestCase):
         self.check("politics", "courts", ["'Totally misleading, baseless': SC dismisses reports of guru, CM joining CJI Surya Kant on Tirupati visit"])
         self.assertEqual(W["politics"].judge("BJP launches regional yatras in poll-bound Uttar Pradesh from Ayodhya, Varanasi, Mathura")[1], "news")
         self.assertNotEqual(W["politics"].judge("Panchayat polls: Congress wins in MP")[0], "bin")
+
+        self.assertEqual(W["politics"].place("Meghalaya mine blast: How many more before government wakes up, asks Rahul Gandhi"), "ne")
+        self.assertEqual(W["politics"].place("BJP names MLC candidates in U.P. with focus on OBCs; SP also announces three names"), "up")
+        self.assertEqual(W["politics"].place("Cong to unveil 5 guarantees for UP before manifesto"), "up")
+        self.assertEqual(W["politics"].place("Keralam government extends darshan hours"), "kl")
 
     def test_politics_treats_every_party_the_same(self):
         parties = ["BJP", "Congress", "AAP", "TMC", "DMK", "AIADMK", "TDP", "YSRCP", "BRS", "RJD", "Samajwadi Party", "BSP", "Shiv Sena", "NCP", "CPI(M)", "TVK"]
