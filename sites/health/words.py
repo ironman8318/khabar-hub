@@ -23,7 +23,7 @@ NOISE = r"""
 # A lobby that "warns of delays" is not a health warning.
 ALERT = r"outbreaks?|warn\w*(?! of delays)|recall\w*|unsafe|spurious|contaminat\w+|adulterat\w+|alert|(?:new|fresh|\d+) cases?|cases? (?:rise|report\w*|confirmed)|(?<!lower )(?<!fewer )(?<!['’]s )deaths?(?! (?:fall|drop|decline)s?)|dies|died|non-compliant|spreads?|surge|high-?risk|banned|bans?|poisoning"
 # A name after a colon only says who gave a figure: "Cancer cases rose 9.3%: Centre".
-RULE = r"(?<!: )(?:govt|government(?! facilities)|(?<!care )(?<!research )centre(?! attributes)|nadda|minister|ministry|cdsco)|court|(?<!moves )hc|sc|rules?(?! out)|schemes?|bill|law|polic(?:y|ies)|approv\w+|nod|regulat\w+|notif\w+|orders?|cancels?|curbs|fssai|nmc|extends|launch\w*|commission\w*|opens?|begin"
+RULE = r"(?<!: )(?:govt|government(?! facilities)|(?<!care )(?<!research )centre(?! attributes)|nadda|minister|ministry|cdsco)|court|(?<!moves )hc|sc|rules?(?! out)|schemes?|bill|law|polic(?:y|ies)|approv\w+|nod|regulat\w+|notif\w+|orders?|cancels?|curbs|fssai|nmc|extends|launch\w*|commission(?!er)\w*|opens?|begin"
 STUDY = r"study|research\w*(?! cent(?:re|er))|lancet|icmr(?! research cent)|trials?|survey|scientists?|(?<!seeks )report|finds?|found|data(?! exclusivity)|breakthrough|new hope"
 EXPLAIN = r"explained|what|how|why|symptoms|should you|can(?!['’]t)(?! reopen)|is|are|need to know|here['’]s"
 COURT = r"(?:supreme court|high court|sc|hc) (?:questions?|directs?|orders?|refuses|rejects|sets aside|allows)"  # a court asking about trials is not research
