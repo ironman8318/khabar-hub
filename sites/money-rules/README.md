@@ -23,4 +23,4 @@ SMS alert dates are per bank, in the `SMS` list.
 
 When you change a rule, check it against an official source and update `CHECKED` at the top of `rules.js`. Then run `node sites/money-rules/check_rules.mjs`.
 
-Still on news reports only: SMS alerts (all banks except ICICI), HDFC UPI RuPay, SBI RuPay debit charges, the UPI merchant fee being put on hold and the old-regime investment date.
+Still on news reports only: SMS alerts (all banks except ICICI), HDFC UPI RuPay, SBI RuPay debit charges, the UPI merchant fee being put on hold, the ₹100 a day for failed payments and the old-regime investment date.
